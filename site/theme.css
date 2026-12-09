@@ -1,0 +1,30 @@
+/* THEME: the ONLY file to edit to rebrand the site.
+   Change a value here and every page follows. Nothing else in the site hard-codes a colour or font. */
+:root {
+  /* Colours */
+  --ink:     #1C1A17;   /* main text, buttons */
+  --sand:    #F3E6D0;   /* page background */
+  --paper:   #FBF7F0;   /* cards, panels */
+  --accent:  #E8752A;   /* links on hover, card top borders, highlights */
+  --muted:   #6B5E4D;   /* secondary text */
+  --rule:    #D9CBB4;   /* thin lines */
+  --bar-bg:  #1C1A17;   /* top navigation bar */
+  --bar-ink: #F3E6D0;   /* text on the navigation bar */
+
+  /* Fonts (system fonts: no downloads, no tracking) */
+  --font-body:    Georgia, "Times New Roman", serif;
+  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:    ui-monospace, Menlo, Consolas, monospace;
+
+  /* Shape */
+  --radius: 6px;
+  --page-width: 1040px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #F3E6D0;  --sand: #1C1A17;  --paper: #262320;
+    --muted: #B8A98F; --rule: #3E382F;
+    --bar-bg: #0F0E0C;
+  }
+}
