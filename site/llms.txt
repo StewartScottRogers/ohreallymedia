@@ -9,6 +9,10 @@
   - index_json: https://stewartscottrogers.github.io/Surly/index.json
   - schema: https://stewartscottrogers.github.io/Surly/schema/recipe.schema.json
 
+## Contact
+
+- Editorial: editor@ohreallymedia.com
+
 ## Catalog data
 
 - [catalog.json](https://www.ohreallymedia.com/catalog.json)

@@ -32,7 +32,8 @@ TODAY = date.today().isoformat()
 FOOTER = ("Copyright (c) 2026 Stewart Rogers. Book text is under "
           '<a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a>; '
           'example code under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. '
-          "Published by " + e(PUB["name"]) + ".")
+          "Published by " + e(PUB["name"]) + "."
+          + (f' Contact: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a>.' if PUB.get("email") else ""))
 
 VERIFICATION_META_NAMES = {
     "google": "google-site-verification",
@@ -110,6 +111,9 @@ def first_non_empty(*values):
 def organization_schema():
     organization = {"@type": "Organization", "@id": ORGANIZATION_ID, "name": PUB["name"], "url": BASE_URL,
                     "description": PUB["description"]}
+    if PUB.get("email"):
+        organization["email"] = PUB["email"]
+        organization["contactPoint"] = {"@type": "ContactPoint", "contactType": "editorial", "email": PUB["email"]}
     logo = SEO.get("logo")
     if logo:
         organization["logo"] = {"@type": "ImageObject", "url": absolute_url(logo)}
@@ -375,6 +379,7 @@ page("about.html", "About | " + PUB["name"], f"""
 <div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
 <p>Source: <a href="{e(PUB['github'])}">{e(PUB['github'])}</a></p>
+{f'<h2>Contact</h2>{chr(10)}<p>Editorial: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a></p>' if PUB.get("email") else ""}
 """, PUB["description"], "about.html", page_type="AboutPage", crumbs=[("About", "about.html")],
      main_entity={"@id": ORGANIZATION_ID})
 
@@ -398,6 +403,8 @@ for b in BOOKS:
     lines.append(f"- [{b['title']}: {b['subtitle']}]({absolute_url('books/' + b['slug'] + '.html')}): {b['summary']}")
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
+if PUB.get("email"):
+    lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]
 lines += ["", "## Catalog data", "", f"- [catalog.json]({BASE_URL}catalog.json)",
           f"- [sitemap.xml]({BASE_URL}sitemap.xml)", ""]
 (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
