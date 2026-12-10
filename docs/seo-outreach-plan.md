@@ -83,7 +83,8 @@ Post once per place, with a different angle each time. Link to the book page, no
       Linked from the site's Book structured data (`books[].seo.same_as`). Description and 20 subjects saved.
       "Read Online" link saved. Moved to its own
       author record, Stewart Scott Rogers (OL17004492A), linked from the site's Person sameAs.
-- [ ] **Goodreads.** Add the book through the librarian request flow and claim your author profile.
+- [ ] **Goodreads.** Skipped 2026-12-10 by Stewart. Ready if revisited: `docs/outreach/goodreads/` (details + PNG cover).
+       Add the book through the librarian request flow and claim your author profile.
 - [ ] **Publication date.** Set `books[].seo.date_published` once it is final.
 
 ## Phase 5: Keep it going (about 30 minutes a month)
