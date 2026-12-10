@@ -140,12 +140,23 @@ def book_list_schema():
                                 for position, b in enumerate(BOOKS, start=1)]}
 
 
+def person_schema(name):
+    """A Person, with profile links from publisher.seo.people.<name>.same_as when present."""
+    person = {"@type": "Person", "name": name}
+    profile = SEO.get("people", {}).get(name, {})
+    if profile.get("url"):
+        person["url"] = profile["url"]
+    if profile.get("same_as"):
+        person["sameAs"] = profile["same_as"]
+    return person
+
+
 def book_schema(b, page_url):
     book_seo = b.get("seo", {})
     book = {"@type": "Book", "@id": page_url + "#book", "name": b["title"], "alternativeHeadline": b["subtitle"],
             "headline": f"{b['title']}: {b['subtitle']}", "description": b["description"], "abstract": b["summary"],
             "url": page_url, "image": absolute_url(b["cover"]), "inLanguage": LANGUAGE,
-            "author": {"@type": "Person", "name": b["author"]}, "publisher": {"@id": ORGANIZATION_ID},
+            "author": person_schema(b["author"]), "publisher": {"@id": ORGANIZATION_ID},
             "creativeWorkStatus": b.get("status", ""), "license": b.get("license_url", ""),
             "sameAs": [link["url"] for link in b.get("links", [])],
             "keywords": ", ".join(book_seo.get("keywords", [])),

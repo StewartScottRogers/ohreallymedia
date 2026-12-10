@@ -12,10 +12,11 @@ Tick items off as you go. Each phase is independent; finish one before starting 
       (`publishing`, `cookbook`, `llms-txt`, `static-site`). Claude can do this with `gh repo edit`.
 - [x] **GitHub: Surly repo.** Add a "Published by Oh Really Media" link to the README pointing at
       `https://www.ohreallymedia.com/books/surly.html`. Keep the existing website link to the book itself.
-- [ ] **GitHub profile.** Put `https://www.ohreallymedia.com/` in the Website field of your profile.
-- [ ] **Social profiles.** Add the site link to each profile you use (LinkedIn, X, Bluesky, Mastodon). A LinkedIn
+- [x] **GitHub profile.** Put `https://www.ohreallymedia.com/` in the Website field of your profile.
+- [x] **Social profiles.** Add the site link to each profile you use (LinkedIn, X, Bluesky, Mastodon). A LinkedIn
       company page for Oh Really Media is worth creating.
-- [ ] **Tell search engines these are you.** Send Claude each profile URL. They go into `publisher.seo.same_as` in
+      (Done: GitHub profile and LinkedIn, 2026-12-10. Still optional: LinkedIn company page, X, Bluesky, Mastodon.)
+- [x] **Tell search engines these are you.** Send Claude each profile URL. They go into `publisher.seo.same_as` in
       `site/catalog.json`, then build and push.
 
 ## Phase 2: Directories that fit exactly (about 1 hour)

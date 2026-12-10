@@ -27,6 +27,7 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 | | `theme_color`, `background_color` | Browser UI colour and manifest colours. |
 | | `twitter_site` | Your X handle, e.g. `@ohreallymedia`. Blank leaves it out. |
 | | `same_as` | Your official profiles (GitHub, LinkedIn, X...). Tells search engines they are the same organization. |
+| | `people.<name>` | `url` and `same_as` (profile links) for an author, used wherever that name is a book's author. |
 | | `verification` | Codes from each search console: `google`, `bing`, `yandex`, `baidu`, `naver`, `pinterest`, `facebook`. Blank ones are left out. |
 | | `indexnow_key` | 32 hex characters. The build publishes `<key>.txt` for IndexNow. |
 | | `noindex` | Page paths to keep out of search, e.g. `["agents.html"]`. |
