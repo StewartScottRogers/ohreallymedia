@@ -80,7 +80,8 @@ Post once per place, with a different angle each time. Link to the book page, no
       Put it in `books[].seo.isbn` in `catalog.json`; the build adds it to the structured data.
 - [x] **Open Library.** Added 2026-12-10: https://openlibrary.org/books/OL63760810M (work OL47033003W).
       Linked from the site's Book structured data (`books[].seo.same_as`). Description and 20 subjects saved.
-      Open: the "Read online" link (optional), and the author record OL3690407A also holds other books by a Stewart Rogers.
+      "Read Online" link saved. Moved to its own
+      author record, Stewart Scott Rogers (OL17004492A), linked from the site's Person sameAs.
 - [ ] **Goodreads.** Add the book through the librarian request flow and claim your author profile.
 - [ ] **Publication date.** Set `books[].seo.date_published` once it is final.
 
