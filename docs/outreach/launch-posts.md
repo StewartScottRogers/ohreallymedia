@@ -7,6 +7,10 @@ verified on Windows, Linux and macOS. The output on recipe pages comes from the 
 and the pages say so: "Curl (the .NET port of curl 8.23.0)".
 Counts change as the book grows: re-check them on the Surly home page the day you post.
 
+**Pace note, in every post (Stewart, 2026-12-10):** Surl, Curl and Surly are built largely by AI agents and change
+at the speed of AI, so they will likely have moved on before anyone reads the post. Each post says so, and points
+to the live pages for current numbers and versions.
+
 Order: Show HN first (biggest reach, needs you present for ~3 hours), then dev.to a few days later,
 then Reddit, then the agent community. One place per day at most.
 
@@ -67,6 +71,10 @@ It covers 68 protocols, from HTTP and FTP through SSH, the mail protocols, WebSo
 message brokers to DICT and Gopher. Each recipe is also published as JSON (servers, commands,
 timeouts, expected results), so the same corpus works as a conformance suite: point SURLY_CURL
 at another build and run verify.py.
+
+A note on pace: all three projects are built largely by AI agents and change at the speed of
+AI, so they'll likely have moved on by the time you read this. The numbers above are from
+today; the live pages always show the current ones.
 
 It's a preview edition. Text is CC BY-ND, code Apache 2.0. I'd especially like to hear where
 a recipe is wrong or unclear.
@@ -149,6 +157,11 @@ doubles as a conformance suite: point `SURLY_CURL` or `SURLY_SURL` at another bu
 Surly is free to read at https://surly.ohreallymedia.com: 1,036 recipes across 68 protocols,
 from serving one file up to Kafka, gRPC and end-to-end scenarios. It's a preview edition,
 published by Oh Really Media (https://www.ohreallymedia.com). Corrections are very welcome.
+
+One caution: Surl, Curl and Surly are built largely by AI agents and change at the speed of AI.
+By the time you read this, the counts and versions above have likely moved on; the book's home
+page always shows the current ones, and every recipe page names the versions it was verified
+against.
 ```
 
 ---
@@ -178,6 +191,9 @@ The .NET parts that might interest this sub:
 Book: https://surly.ohreallymedia.com
 Source: https://github.com/StewartScottRogers/Surl
 
+All three projects are built largely by AI agents and change at the speed of AI, so expect
+them to have moved on from these numbers by the time you read this.
+
 Happy to answer questions about how the claims are verified.
 ```
 
@@ -191,6 +207,7 @@ can talk to a real HTTP/2, FTP or mail server and stop it afterwards, with no Do
 
 344 of the recipes in Surly, my free cookbook for surl and curl, are written as C# programs
 that do exactly this, and every claim they make is run as a test on Windows, Linux and macOS.
+(Built largely by AI agents, so it changes fast: check the live pages for current versions.)
 
 https://surly.ohreallymedia.com
 ```
@@ -214,6 +231,9 @@ over MCP (NuGet: Surly.Surl.Mcp).
 
 llms.txt: https://surly.ohreallymedia.com/llms.txt
 Schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
+
+It's built largely by AI agents and changes at the speed of AI, so read the live llms.txt rather
+than trusting these numbers.
 ```
 
 ---
