@@ -60,7 +60,7 @@ Post once per place, with a different angle each time. Link to the book page, no
 - [ ] **dev.to article.** "Documentation that tests itself: how Surly checks 7,664 claims." Set the article's
       canonical URL only if the article is first published on ohreallymedia.com (no articles section yet);
       a canonical pointing at a different page is misuse.
-- [ ] **Reddit.** r/dotnet and r/csharp (the .NET 10 ports), r/programming only if the HN post does well.
+- [ ] **Reddit.** r/dotnet and r/csharp (the .NET 10 programs), r/programming only if the HN post does well.
       Read each subreddit's self-promotion rules first.
 - [ ] **Agent-builder communities.** One post where people build with LLMs (for example r/LocalLLaMA or an agent
       framework's Discord) about the machine-readable `llms.txt` / `index.json` design.
