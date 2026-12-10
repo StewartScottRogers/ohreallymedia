@@ -44,17 +44,21 @@ Tick items off as you go. Each phase is independent; finish one before starting 
             Then Claude adds the badge to the Surl README and opens the PR.
       - Skipped: quozd/awesome-dotnet and thangchung/awesome-dotnet-core (no merges since 2026-03 / 2024-08,
         200+ open PRs), awesome-curl lists (tiny, dead), denji/awesome-http-benchmark (2 merges, weak fit).
-- [ ] **NuGet.** If the Surl or Curl ports are published as packages, set each package's project URL or README link
+- [x] **NuGet.** Skipped 2026-12-10: nuget.org marks project links nofollow, and changing them needs new
+      package releases. Low value. If the Surl or Curl ports are published as packages, set each package's project URL or README link
       to the Surly page.
 
 ## Phase 3: Launch posts (about 2 hours spread over a week)
+
+Drafts for every item: `docs/outreach/launch-posts.md` (written 2026-12-10). Each needs Stewart to post it.
 
 Post once per place, with a different angle each time. Link to the book page, not the home page.
 
 - [ ] **Hacker News: Show HN.** Suggested title: "Show HN: Surly – 1,032 curl recipes that print proof of each claim".
       Post on a weekday morning US time, and stay around to answer comments.
 - [ ] **dev.to article.** "Documentation that tests itself: how Surly checks 7,664 claims." Set the article's
-      canonical URL to the Surly page so the credit goes to your site.
+      canonical URL only if the article is first published on ohreallymedia.com (no articles section yet);
+      a canonical pointing at a different page is misuse.
 - [ ] **Reddit.** r/dotnet and r/csharp (the .NET 10 ports), r/programming only if the HN post does well.
       Read each subreddit's self-promotion rules first.
 - [ ] **Agent-builder communities.** One post where people build with LLMs (for example r/LocalLLaMA or an agent

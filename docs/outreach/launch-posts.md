@@ -1,0 +1,196 @@
+# Launch post drafts (Phase 3)
+
+Status: DRAFTS. Nothing here has been posted. Each is posted by Stewart, under his own accounts.
+Facts checked against https://surly.ohreallymedia.com/ on 2026-12-10: 1,036 recipes, 7,685 checked claims,
+68 protocols, six parts; 347 recipes for the console, 344 in C#, 345 driven by an AI agent over MCP;
+verified on Windows, Linux and macOS against surl 0.1.18 and curl 8.23.0.
+Counts change as the book grows: re-check them on the Surly home page the day you post.
+
+Order: Show HN first (biggest reach, needs you present for ~3 hours), then dev.to a few days later,
+then Reddit, then the agent community. One place per day at most.
+
+Before posting anywhere, decide your answer to the question people will ask first:
+**"Is `curl` here the real curl, or your C# port?"** The Surly home page says recipes are verified against
+"curl 8.23.0", while the C# port (`Surly.Curl`) is at 0.4.0-preview. Say plainly which one the recipes run,
+in the post itself, so it's not left to the comments. (The drafts below avoid claiming either.)
+
+---
+
+## 1. Show HN
+
+**Where:** https://news.ycombinator.com/submit. Weekday, 8 to 10 a.m. US Eastern.
+**Title** (HN limit 80 characters):
+
+```
+Show HN: Surly – 1,036 curl recipes that print the proof beside every claim
+```
+
+**URL:** `https://surly.ohreallymedia.com/`
+
+**First comment** (post it yourself right after submitting):
+
+```
+Hi HN, I'm Stewart. Surly is a free cookbook of network recipes where every claim is a test.
+
+Each recipe puts a server (surl, a server-side mate for curl that I wrote in C#) face to face with
+a curl command, runs both, and prints the observed result beside each sentence it backs up.
+CI runs all 7,685 claims on Windows, Linux and macOS, and a recipe is only marked verified when
+every claim passes.
+
+Example: "Choosing the HTTP Version" claims that over HTTP/2 the status line has no reason phrase
+and header names are lower-case. The check is `curl -s -I --http2-prior-knowledge ...`, and the
+page shows the output it matched.
+https://surly.ohreallymedia.com/recipes/http-choose-the-http-version.html
+
+It covers 68 protocols, from HTTP and FTP through SSH, the mail protocols, WebSocket, LDAP and
+message brokers to DICT and Gopher. Each recipe is also published as JSON (servers, commands,
+timeouts, expected results), so the same corpus works as a conformance suite: point SURLY_CURL
+at another build and run verify.py.
+
+It's a preview edition. Text is CC BY-ND, code Apache 2.0. I'd especially like to hear where
+a recipe is wrong or unclear.
+```
+
+**Notes:** answer every comment for the first few hours; don't ask anyone for upvotes (HN penalizes it).
+
+---
+
+## 2. dev.to article
+
+**Where:** https://dev.to/new. Tags (max 4): `curl`, `testing`, `dotnet`, `documentation`.
+**Canonical URL:** leave empty. A canonical URL must point to the same article published elsewhere first,
+and ohreallymedia.com has no articles section yet. (If you want the canonical credit, Claude can add an
+articles section to the site; publish there first, then set dev.to's canonical to that page.)
+
+**Title:** `Documentation that tests itself: 7,685 checked claims about curl`
+
+```markdown
+Most technical documentation is written once and slowly goes wrong. A flag changes, a default
+flips, a protocol detail was never quite right, and nothing tells the author.
+
+Surly is my attempt at the opposite: a cookbook where every claim is a test.
+
+## One recipe
+
+Here is a whole recipe, from Part 1. The problem: you want to test a client against an HTTP/2
+server without setting up TLS.
+
+    mkdir -p site
+    printf '%s\n' 'hello from surl' > site/hello.txt
+    surl --directory site http://127.0.0.1:8080/ &
+    curl -s -o /dev/null -w "%{http_version}" --http2-prior-knowledge http://127.0.0.1:8080/hello.txt
+
+`surl` is a server built to answer anything curl can ask. Here it serves a folder, and curl
+reports which HTTP version the answer came in: `2`.
+
+The discussion then makes three claims, and each has a check:
+
+1. Without a version option, an http URL is fetched over HTTP/1.1. Checked with
+   `curl -s -o /dev/null -w "%{http_version}" ...`, which prints `1.1`.
+2. Over HTTP/2 the status line has no reason phrase and header names are lower-case. Checked
+   with `curl -s -I --http2-prior-knowledge ...`.
+3. An HTTP/1.0 request is answered with an HTTP/1.1 status line and `Connection: close`.
+   Checked with `curl -s -i --http1.0 ...`.
+
+The page prints each result next to its claim, with the versions and operating systems it was
+verified on and a link to the CI run.
+
+## Why write documentation this way
+
+- **It can't silently rot.** When a release changes behaviour, a claim fails and the recipe
+  stops being marked verified.
+- **Readers can trust the small print.** Lower-case HTTP/2 header names aren't the author's
+  memory; they're observed output.
+- **The same text is three things.** A person reads the recipe. A test runner executes it.
+  An AI agent looks it up by key, protocol or option and gets one checked answer instead of a
+  plausible guess.
+
+## Three ways to run every recipe
+
+Each recipe exists as console commands (347), as a C# program (344), or as an AI agent driving
+both programs over the Model Context Protocol (345). The C# versions use `Surly.Surl.Api`,
+which starts surl in-process for a .NET test suite.
+
+## For agents and tool authors
+
+Every recipe is also data: `recipes/<key>.json` lists its servers and their readiness
+condition, commands, timeouts and expected results, described by a published JSON Schema.
+`llms.txt` and `index.jsonl` are the entry points. Because the cases are just data, the corpus
+doubles as a conformance suite: point `SURLY_CURL` or `SURLY_SURL` at another build and run
+`verify.py`, and every case passes or shows where your build differs.
+
+## Read it
+
+Surly is free to read at https://surly.ohreallymedia.com: 1,036 recipes across 68 protocols,
+from serving one file up to Kafka, gRPC and end-to-end scenarios. It's a preview edition,
+published by Oh Really Media (https://www.ohreallymedia.com). Corrections are very welcome.
+```
+
+---
+
+## 3. Reddit
+
+Read each subreddit's rules on self-promotion first; several require a participation history.
+Say you're the author in the first line. Post the text, not just a link.
+
+### r/dotnet
+
+**Title:** `I wrote a server-side mate for curl in .NET 10, and a 1,036-recipe cookbook that tests every claim`
+
+```
+I'm the author. Surl is a .NET 10 server built to answer every scheme curl can request (HTTP,
+FTP, SSH, mail, WebSocket, LDAP, brokers and more). To document it I wrote Surly, a free
+cookbook where every recipe pairs a surl with a curl and prints the observed result beside each
+claim. CI runs all 7,685 claims on Windows, Linux and macOS.
+
+The .NET parts that might interest this sub:
+- Surly.Surl.Console: surl as a .NET tool
+- Surly.Surl.Api: start surl servers in-process from a test suite
+- Surly.Surl.Mcp: an MCP server so an AI agent can start, list and stop surl servers
+
+Book: https://surly.ohreallymedia.com
+Source: https://github.com/StewartScottRogers/Surl
+
+Happy to answer questions about how the claims are verified.
+```
+
+### r/csharp
+
+**Title:** `Spinning up real protocol servers (HTTP/2, FTP, SMTP...) inside a C# test with one API`
+
+```
+Author here. Surly.Surl.Api starts Surl protocol servers in-process from a .NET test, so a test
+can talk to a real HTTP/2, FTP or mail server and stop it afterwards, with no Docker.
+
+344 of the recipes in Surly, my free cookbook for surl and curl, are written as C# programs
+that do exactly this, and every claim they make is run as a test on Windows, Linux and macOS.
+
+https://surly.ohreallymedia.com
+```
+
+(Add one short real code sample from a C# recipe before posting: pick one on the site and paste
+its Solution block. Code gets far more engagement than links on r/csharp.)
+
+---
+
+## 4. Agent-builder community
+
+**Where:** one of: r/LocalLLaMA, an agent framework's Discord (#showcase channels), or the MCP
+community Discord. Pick the one you already read.
+
+```
+Built something for agents rather than people: a corpus of 1,036 network recipes where every
+answer is checked. Each recipe is JSON (servers, commands, timeouts, expected output) behind an
+llms.txt and an index.jsonl, so an agent can find a recipe by protocol, option or exit code and
+run it instead of guessing curl flags. 345 recipes are written as an agent driving surl and curl
+over MCP (NuGet: Surly.Surl.Mcp).
+
+llms.txt: https://surly.ohreallymedia.com/llms.txt
+Schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
+```
+
+---
+
+## 5. Product Hunt
+
+Skip for now, as the plan says: better when there is a second title.
