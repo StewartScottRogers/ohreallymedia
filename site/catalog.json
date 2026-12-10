@@ -113,6 +113,9 @@
         ],
         "date_published": "",
         "isbn": "",
+        "same_as": [
+          "https://openlibrary.org/books/OL63760810M/Surly_The_Surl_and_Curl_Cookbook"
+        ],
         "schema": {}
       }
     }

@@ -169,7 +169,7 @@ def book_schema(b, page_url):
             "url": page_url, "image": absolute_url(b["cover"]), "inLanguage": LANGUAGE,
             "author": person_schema(b["author"]), "publisher": {"@id": ORGANIZATION_ID},
             "creativeWorkStatus": b.get("status", ""), "license": b.get("license_url", ""),
-            "sameAs": [link["url"] for link in b.get("links", [])],
+            "sameAs": [link["url"] for link in b.get("links", [])] + book_seo.get("same_as", []),
             "keywords": ", ".join(book_seo.get("keywords", [])),
             "isbn": book_seo.get("isbn", ""), "datePublished": book_seo.get("date_published", "")}
     book.update(book_seo.get("schema", {}))
