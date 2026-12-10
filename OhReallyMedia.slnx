@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+    <File Path="build.py" />
+    <File Path="hrdrClaudeNative.cmd" />
+    <File Path="Start-ClaudeCode.cmd" />
+  </Folder>
+  <Project Path=".github/OhReallyMedia.GitHub.shproj" />
+  <Project Path="site/OhReallyMedia.Site.shproj" />
+</Solution>
