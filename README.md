@@ -40,6 +40,10 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 
 ### Getting into search engines
 
+**Scripted:** `python tools/submit_search_engines.py` gets verification codes from Google and Bing, writes them to `catalog.json`, rebuilds, commits, pushes, waits for the deploy, verifies ownership, adds the Search Console property and submits the sitemap to both, then runs IndexNow. Safe to re-run. It needs two one-time credentials in `tools/.secrets/` (ignored by git); the setup steps are at the top of the script.
+
+**By hand**, if you would rather click through:
+
 1. **Google Search Console** (search.google.com/search-console): add `https://www.ohreallymedia.com/` as a URL-prefix property, choose the HTML tag method, paste the `content` value into `verification.google`, build and push, then click Verify. Then Sitemaps: submit `sitemap.xml`.
 2. **Bing Webmaster Tools** (bing.com/webmasters): sign in and import the site from Google Search Console, or verify with `verification.bing`. Submit `sitemap.xml`. Bing's index also feeds Yahoo, DuckDuckGo and Ecosia.
 3. **IndexNow**: after each deploy, run `python tools/submit_indexnow.py` (or `--since YYYY-MM-DD` for only changed pages). Notifies Bing, Yandex, Seznam and Naver at once.
