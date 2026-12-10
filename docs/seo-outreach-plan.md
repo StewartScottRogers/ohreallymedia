@@ -33,6 +33,13 @@ Tick items off as you go. Each phase is independent; finish one before starting 
       - Optional later: llmstxt.app and llmstxtdirectory.org web forms.
 - [ ] **Awesome lists.** Look for active `awesome-dotnet`, `awesome-curl` / HTTP-tooling and `awesome-llms-txt` lists.
       Add Surly only where it fits the list's scope. One focused PR each.
+      Researched 2026-12-10 (merges since 2026-09-10 in brackets):
+      - [ ] SecretiveShell/Awesome-llms-txt [50]: one line each for both llms.txt files, alphabetical.
+      - [ ] nyquist/awesome-networking [12]: Surly book under "Knowledge Resources".
+      - [ ] punkpeye/awesome-mcp-servers [50, 99k stars]: Surl.Mcp server (NuGet Surly.Surl.Mcp, repo
+            StewartScottRogers/Surl). Needs first: a glama.ai MCP listing and a backlink to it in the Surl README.
+      - Skipped: quozd/awesome-dotnet and thangchung/awesome-dotnet-core (no merges since 2026-03 / 2024-08,
+        200+ open PRs), awesome-curl lists (tiny, dead), denji/awesome-http-benchmark (2 merges, weak fit).
 - [ ] **NuGet.** If the Surl or Curl ports are published as packages, set each package's project URL or README link
       to the Surly page.
 
