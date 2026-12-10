@@ -68,7 +68,9 @@ Post once per place, with a different angle each time. Link to the book page, no
       posts. Revisit after a few weeks of genuine commenting there.
        r/dotnet and r/csharp (the .NET 10 programs), r/programming only if the HN post does well.
       Read each subreddit's self-promotion rules first.
-- [ ] **Agent-builder communities.** One post where people build with LLMs (for example r/LocalLLaMA or an agent
+- [ ] **Agent-builder communities.** Parked 2026-12-10: Stewart isn't in any AI/MCP Discord, and r/LocalLLaMA needs an
+      older Reddit account. Draft ready in `docs/outreach/launch-posts.md` section 4.
+      One post where people build with LLMs (for example r/LocalLLaMA or an agent
       framework's Discord) about the machine-readable `llms.txt` / `index.json` design.
 - [x] **LinkedIn post** (added 2026-12-10). Posted 2026-12-10:
       https://www.linkedin.com/posts/stewartscottrogers_dotnet-csharp-curl-share-7536807003449565185-5U0X/
