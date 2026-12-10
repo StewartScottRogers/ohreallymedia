@@ -4,10 +4,10 @@
 
 ## Titles
 
-- [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,032 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.
-  - llms_txt: https://stewartscottrogers.github.io/Surly/llms.txt
-  - index_json: https://stewartscottrogers.github.io/Surly/index.json
-  - schema: https://stewartscottrogers.github.io/Surly/schema/recipe.schema.json
+- [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,036 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.
+  - llms_txt: https://surly.ohreallymedia.com/llms.txt
+  - index_json: https://surly.ohreallymedia.com/index.json
+  - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
 
 ## Contact
 

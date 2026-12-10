@@ -53,26 +53,26 @@
       "author": "Stewart Rogers",
       "cover": "assets/surly-cover.svg",
       "cover_alt": "Cover of Surly: a scowling Gila monster in black and orange on sand",
-      "summary": "1,032 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
+      "summary": "1,036 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for the Surl and Curl tools (C# / .NET 10 ports). Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. It is written for three readers: people, AI agents and test runners.",
       "facts": [
         {
-          "value": "1,032",
+          "value": "1,036",
           "label": "recipes"
         },
         {
-          "value": "7,664",
+          "value": "7,685",
           "label": "checked claims"
         },
         {
-          "value": "67",
+          "value": "68",
           "label": "protocols"
         }
       ],
       "links": [
         {
           "label": "Read the book",
-          "url": "https://stewartscottrogers.github.io/Surly/",
+          "url": "https://surly.ohreallymedia.com/",
           "primary": true
         },
         {
@@ -81,13 +81,13 @@
         },
         {
           "label": "For AI agents (llms.txt)",
-          "url": "https://stewartscottrogers.github.io/Surly/llms.txt"
+          "url": "https://surly.ohreallymedia.com/llms.txt"
         }
       ],
       "machine_readable": {
-        "llms_txt": "https://stewartscottrogers.github.io/Surly/llms.txt",
-        "index_json": "https://stewartscottrogers.github.io/Surly/index.json",
-        "schema": "https://stewartscottrogers.github.io/Surly/schema/recipe.schema.json"
+        "llms_txt": "https://surly.ohreallymedia.com/llms.txt",
+        "index_json": "https://surly.ohreallymedia.com/index.json",
+        "schema": "https://surly.ohreallymedia.com/schema/recipe.schema.json"
       },
       "license": "Text: CC BY-ND 4.0. Code: Apache 2.0.",
       "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
