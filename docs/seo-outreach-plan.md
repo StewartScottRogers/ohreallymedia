@@ -31,7 +31,7 @@ Tick items off as you go. Each phase is independent; finish one before starting 
         https://github.com/thedaviddias/llms-txt-hub/pull/3134 (Oh Really Media + Surly). Waiting on maintainer.
       - dlrust/llmstxt-site: skipped, abandoned since March 2025.
       - Optional later: llmstxt.app and llmstxtdirectory.org web forms.
-- [ ] **Awesome lists.** Look for active `awesome-dotnet`, `awesome-curl` / HTTP-tooling and `awesome-llms-txt` lists.
+- [x] **Awesome lists.** Look for active `awesome-dotnet`, `awesome-curl` / HTTP-tooling and `awesome-llms-txt` lists.
       Add Surly only where it fits the list's scope. One focused PR each.
       Researched 2026-12-10 (merges since 2026-09-10 in brackets):
       - [x] SecretiveShell/Awesome-llms-txt [50]: opened https://github.com/SecretiveShell/Awesome-llms-txt/pull/697
