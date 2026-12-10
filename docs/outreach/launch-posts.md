@@ -88,6 +88,8 @@ a recipe is wrong or unclear.
 
 ## 2. dev.to article
 
+**PUBLISHED 2026-12-10:** https://dev.to/stewartscottrogers/documentation-that-tests-itself-7685-checked-claims-about-curl-29hg
+
 **Where:** https://dev.to/new. Tags (max 4): `curl`, `testing`, `dotnet`, `documentation`.
 **Canonical URL:** leave empty. A canonical URL must point to the same article published elsewhere first,
 and ohreallymedia.com has no articles section yet. (If you want the canonical credit, Claude can add an
@@ -156,7 +158,7 @@ doubles as a conformance suite: point `SURLY_CURL` or `SURLY_SURL` at another bu
 
 ## Read it
 
-Surly is free to read at https://surly.ohreallymedia.com: 1,036 recipes across 68 protocols,
+Surly is free to read at [surly.ohreallymedia.com](https://surly.ohreallymedia.com): 1,036 recipes across 68 protocols,
 from serving one file up to Kafka, gRPC and end-to-end scenarios. It's a preview edition,
 published by Oh Really Media (https://www.ohreallymedia.com). Corrections are very welcome.
 

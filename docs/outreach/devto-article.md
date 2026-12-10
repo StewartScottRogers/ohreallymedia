@@ -47,6 +47,6 @@ Every recipe is also data: `recipes/<key>.json` lists its servers and their read
 
 ## Read it
 
-Surly is free to read at https://surly.ohreallymedia.com: 1,036 recipes across 68 protocols, from serving one file up to Kafka, gRPC and end-to-end scenarios. It's a preview edition, published by Oh Really Media (https://www.ohreallymedia.com). Corrections are very welcome.
+Surly is free to read at [surly.ohreallymedia.com](https://surly.ohreallymedia.com): 1,036 recipes across 68 protocols, from serving one file up to Kafka, gRPC and end-to-end scenarios. It's a preview edition, published by Oh Really Media (https://www.ohreallymedia.com). Corrections are very welcome.
 
 One caution: Surl, Curl and Surly are built by a dark factory, AI agents working with little to no human intervention, so they change at the speed of AI. By the time you read this, the counts and versions above have likely moved on; the book's home page always shows the current ones, and every recipe page names the versions it was verified against.
