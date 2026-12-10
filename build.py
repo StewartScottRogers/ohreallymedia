@@ -1,37 +1,282 @@
 """Builds the static site from catalog.json.  Run:  python build.py
-Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, llms.txt.
-To add a book: add an entry to catalog.json, then run this script."""
+Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, 404.html,
+llms.txt, sitemap.xml, robots.txt, site.webmanifest and (when a key is set) the IndexNow key file.
+To add a book: add an entry to catalog.json, then run this script.
+
+SEO is driven by catalog.json, so nothing here needs editing for routine changes:
+  publisher.seo   site-wide settings: language, icons, share image, verification codes, robots rules
+  pages.<file>    title / description / image / noindex / schema overrides for one page
+  books[].seo     the same overrides for a book page, plus keywords, isbn and date_published
+See README.md for every key. The build prints SEO warnings; it never fails on them."""
 import json
+import re
+import struct
+from datetime import date
 from html import escape as e
 from pathlib import Path
+from urllib.parse import urlparse
+from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).parent / "site"
 DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
+SEO = PUB.get("seo", {})
+PAGE_OVERRIDES = DATA.get("pages", {})
+BASE_URL = PUB["site_url"].rstrip("/") + "/"
+ROOT_PATH = urlparse(BASE_URL).path  # "/" when the site is served at the domain root
+LANGUAGE = SEO.get("language", "en")
+ORGANIZATION_ID = BASE_URL + "#organization"
+WEBSITE_ID = BASE_URL + "#website"
+TODAY = date.today().isoformat()
+
 FOOTER = ("Copyright (c) 2026 Stewart Rogers. Book text is under "
           '<a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a>; '
           'example code under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. '
           "Published by " + e(PUB["name"]) + ".")
 
+VERIFICATION_META_NAMES = {
+    "google": "google-site-verification",
+    "bing": "msvalidate.01",
+    "yandex": "yandex-verification",
+    "baidu": "baidu-site-verification",
+    "naver": "naver-site-verification",
+    "pinterest": "p:domain_verify",
+    "facebook": "facebook-domain-verification",
+}
 
-def page(path, title, body, desc, current=""):
-    depth = path.count("/")
-    up = "../" * depth
+warnings = []
+sitemap_entries = []  # (absolute url, lastmod)
+indexed_titles, indexed_descriptions = [], []
+
+
+def absolute_url(site_path):
+    """Absolute URL for a path inside site/. index.html files map to their folder."""
+    if re.match(r"https?://", site_path):
+        return site_path
+    if site_path == "index.html":
+        return BASE_URL
+    if site_path.endswith("/index.html"):
+        site_path = site_path[: -len("index.html")]
+    return BASE_URL + site_path
+
+
+def image_size(site_path):
+    """(width, height) of a PNG, JPEG, GIF or SVG under site/, or None."""
+    file = ROOT / site_path
+    if not file.exists():
+        warnings.append(f"missing image: {site_path}")
+        return None
+    data = file.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return struct.unpack("<HH", data[6:10])
+    if data[:2] == b"\xff\xd8":
+        offset = 2
+        while offset < len(data) - 9:
+            marker, length = data[offset + 1], struct.unpack(">H", data[offset + 2:offset + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2):
+                height, width = struct.unpack(">HH", data[offset + 5:offset + 9])
+                return width, height
+            offset += 2 + length
+    if file.suffix == ".svg":
+        svg_tag = re.search(r"<svg\b[^>]*>", data.decode("utf-8", "ignore"))
+        if svg_tag:
+            width = re.search(r'\bwidth="(\d+)', svg_tag[0])
+            height = re.search(r'\bheight="(\d+)', svg_tag[0])
+            if width and height:
+                return int(width[1]), int(height[1])
+    return None
+
+
+def image_mime_type(site_path):
+    return {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
+            ".webp": "image/webp", ".svg": "image/svg+xml"}.get(Path(site_path).suffix.lower(), "")
+
+
+def img_tag(site_path, alt, up, lazy=False):
+    size = image_size(site_path)
+    dimensions = f' width="{size[0]}" height="{size[1]}"' if size else ""
+    loading = ' loading="lazy" decoding="async"' if lazy else ""
+    if not alt:
+        warnings.append(f"image without alt text: {site_path}")
+    return f'<img src="{up}{e(site_path)}" alt="{e(alt)}"{dimensions}{loading}>'
+
+
+def first_non_empty(*values):
+    return next((value for value in values if value), "")
+
+
+def organization_schema():
+    organization = {"@type": "Organization", "@id": ORGANIZATION_ID, "name": PUB["name"], "url": BASE_URL,
+                    "description": PUB["description"]}
+    logo = SEO.get("logo")
+    if logo:
+        organization["logo"] = {"@type": "ImageObject", "url": absolute_url(logo)}
+        size = image_size(logo)
+        if size:
+            organization["logo"].update(width=size[0], height=size[1])
+    same_as = SEO.get("same_as") or [PUB.get("github")]
+    organization["sameAs"] = [url for url in same_as if url]
+    return organization
+
+
+def website_schema():
+    return {"@type": "WebSite", "@id": WEBSITE_ID, "url": BASE_URL, "name": PUB["name"],
+            "description": PUB["description"], "publisher": {"@id": ORGANIZATION_ID}, "inLanguage": LANGUAGE}
+
+
+def breadcrumb_schema(page_url, crumbs):
+    items = [{"@type": "ListItem", "position": position, "name": name, "item": absolute_url(path)}
+             for position, (name, path) in enumerate([("Home", "index.html")] + list(crumbs), start=1)]
+    return {"@type": "BreadcrumbList", "@id": page_url + "#breadcrumb", "itemListElement": items}
+
+
+def book_list_schema():
+    return {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListUnordered",
+            "numberOfItems": len(BOOKS),
+            "itemListElement": [{"@type": "ListItem", "position": position, "name": f"{b['title']}: {b['subtitle']}",
+                                 "url": absolute_url(f"books/{b['slug']}.html")}
+                                for position, b in enumerate(BOOKS, start=1)]}
+
+
+def book_schema(b, page_url):
+    book_seo = b.get("seo", {})
+    book = {"@type": "Book", "@id": page_url + "#book", "name": b["title"], "alternativeHeadline": b["subtitle"],
+            "headline": f"{b['title']}: {b['subtitle']}", "description": b["description"], "abstract": b["summary"],
+            "url": page_url, "image": absolute_url(b["cover"]), "inLanguage": LANGUAGE,
+            "author": {"@type": "Person", "name": b["author"]}, "publisher": {"@id": ORGANIZATION_ID},
+            "creativeWorkStatus": b.get("status", ""), "license": b.get("license_url", ""),
+            "sameAs": [link["url"] for link in b.get("links", [])],
+            "keywords": ", ".join(book_seo.get("keywords", [])),
+            "isbn": book_seo.get("isbn", ""), "datePublished": book_seo.get("date_published", "")}
+    book.update(book_seo.get("schema", {}))
+    return {key: value for key, value in book.items() if value not in ("", [], None)}
+
+
+def json_ld(graph):
+    text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+    return '<script type="application/ld+json">\n' + text.replace("</", "<\\/") + "\n</script>"
+
+
+def head_tags(*, title, description, page_url, up, image, image_alt, og_type, noindex, extra_og=()):
+    image_url = absolute_url(image) if image else ""
+    image_size_found = image_size(image) if image and not re.match(r"https?://", image) else None
+    robots = "noindex, follow" if noindex else SEO.get("robots", "index, follow")
+    tags = [
+        f"<title>{e(title)}</title>",
+        f'<meta name="description" content="{e(description)}">',
+        f'<meta name="robots" content="{e(robots)}">',
+    ]
+    if not noindex:
+        tags.append(f'<link rel="canonical" href="{e(page_url)}">')
+    tags += [f'<meta name="{name}" content="{e(SEO["verification"][key])}">'
+             for key, name in VERIFICATION_META_NAMES.items() if SEO.get("verification", {}).get(key)]
+    tags += [
+        f'<meta name="author" content="{e(PUB["name"])}">',
+        '<meta name="color-scheme" content="light dark">',
+        f'<meta name="theme-color" content="{e(SEO.get("theme_color", "#000000"))}">',
+        f'<meta property="og:site_name" content="{e(PUB["name"])}">',
+        f'<meta property="og:type" content="{e(og_type)}">',
+        f'<meta property="og:title" content="{e(title)}">',
+        f'<meta property="og:description" content="{e(description)}">',
+        f'<meta property="og:url" content="{e(page_url)}">',
+        f'<meta property="og:locale" content="{e(SEO.get("locale", "en_US"))}">',
+    ]
+    if image_url:
+        tags.append(f'<meta property="og:image" content="{e(image_url)}">')
+        if image_mime_type(image):
+            tags.append(f'<meta property="og:image:type" content="{image_mime_type(image)}">')
+        if image_size_found:
+            tags.append(f'<meta property="og:image:width" content="{image_size_found[0]}">')
+            tags.append(f'<meta property="og:image:height" content="{image_size_found[1]}">')
+        tags.append(f'<meta property="og:image:alt" content="{e(image_alt)}">')
+    tags += [f'<meta property="{e(prop)}" content="{e(value)}">' for prop, value in extra_og if value]
+    tags.append(f'<meta name="twitter:card" content="{"summary_large_image" if image_url else "summary"}">')
+    if SEO.get("twitter_site"):
+        tags.append(f'<meta name="twitter:site" content="{e(SEO["twitter_site"])}">')
+    tags += [f'<meta name="twitter:title" content="{e(title)}">',
+             f'<meta name="twitter:description" content="{e(description)}">']
+    if image_url:
+        tags += [f'<meta name="twitter:image" content="{e(image_url)}">',
+                 f'<meta name="twitter:image:alt" content="{e(image_alt)}">']
+    if SEO.get("favicon"):
+        tags.append(f'<link rel="icon" href="{up}{e(SEO["favicon"])}" type="{image_mime_type(SEO["favicon"])}">')
+    if SEO.get("apple_touch_icon"):
+        tags.append(f'<link rel="apple-touch-icon" href="{up}{e(SEO["apple_touch_icon"])}">')
+    tags += [f'<link rel="manifest" href="{up}site.webmanifest">',
+             f'<link rel="alternate" type="text/plain" href="{up}llms.txt" title="llms.txt">',
+             f'<link rel="alternate" type="application/json" href="{up}catalog.json" title="Catalog data">',
+             f'<link rel="sitemap" type="application/xml" href="{up}sitemap.xml">']
+    return "\n".join(tags)
+
+
+def check_lengths(path, title, description):
+    if not 10 <= len(title) <= 60:
+        warnings.append(f"{path}: title is {len(title)} characters (aim for 10-60): {title}")
+    if not 50 <= len(description) <= 160:
+        warnings.append(f"{path}: description is {len(description)} characters (aim for 50-160)")
+
+
+def previous_lastmods():
+    sitemap = ROOT / "sitemap.xml"
+    if not sitemap.exists():
+        return {}
+    text = sitemap.read_text(encoding="utf-8")
+    return dict(re.findall(r"<loc>(.*?)</loc>\s*<lastmod>(.*?)</lastmod>", text))
+
+
+PREVIOUS_LASTMODS = previous_lastmods()
+
+
+def page(path, title, body, description, current="", *, overrides=None, og_type="website", page_type="WebPage",
+         crumbs=(), main_entity=None, extra_og=(), in_sitemap=True, root_relative=False):
+    """Writes one page. overrides comes from catalog.json (pages.<path> or a book's seo block)."""
+    overrides = {**PAGE_OVERRIDES.get(path, {}), **(overrides or {})}
+    title = first_non_empty(overrides.get("title"), title)
+    description = first_non_empty(overrides.get("description"), description)
+    image = first_non_empty(overrides.get("image"), SEO.get("default_image"))
+    image_alt = first_non_empty(overrides.get("image_alt"), SEO.get("default_image_alt"), title)
+    noindex = bool(overrides.get("noindex")) or path in SEO.get("noindex", [])
+    page_url = absolute_url(path)
+
+    up = ROOT_PATH if root_relative else "../" * path.count("/")
+    home = up or "./"
     nav = [("catalog.html", "Catalog"), ("agents.html", "For AI agents"), ("about.html", "About")]
     links = "".join(
-        f'<a href="{up}{h}"{" aria-current=page" if h == current else ""}>{t}</a>' for h, t in nav)
+        f'<a href="{up}{href}"{" aria-current=page" if href == current else ""}>{text}</a>' for href, text in nav)
+
+    web_page = {"@type": page_type, "@id": page_url + "#webpage", "url": page_url, "name": title,
+                "description": description, "isPartOf": {"@id": WEBSITE_ID}, "inLanguage": LANGUAGE,
+                "publisher": {"@id": ORGANIZATION_ID}}
+    graph = [organization_schema(), website_schema(), web_page]
+    if image:
+        web_page["primaryImageOfPage"] = {"@type": "ImageObject", "url": absolute_url(image)}
+    if crumbs:
+        graph.append(breadcrumb_schema(page_url, crumbs))
+        web_page["breadcrumb"] = {"@id": page_url + "#breadcrumb"}
+    if main_entity and "@id" in main_entity:
+        if len(main_entity) > 1:  # a full entity: add it to the graph and point at it
+            graph.append(main_entity)
+        web_page["mainEntity"] = {"@id": main_entity["@id"]}
+    elif main_entity:
+        web_page["mainEntity"] = main_entity
+    web_page.update(overrides.get("schema", {}))
+
+    head = head_tags(title=title, description=description, page_url=page_url, up=up, image=image,
+                     image_alt=image_alt, og_type=og_type, noindex=noindex, extra_og=extra_og)
     html = f"""<!DOCTYPE html>
-<html lang="en">
+<html lang="{e(LANGUAGE)}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(desc)}">
+{head}
 <link rel="stylesheet" href="{up}theme.css">
 <link rel="stylesheet" href="{up}site.css">
+{json_ld(graph)}
 </head>
 <body>
-<nav class="bar"><div class="wrap"><a class="brand" href="{up}index.html">{e(PUB['name'])}</a>{links}</div></nav>
+<nav class="bar"><div class="wrap"><a class="brand" href="{home}">{e(PUB['name'])}</a>{links}</div></nav>
 <main class="wrap">
 {body}
 </main>
@@ -40,14 +285,22 @@ def page(path, title, body, desc, current=""):
 </html>
 """
     out = ROOT / path
+    unchanged = out.exists() and out.read_text(encoding="utf-8") == html
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+
+    if in_sitemap and not noindex:
+        check_lengths(path, title, description)
+        indexed_titles.append(title)
+        indexed_descriptions.append(description)
+        lastmod = PREVIOUS_LASTMODS.get(page_url, TODAY) if unchanged else TODAY
+        sitemap_entries.append((page_url, lastmod))
 
 
 def card(b, up=""):
     return (f'<a class="book" href="{up}books/{e(b["slug"])}.html">'
-            f'<img src="{up}{e(b["cover"])}" alt="{e(b["cover_alt"])}">'
-            f'<div class="info"><h3>{e(b["title"])}: {e(b["subtitle"])}</h3>'
+            + img_tag(b["cover"], b["cover_alt"], up, lazy=True)
+            + f'<div class="info"><h3>{e(b["title"])}: {e(b["subtitle"])}</h3>'
             f'<p>{e(b["tagline"])}</p></div></a>')
 
 
@@ -62,24 +315,27 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 </section>
 <h2>Catalog</h2>
 {grid}
-""", PUB["description"])
+""", PUB["description"], main_entity=book_list_schema())
 
 # Catalog
 page("catalog.html", "Catalog | " + PUB["name"], f"""
 <section class="hero"><h1>Catalog</h1><p class="lede">Every title from {e(PUB['name'])}.</p></section>
 {grid}
-""", "Catalog of coding cookbooks from " + PUB["name"], "catalog.html")
+""", "Catalog of coding cookbooks from " + PUB["name"], "catalog.html",
+     page_type="CollectionPage", crumbs=[("Catalog", "catalog.html")], main_entity=book_list_schema())
 
 # Book pages
 for b in BOOKS:
+    path = f"books/{b['slug']}.html"
+    book_seo = b.get("seo", {})
     facts = "".join(f'<div class="fact"><b>{e(f["value"])}</b><span>{e(f["label"])}</span></div>' for f in b["facts"])
     buttons = "".join(
         f'<a{"" if l.get("primary") else " class=alt"} href="{e(l["url"])}">{e(l["label"])}</a>' for l in b["links"])
     mr = "".join(f'<li><a href="{e(u)}">{e(k)}</a></li>' for k, u in b["machine_readable"].items())
-    page(f"books/{b['slug']}.html", f"{b['title']}: {b['subtitle']} | {PUB['name']}", f"""
+    page(path, f"{b['title']}: {b['subtitle']} | {PUB['name']}", f"""
 <p class="crumbs"><a href="../catalog.html">Catalog</a> / {e(b['title'])}</p>
 <section class="title-block">
-<img src="../{e(b['cover'])}" alt="{e(b['cover_alt'])}">
+{img_tag(b['cover'], b['cover_alt'], '../')}
 <div>
 <span class="tag">{e(b['status'])}</span>
 <h1>{e(b['title'])}</h1>
@@ -92,7 +348,11 @@ for b in BOOKS:
 </section>
 <h2>Machine-readable files</h2>
 <div class="card"><ul>{mr}</ul></div>
-""", b["summary"])
+""", b["summary"], overrides=book_seo, og_type="book", page_type="ItemPage",
+         crumbs=[("Catalog", "catalog.html"), (b["title"], path)],
+         main_entity=book_schema(b, absolute_url(path)),
+         extra_og=[("book:isbn", book_seo.get("isbn")), ("book:release_date", book_seo.get("date_published"))]
+         + [("book:tag", keyword) for keyword in book_seo.get("keywords", [])])
 
 # About
 page("about.html", "About | " + PUB["name"], f"""
@@ -104,22 +364,73 @@ page("about.html", "About | " + PUB["name"], f"""
 <div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
 <p>Source: <a href="{e(PUB['github'])}">{e(PUB['github'])}</a></p>
-""", PUB["description"], "about.html")
+""", PUB["description"], "about.html", page_type="AboutPage", crumbs=[("About", "about.html")],
+     main_entity={"@id": ORGANIZATION_ID})
 
 # Agents
 page("agents.html", "For AI agents | " + PUB["name"], f"""
 <section class="hero"><h1>For AI agents</h1>
 <p class="lede">Start from <code>llms.txt</code> or <code>catalog.json</code>. Both list every title and where its machine-readable files live.</p></section>
-<pre>{e(PUB['site_url'])}llms.txt
-{e(PUB['site_url'])}catalog.json</pre>
-""", "Machine-readable entry points for " + PUB["name"], "agents.html")
+<pre>{e(BASE_URL)}llms.txt
+{e(BASE_URL)}catalog.json</pre>
+""", "Machine-readable entry points for " + PUB["name"], "agents.html", crumbs=[("For AI agents", "agents.html")])
+
+# 404: GitHub Pages serves it at any missing path, so its links are root-relative.
+page("404.html", "Page not found | " + PUB["name"], f"""
+<section class="hero"><h1>Page not found</h1>
+<p class="lede">That page does not exist. Try the <a href="{ROOT_PATH}catalog.html">catalog</a> or the <a href="{ROOT_PATH}">home page</a>.</p></section>
+""", "The page you asked for does not exist.", overrides={"noindex": True}, in_sitemap=False, root_relative=True)
 
 # llms.txt
 lines = [f"# {PUB['name']}", "", f"> {PUB['description']}", "", "## Titles", ""]
 for b in BOOKS:
-    lines.append(f"- [{b['title']}: {b['subtitle']}]({PUB['site_url']}books/{b['slug']}.html): {b['summary']}")
+    lines.append(f"- [{b['title']}: {b['subtitle']}]({absolute_url('books/' + b['slug'] + '.html')}): {b['summary']}")
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
-lines += ["", "## Catalog data", "", f"- [catalog.json]({PUB['site_url']}catalog.json)", ""]
+lines += ["", "## Catalog data", "", f"- [catalog.json]({BASE_URL}catalog.json)",
+          f"- [sitemap.xml]({BASE_URL}sitemap.xml)", ""]
 (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
-print("built", len(BOOKS), "book(s)")
+
+# sitemap.xml
+urls = "".join(f"  <url>\n    <loc>{xml_escape(url)}</loc>\n    <lastmod>{lastmod}</lastmod>\n  </url>\n"
+               for url, lastmod in sitemap_entries)
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
+                                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                  f"{urls}</urlset>\n", encoding="utf-8")
+
+# robots.txt
+robots = ["User-agent: *", "Allow: /"]
+robots += [f"Disallow: {rule}" for rule in SEO.get("robots_disallow", [])]
+robots += ["", f"Sitemap: {BASE_URL}sitemap.xml", ""]
+(ROOT / "robots.txt").write_text("\n".join(robots), encoding="utf-8")
+
+# site.webmanifest
+icons = []
+if SEO.get("favicon"):
+    icons.append({"src": ROOT_PATH + SEO["favicon"], "type": image_mime_type(SEO["favicon"]), "sizes": "any"})
+for icon_path in ("assets/icons/icon-192.png", "assets/icons/icon-512.png"):
+    size = image_size(icon_path)
+    if size:
+        icons.append({"src": ROOT_PATH + icon_path, "type": "image/png", "sizes": f"{size[0]}x{size[1]}"})
+manifest = {"name": PUB["name"], "short_name": SEO.get("short_name", PUB["name"]), "description": PUB["description"],
+            "lang": LANGUAGE, "start_url": ROOT_PATH, "scope": ROOT_PATH, "display": "browser",
+            "theme_color": SEO.get("theme_color", "#000000"), "background_color": SEO.get("background_color", "#ffffff"),
+            "icons": icons}
+(ROOT / "site.webmanifest").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+# IndexNow key file: lets tools/submit_indexnow.py notify Bing, Yandex, Seznam and Naver of changed pages.
+indexnow_key = SEO.get("indexnow_key", "")
+for old_key_file in ROOT.glob("*.txt"):
+    if re.fullmatch(r"[0-9a-f]{32}", old_key_file.stem) and old_key_file.stem != indexnow_key:
+        old_key_file.unlink()
+if indexnow_key:
+    (ROOT / f"{indexnow_key}.txt").write_text(indexnow_key, encoding="utf-8")
+
+# Duplicate titles and descriptions make pages compete with each other in search results.
+for label, values in (("title", indexed_titles), ("description", indexed_descriptions)):
+    for value in {v for v in values if values.count(v) > 1}:
+        warnings.append(f"duplicate {label}: {value}")
+
+print("built", len(BOOKS), "book(s),", len(sitemap_entries), "page(s) in sitemap.xml")
+for warning in dict.fromkeys(warnings):
+    print("SEO warning:", warning)

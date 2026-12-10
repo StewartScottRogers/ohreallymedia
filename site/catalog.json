@@ -4,7 +4,34 @@
     "tagline": "Coding cookbooks for people and AI agents.",
     "description": "Oh Really Media publishes coding cookbooks: reference books whose examples are executable and checked, written to be read by people and consumed by AI agents.",
     "github": "https://github.com/StewartScottRogers/ohreallymedia",
-    "site_url": "https://stewartscottrogers.github.io/ohreallymedia/"
+    "site_url": "https://www.ohreallymedia.com/",
+    "seo": {
+      "language": "en",
+      "locale": "en_US",
+      "theme_color": "#1C1A17",
+      "background_color": "#F3E6D0",
+      "robots": "index, follow, max-image-preview:large, max-snippet:-1",
+      "favicon": "favicon.svg",
+      "apple_touch_icon": "assets/icons/apple-touch-icon.png",
+      "logo": "assets/icons/icon-512.png",
+      "default_image": "assets/social/home.png",
+      "default_image_alt": "Oh Really Media: coding cookbooks for people and AI agents",
+      "twitter_site": "",
+      "same_as": [
+        "https://github.com/StewartScottRogers/ohreallymedia"
+      ],
+      "verification": {
+        "google": "",
+        "bing": "",
+        "yandex": "",
+        "baidu": "",
+        "naver": "",
+        "pinterest": ""
+      },
+      "indexnow_key": "444720adb947401975c9e2e0cc413110",
+      "noindex": [],
+      "robots_disallow": []
+    }
   },
   "books": [
     {
@@ -19,21 +46,74 @@
       "summary": "1,032 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for the Surl and Curl tools (C# / .NET 10 ports). Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. It is written for three readers: people, AI agents and test runners.",
       "facts": [
-        { "value": "1,032", "label": "recipes" },
-        { "value": "7,664", "label": "checked claims" },
-        { "value": "67", "label": "protocols" }
+        {
+          "value": "1,032",
+          "label": "recipes"
+        },
+        {
+          "value": "7,664",
+          "label": "checked claims"
+        },
+        {
+          "value": "67",
+          "label": "protocols"
+        }
       ],
       "links": [
-        { "label": "Read the book", "url": "https://stewartscottrogers.github.io/Surly/", "primary": true },
-        { "label": "Source on GitHub", "url": "https://github.com/StewartScottRogers/Surly" },
-        { "label": "For AI agents (llms.txt)", "url": "https://stewartscottrogers.github.io/Surly/llms.txt" }
+        {
+          "label": "Read the book",
+          "url": "https://stewartscottrogers.github.io/Surly/",
+          "primary": true
+        },
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/StewartScottRogers/Surly"
+        },
+        {
+          "label": "For AI agents (llms.txt)",
+          "url": "https://stewartscottrogers.github.io/Surly/llms.txt"
+        }
       ],
       "machine_readable": {
         "llms_txt": "https://stewartscottrogers.github.io/Surly/llms.txt",
         "index_json": "https://stewartscottrogers.github.io/Surly/index.json",
         "schema": "https://stewartscottrogers.github.io/Surly/schema/recipe.schema.json"
       },
-      "license": "Text: CC BY-ND 4.0. Code: Apache 2.0."
+      "license": "Text: CC BY-ND 4.0. Code: Apache 2.0.",
+      "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "seo": {
+        "title": "",
+        "description": "",
+        "image": "assets/social/surly.png",
+        "image_alt": "Surly: The Surl and Curl Cookbook - Network documentation that proves its claims.",
+        "keywords": [
+          "curl",
+          "HTTP",
+          "networking",
+          "C#",
+          ".NET",
+          "executable documentation",
+          "cookbook"
+        ],
+        "date_published": "",
+        "isbn": "",
+        "schema": {}
+      }
     }
-  ]
+  ],
+  "pages": {
+    "index.html": {},
+    "catalog.html": {
+      "title": "Catalog of coding cookbooks | Oh Really Media",
+      "description": "Every coding cookbook from Oh Really Media: reference books with executable, checked examples for people and AI agents."
+    },
+    "about.html": {
+      "title": "About Oh Really Media | Executable coding cookbooks",
+      "description": "Oh Really Media publishes coding cookbooks whose examples are executable and checked, with plain-text and JSON files that AI agents can use directly."
+    },
+    "agents.html": {
+      "title": "For AI agents: llms.txt and catalog.json | Oh Really Media",
+      "description": "Machine-readable entry points for AI agents: llms.txt and catalog.json list every Oh Really Media title and where its machine-readable files live."
+    }
+  }
 }

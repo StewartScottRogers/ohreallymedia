@@ -8,4 +8,5 @@
   </Folder>
   <Project Path=".github/OhReallyMedia.GitHub.shproj" />
   <Project Path="site/OhReallyMedia.Site.shproj" />
+  <Project Path="tools/OhReallyMedia.Tools.shproj" />
 </Solution>

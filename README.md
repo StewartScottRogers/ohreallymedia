@@ -4,7 +4,43 @@ Plain static site. No .NET, no build output, no DLLs. The only tool is Python 3 
 
 - **Preview:** `python -m http.server 8000 -d site`, then open http://localhost:8000
 - **Rebrand:** edit `site/theme.css` only (colours, fonts, radius, width).
-- **Add a book:** add an entry to `site/catalog.json`, put its cover in `site/assets/`, run `python build.py`.
-- **Publish:** the contents of `site/` are the site. Host them on GitHub Pages.
+- **Add a book:** add an entry to `site/catalog.json`, put its cover in `site/assets/`, run `python tools/make_images.py` (share card), then `python build.py`.
+- **Publish:** the contents of `site/` are the site. Pushing to `main` deploys it to GitHub Pages at https://www.ohreallymedia.com/.
 
 Design note: the layout uses generic web patterns only. No third-party logos, names, colours or artwork.
+
+## SEO
+
+`build.py` generates all of it from `site/catalog.json`. Edit the JSON, run `python build.py`, and read any `SEO warning:` lines it prints (title or description length, missing alt text, missing images, duplicates).
+
+Every indexable page gets: title, meta description, canonical URL, robots meta, Open Graph and Twitter/X card tags with a 1200x630 image, favicon and app icons, and JSON-LD structured data (Organization, WebSite, the page type, BreadcrumbList, and Book on book pages). The build also writes `sitemap.xml` (a page's `lastmod` changes only when its HTML changes), `robots.txt`, `site.webmanifest`, `404.html` (noindex) and `llms.txt`.
+
+### Settings in `site/catalog.json`
+
+| Where | Key | What it does |
+|---|---|---|
+| `publisher` | `site_url` | Base of every canonical, sitemap and share URL. Must be the live address. |
+| `publisher.seo` | `language`, `locale` | `<html lang>`, `og:locale`, `inLanguage`. |
+| | `robots` | Robots meta for indexable pages. |
+| | `favicon`, `apple_touch_icon`, `logo` | Icon paths under `site/`. `logo` is the Organization logo in search results. |
+| | `default_image`, `default_image_alt` | Share image for pages without their own. |
+| | `theme_color`, `background_color` | Browser UI colour and manifest colours. |
+| | `twitter_site` | Your X handle, e.g. `@ohreallymedia`. Blank leaves it out. |
+| | `same_as` | Your official profiles (GitHub, LinkedIn, X...). Tells search engines they are the same organization. |
+| | `verification` | Codes from each search console: `google`, `bing`, `yandex`, `baidu`, `naver`, `pinterest`, `facebook`. Blank ones are left out. |
+| | `indexnow_key` | 32 hex characters. The build publishes `<key>.txt` for IndexNow. |
+| | `noindex` | Page paths to keep out of search, e.g. `["agents.html"]`. |
+| | `robots_disallow` | Paths for `Disallow:` lines in `robots.txt`. |
+| `pages.<file>` | `title`, `description`, `image`, `image_alt`, `noindex`, `schema` | Overrides for one page. `schema` merges extra JSON-LD into the page entity. |
+| `books[].seo` | the same keys, plus `keywords`, `isbn`, `date_published` | Book page overrides. `schema` merges into the Book entity. Blank values are skipped. |
+
+### Images
+
+`python tools/make_images.py` renders the share cards (`site/assets/social/`) and icons (`site/assets/icons/`) with headless Edge or Chrome, using the colours in `theme.css`. Run it after changing a book, the theme or `site/favicon.svg`. Set `BROWSER_PATH` if the browser is not found.
+
+### Getting into search engines
+
+1. **Google Search Console** (search.google.com/search-console): add `https://www.ohreallymedia.com/` as a URL-prefix property, choose the HTML tag method, paste the `content` value into `verification.google`, build and push, then click Verify. Then Sitemaps: submit `sitemap.xml`.
+2. **Bing Webmaster Tools** (bing.com/webmasters): sign in and import the site from Google Search Console, or verify with `verification.bing`. Submit `sitemap.xml`. Bing's index also feeds Yahoo, DuckDuckGo and Ecosia.
+3. **IndexNow**: after each deploy, run `python tools/submit_indexnow.py` (or `--since YYYY-MM-DD` for only changed pages). Notifies Bing, Yandex, Seznam and Naver at once.
+4. **Optional**: Yandex Webmaster, Naver Search Advisor and Baidu Ziyuan if you want those markets; each has a verification key above.
