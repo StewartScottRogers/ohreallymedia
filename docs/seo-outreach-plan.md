@@ -21,9 +21,10 @@ Tick items off as you go. Each phase is independent; finish one before starting 
 
 ## Phase 2: Directories that fit exactly (about 1 hour)
 
-- [ ] **free-programming-books** (EbookFoundation on GitHub, one of the most-starred repos on the site). Surly is free
+- [x] **free-programming-books** (EbookFoundation on GitHub, one of the most-starred repos on the site). Surly is free
       to read online, which is their main rule. Read their CONTRIBUTING page, then open a pull request adding Surly
       under the right subject (networking / HTTP). Claude can draft the PR.
+      (Opened 2026-12-10: https://github.com/EbookFoundation/free-programming-books/pull/13771. Waiting on maintainer review.)
 - [ ] **llms.txt directories.** The site and Surly both ship `llms.txt`, so list both:
       - dlrust/llmstxt-site on GitHub: pull request editing `data.json`
       - llmstxt.app / llms.txt hub / llmstxtdirectory.org: web forms or a message to the maker
