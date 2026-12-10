@@ -37,7 +37,8 @@ Tick items off as you go. Each phase is independent; finish one before starting 
       - [x] SecretiveShell/Awesome-llms-txt [50]: opened https://github.com/SecretiveShell/Awesome-llms-txt/pull/697
             (its CI waits for maintainer approval; the check passed locally).
       - [x] nyquist/awesome-networking [12]: opened https://github.com/nyquist/awesome-networking/pull/85
-      - [ ] punkpeye/awesome-mcp-servers [50, 99k stars]: Surl.Mcp server (NuGet Surly.Surl.Mcp, repo
+      - [x] punkpeye/awesome-mcp-servers [50, 99k stars]: opened https://github.com/punkpeye/awesome-mcp-servers/pull/22474
+            (check-submission passed; Glama listing live; README backlink in Surl 68f40c3). Surl.Mcp server (NuGet Surly.Surl.Mcp, repo
             StewartScottRogers/Surl). Needs first: a glama.ai MCP listing and a backlink to it in the Surl README.
             Glama: not listed yet (checked 2026-12-10). Stewart signs in at glama.ai with GitHub and clicks
             "Add Server" with https://github.com/StewartScottRogers/Surl; personal repo, so no glama.json needed.
