@@ -1,0 +1,70 @@
+# SEO outreach plan: getting ohreallymedia.com referenced around the web
+
+Goal: real, relevant links and mentions pointing at https://www.ohreallymedia.com/ and its book pages.
+Rule for every item: only places where a developer or an AI-agent builder would actually look. No paid links,
+link farms, bulk "submit to 500 directories" services or comment spam: Google ignores them at best and penalizes at worst.
+
+Tick items off as you go. Each phase is independent; finish one before starting the next.
+
+## Phase 1: Links you control (about 30 minutes, do first)
+
+- [ ] **GitHub: ohreallymedia repo.** Set the website to `https://www.ohreallymedia.com/`, add a description and topics
+      (`publishing`, `cookbook`, `llms-txt`, `static-site`). Claude can do this with `gh repo edit`.
+- [ ] **GitHub: Surly repo.** Add a "Published by Oh Really Media" link to the README pointing at
+      `https://www.ohreallymedia.com/books/surly.html`. Keep the existing website link to the book itself.
+- [ ] **GitHub profile.** Put `https://www.ohreallymedia.com/` in the Website field of your profile.
+- [ ] **Social profiles.** Add the site link to each profile you use (LinkedIn, X, Bluesky, Mastodon). A LinkedIn
+      company page for Oh Really Media is worth creating.
+- [ ] **Tell search engines these are you.** Send Claude each profile URL. They go into `publisher.seo.same_as` in
+      `site/catalog.json`, then build and push.
+
+## Phase 2: Directories that fit exactly (about 1 hour)
+
+- [ ] **free-programming-books** (EbookFoundation on GitHub, one of the most-starred repos on the site). Surly is free
+      to read online, which is their main rule. Read their CONTRIBUTING page, then open a pull request adding Surly
+      under the right subject (networking / HTTP). Claude can draft the PR.
+- [ ] **llms.txt directories.** The site and Surly both ship `llms.txt`, so list both:
+      - dlrust/llmstxt-site on GitHub: pull request editing `data.json`
+      - llmstxt.app / llms.txt hub / llmstxtdirectory.org: web forms or a message to the maker
+- [ ] **Awesome lists.** Look for active `awesome-dotnet`, `awesome-curl` / HTTP-tooling and `awesome-llms-txt` lists.
+      Add Surly only where it fits the list's scope. One focused PR each.
+- [ ] **NuGet.** If the Surl or Curl ports are published as packages, set each package's project URL or README link
+      to the Surly page.
+
+## Phase 3: Launch posts (about 2 hours spread over a week)
+
+Post once per place, with a different angle each time. Link to the book page, not the home page.
+
+- [ ] **Hacker News: Show HN.** Suggested title: "Show HN: Surly – 1,032 curl recipes that print proof of each claim".
+      Post on a weekday morning US time, and stay around to answer comments.
+- [ ] **dev.to article.** "Documentation that tests itself: how Surly checks 7,664 claims." Set the article's
+      canonical URL to the Surly page so the credit goes to your site.
+- [ ] **Reddit.** r/dotnet and r/csharp (the .NET 10 ports), r/programming only if the HN post does well.
+      Read each subreddit's self-promotion rules first.
+- [ ] **Agent-builder communities.** One post where people build with LLMs (for example r/LocalLLaMA or an agent
+      framework's Discord) about the machine-readable `llms.txt` / `index.json` design.
+- [ ] **Product Hunt** (optional). Better once a second title exists.
+
+## Phase 4: Book identity (about 1 hour, plus waiting)
+
+- [ ] **ISBN.** Buy one for Surly (in the US: Bowker, myidentifiers.com). Unlocks library and bookstore listings.
+      Put it in `books[].seo.isbn` in `catalog.json`; the build adds it to the structured data.
+- [ ] **Open Library.** Add Surly as a work and edition, with links to the site.
+- [ ] **Goodreads.** Add the book through the librarian request flow and claim your author profile.
+- [ ] **Publication date.** Set `books[].seo.date_published` once it is final.
+
+## Phase 5: Keep it going (about 30 minutes a month)
+
+- [ ] **Search Console > Links** and **Bing Webmaster > Backlinks**: check which of the above are counted.
+- [ ] **Search Console > Performance**: see which searches bring people in, and adjust page titles to match.
+- [ ] **New content = new reasons to link.** Each new book, or a short article on the site about how a recipe was
+      verified, gives Phases 2 and 3 something new to post. (The site has no articles section yet; Claude can add one.)
+- [ ] After each deploy: `python tools/submit_search_engines.py`.
+
+## What Claude can do for you, and what needs you
+
+| Claude can do | Needs you |
+|---|---|
+| GitHub repo settings, README links, `same_as` updates | Social profiles and logins |
+| Draft every PR, post and article | Opening PRs and posting under your name |
+| Add ISBN, dates and articles to the site | Buying the ISBN, Goodreads / Open Library accounts |
