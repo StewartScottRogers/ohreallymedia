@@ -247,6 +247,8 @@ changes at the speed of AI: read the live llms.txt rather than trusting these nu
 
 ## 4b. LinkedIn post
 
+**POSTED 2026-12-10:** https://www.linkedin.com/posts/stewartscottrogers_dotnet-csharp-curl-share-7536807003449565185-5U0X/
+
 **Where:** your LinkedIn feed (Start a post). Weekday morning, your time. Put the link in the post itself;
 LinkedIn shows a preview card for the first link. Each paragraph on one line, so it pastes cleanly.
 
