@@ -76,7 +76,8 @@ Post once per place, with a different angle each time. Link to the book page, no
 
 ## Phase 4: Book identity (about 1 hour, plus waiting)
 
-- [ ] **ISBN.** Buy one for Surly (in the US: Bowker, myidentifiers.com). Unlocks library and bookstore listings.
+- [ ] **ISBN.** Skipped 2026-12-10 while Surly is a preview (free web book). Revisit for PDF/EPUB/print or a second book.
+       Buy one for Surly (in the US: Bowker, myidentifiers.com). Unlocks library and bookstore listings.
       Put it in `books[].seo.isbn` in `catalog.json`; the build adds it to the structured data.
 - [x] **Open Library.** Added 2026-12-10: https://openlibrary.org/books/OL63760810M (work OL47033003W).
       Linked from the site's Book structured data (`books[].seo.same_as`). Description and 20 subjects saved.
