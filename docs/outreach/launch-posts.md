@@ -3,23 +3,26 @@
 Status: DRAFTS. Nothing here has been posted. Each is posted by Stewart, under his own accounts.
 Facts checked against https://surly.ohreallymedia.com/ on 2026-12-10: 1,036 recipes, 7,685 checked claims,
 68 protocols, six parts; 347 recipes for the console, 344 in C#, 345 driven by an AI agent over MCP;
-verified on Windows, Linux and macOS against surl 0.1.18 and Curl 0.4.0-preview.16 (the C# port; the site shows it
-as "curl 8.23.0", the original C curl release the port follows).
+verified on Windows, Linux and macOS (the site says "surl 0.1.18, curl 8.23.0"; the book pins the C# port at
+Curl 0.4.0-preview.16).
 Counts change as the book grows: re-check them on the Surly home page the day you post.
 
 Order: Show HN first (biggest reach, needs you present for ~3 hours), then dev.to a few days later,
 then Reddit, then the agent community. One place per day at most.
 
-The recipes run against **Curl, Stewart's C# port of the curl command line** (confirmed 2026-12-10), not upstream
-curl. Every draft below says so up front, because it is the first thing readers will ask.
+How the testing works (Stewart, 2026-12-10): Stewart tests **both** clients against Surl.
+**The original curl, written in C, is the golden copy**: it is the reference for what is right.
+**Curl, Stewart's C# port on .NET 10, is derived from it** and is checked against the same recipes.
+Both matter. Every draft below says this up front, because "which curl?" is the first thing readers ask.
 
 Expect these follow-up questions. Answers, from Stewart (2026-12-10) and the Surl and Surly repos:
-- **"The page says curl 8.23.0, but your port is 0.4.0-preview?"** 8.23.0 is the release of the original
-  curl, written in C, that the port follows. The book pins the port itself: Curl v0.4.0-preview.16
-  (Surly `Book/build/pins.yml`).
-- **"So the server is only tested by your own client? That's circular."** No. Surl is validated only against
-  upstream C curl, pinned by path and SHA-256 (Surl README, ADR-0003). The port is never used to validate
-  Surl; Surl is then the instrument that measures the port.
+- **"The page says curl 8.23.0, but your port is 0.4.0-preview?"** Two programs, two versions. (Confirm before
+  posting which client's results a recipe page shows; the page names only "curl 8.23.0".) 8.23.0 is
+  the original C curl, the golden copy. 0.4.0-preview.16 is the C# port (Surly `Book/build/pins.yml`).
+- **"So the server is only tested by your own client? That's circular."** No. The original C curl is the
+  golden copy, pinned by path and SHA-256 (Surl README, ADR-0003). Surl is right when the original completes
+  the exchange; the port is never used to validate Surl. Where the port and the original disagree, the
+  original is right.
 - **Naming:** why the port is called Curl, and its relationship to the curl project. (Answer still needed.)
 
 ---
@@ -42,10 +45,10 @@ Hi HN, I'm Stewart. Surly is a free cookbook of network recipes where every clai
 
 Each recipe puts a server (Surl) face to face with a client (Curl), runs both, and prints the
 observed result beside each sentence it backs up. Both are mine, open source, in C# on .NET 10:
-Curl is a port of the curl command line that takes the same options, and Surl is its
-server-side mate, built to answer every scheme curl can request. The recipes verify my port
-(it follows curl 8.23.0, the original C release), not upstream curl itself. Surl, in turn, is
-validated only against upstream C curl, so the check isn't circular.
+Surl is a server built to answer every scheme curl can request, and Curl is my port of the
+curl command line, derived from the original. I test both against Surl: the original C curl
+(8.23.0) is the golden copy that decides what's right, and my port is the new one, checked
+against it.
 CI runs all 7,685 claims on Windows, Linux and macOS, and a recipe is only marked verified when
 every claim passes.
 
@@ -74,7 +77,7 @@ a recipe is wrong or unclear.
 and ohreallymedia.com has no articles section yet. (If you want the canonical credit, Claude can add an
 articles section to the site; publish there first, then set dev.to's canonical to that page.)
 
-**Title:** `Documentation that tests itself: 7,685 checked claims about a curl port`
+**Title:** `Documentation that tests itself: 7,685 checked claims about curl`
 
 ```markdown
 Most technical documentation is written once and slowly goes wrong. A flag changes, a default
@@ -95,10 +98,9 @@ server without setting up TLS.
 `surl` is a server built to answer anything curl can ask. Here it serves a folder, and curl
 reports which HTTP version the answer came in: `2`.
 
-A note on which curl: both programs are mine, open source, in C# on .NET 10. `curl` here is
-Curl, my port of the curl command line, which takes the same options and follows curl 8.23.0,
-the original C release. The recipes verify that port. Surl is its server-side mate, and Surl
-itself is validated only against upstream C curl.
+A note on which curl: I test two clients against Surl, the original curl, written in C (8.23.0),
+and Curl, my C# port derived from it. The original is the golden copy that decides what's right; the
+port is the new implementation being checked. Surl and the port are mine, open source, on .NET 10.
 
 The discussion then makes three claims, and each has a check:
 
@@ -155,8 +157,8 @@ Say you're the author in the first line. Post the text, not just a link.
 **Title:** `I wrote a server-side mate for curl in .NET 10, and a 1,036-recipe cookbook that tests every claim`
 
 ```
-I'm the author. Two .NET 10 programs: Curl, a port of the curl command line that takes the same
-options, and Surl, its server-side mate, built to answer every scheme curl can request (HTTP,
+I'm the author. Two .NET 10 programs: Curl, a C# port of the curl command line, checked recipe by
+recipe against the original C curl as the golden copy, and Surl, its server-side mate, built to answer every scheme curl can request (HTTP,
 FTP, SSH, mail, WebSocket, LDAP, brokers and more). To document it I wrote Surly, a free
 cookbook where every recipe pairs a surl with a curl and prints the observed result beside each
 claim. CI runs all 7,685 claims on Windows, Linux and macOS.
@@ -201,7 +203,7 @@ community Discord. Pick the one you already read.
 Built something for agents rather than people: a corpus of 1,036 network recipes where every
 answer is checked. Each recipe is JSON (servers, commands, timeouts, expected output) behind an
 llms.txt and an index.jsonl, so an agent can find a recipe by protocol, option or exit code and
-run it instead of guessing curl flags. (The curl side is my C# port of the curl command line.) 345 recipes are written as an agent driving surl and curl
+run it instead of guessing curl flags. (I test both the original C curl, as the reference, and my C# port of it against Surl.) 345 recipes are written as an agent driving surl and curl
 over MCP (NuGet: Surly.Surl.Mcp).
 
 llms.txt: https://surly.ohreallymedia.com/llms.txt
