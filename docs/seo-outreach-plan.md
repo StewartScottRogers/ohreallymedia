@@ -25,9 +25,12 @@ Tick items off as you go. Each phase is independent; finish one before starting 
       to read online, which is their main rule. Read their CONTRIBUTING page, then open a pull request adding Surly
       under the right subject (networking / HTTP). Claude can draft the PR.
       (Opened 2026-12-10: https://github.com/EbookFoundation/free-programming-books/pull/13771. Waiting on maintainer review.)
-- [ ] **llms.txt directories.** The site and Surly both ship `llms.txt`, so list both:
+- [x] **llms.txt directories.** The site and Surly both ship `llms.txt`, so list both:
       - dlrust/llmstxt-site on GitHub: pull request editing `data.json`
-      - llmstxt.app / llms.txt hub / llmstxtdirectory.org: web forms or a message to the maker
+      - llms.txt hub (thedaviddias/llms-txt-hub, the active one): opened 2026-12-10,
+        https://github.com/thedaviddias/llms-txt-hub/pull/3134 (Oh Really Media + Surly). Waiting on maintainer.
+      - dlrust/llmstxt-site: skipped, abandoned since March 2025.
+      - Optional later: llmstxt.app and llmstxtdirectory.org web forms.
 - [ ] **Awesome lists.** Look for active `awesome-dotnet`, `awesome-curl` / HTTP-tooling and `awesome-llms-txt` lists.
       Add Surly only where it fits the list's scope. One focused PR each.
 - [ ] **NuGet.** If the Surl or Curl ports are published as packages, set each package's project URL or README link
