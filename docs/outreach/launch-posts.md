@@ -245,6 +245,31 @@ changes at the speed of AI: read the live llms.txt rather than trusting these nu
 
 ---
 
+## 4b. LinkedIn post
+
+**Where:** your LinkedIn feed (Start a post). Weekday morning, your time. Put the link in the post itself;
+LinkedIn shows a preview card for the first link. Each paragraph on one line, so it pastes cleanly.
+
+```
+I've published Surly: The Surl and Curl Cookbook, a free book of 1,036 network recipes where every claim is a test.
+
+Each recipe runs a server and a client face to face and prints the observed result beside the sentence it backs up. 7,685 claims are checked on Windows, Linux and macOS, across 68 protocols, from HTTP and FTP to SSH, mail, WebSocket and LDAP.
+
+Behind it are two open-source C# programs on .NET 10: Surl, a server built to answer every request curl can make, and Curl, my port of the curl command line. The original curl, written in C, is the golden copy; my port is checked against it.
+
+The same recipes are written for three readers: people, test runners, and AI agents, which can look one up by protocol or option and run it instead of guessing.
+
+All three projects are built by a dark factory, AI agents working with little to no human intervention, so they change at the speed of AI. The numbers above are from today.
+
+Read it free: https://surly.ohreallymedia.com
+
+Published by Oh Really Media, my new imprint for coding cookbooks for people and AI agents: https://www.ohreallymedia.com
+
+#dotnet #csharp #curl #testing #AI
+```
+
+"My new imprint" assumes Oh Really Media is yours and new; change it if not.
+
 ## 5. Product Hunt
 
 Skip for now, as the plan says: better when there is a second title.

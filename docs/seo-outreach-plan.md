@@ -64,10 +64,13 @@ Post once per place, with a different angle each time. Link to the book page, no
       "Documentation that tests itself: how Surly checks 7,664 claims." Set the article's
       canonical URL only if the article is first published on ohreallymedia.com (no articles section yet);
       a canonical pointing at a different page is misuse.
-- [ ] **Reddit.** r/dotnet and r/csharp (the .NET 10 programs), r/programming only if the HN post does well.
+- [ ] **Reddit.** Parked 2026-12-10: Stewart's Reddit account is new, and these subreddits remove new-account
+      posts. Revisit after a few weeks of genuine commenting there.
+       r/dotnet and r/csharp (the .NET 10 programs), r/programming only if the HN post does well.
       Read each subreddit's self-promotion rules first.
 - [ ] **Agent-builder communities.** One post where people build with LLMs (for example r/LocalLLaMA or an agent
       framework's Discord) about the machine-readable `llms.txt` / `index.json` design.
+- [ ] **LinkedIn post** (added 2026-12-10): Stewart's established account. Draft in `docs/outreach/launch-posts.md`.
 - [ ] **Product Hunt** (optional). Better once a second title exists.
 
 ## Phase 4: Book identity (about 1 hour, plus waiting)
