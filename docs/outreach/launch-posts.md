@@ -9,10 +9,14 @@ Counts change as the book grows: re-check them on the Surly home page the day yo
 Order: Show HN first (biggest reach, needs you present for ~3 hours), then dev.to a few days later,
 then Reddit, then the agent community. One place per day at most.
 
-Before posting anywhere, decide your answer to the question people will ask first:
-**"Is `curl` here the real curl, or your C# port?"** The Surly home page says recipes are verified against
-"curl 8.23.0", while the C# port (`Surly.Curl`) is at 0.4.0-preview. Say plainly which one the recipes run,
-in the post itself, so it's not left to the comments. (The drafts below avoid claiming either.)
+The recipes run against **Curl, Stewart's C# port of the curl command line** (confirmed 2026-12-10), not upstream
+curl. Every draft below says so up front, because it is the first thing readers will ask.
+
+Expect two follow-up questions, and have a one-line answer ready:
+- **Versions:** the Surly site says verified against "curl 8.23.0", while the port's NuGet package is
+  `Surly.Curl` 0.4.0-preview. Explain what 8.23.0 refers to (for example, the upstream behaviour the port
+  matches), or change the Surly site's wording before posting.
+- **Naming:** why the port is called Curl, and its relationship to the curl project.
 
 ---
 
@@ -22,7 +26,7 @@ in the post itself, so it's not left to the comments. (The drafts below avoid cl
 **Title** (HN limit 80 characters):
 
 ```
-Show HN: Surly – 1,036 curl recipes that print the proof beside every claim
+Show HN: Surly – 1,036 network recipes that print the proof beside each claim
 ```
 
 **URL:** `https://surly.ohreallymedia.com/`
@@ -32,8 +36,11 @@ Show HN: Surly – 1,036 curl recipes that print the proof beside every claim
 ```
 Hi HN, I'm Stewart. Surly is a free cookbook of network recipes where every claim is a test.
 
-Each recipe puts a server (surl, a server-side mate for curl that I wrote in C#) face to face with
-a curl command, runs both, and prints the observed result beside each sentence it backs up.
+Each recipe puts a server (Surl) face to face with a client (Curl), runs both, and prints the
+observed result beside each sentence it backs up. Both are mine, open source, in C# on .NET 10:
+Curl is a port of the curl command line that takes the same options, and Surl is its
+server-side mate, built to answer every scheme curl can request. The recipes verify my port,
+not upstream curl.
 CI runs all 7,685 claims on Windows, Linux and macOS, and a recipe is only marked verified when
 every claim passes.
 
@@ -62,7 +69,7 @@ a recipe is wrong or unclear.
 and ohreallymedia.com has no articles section yet. (If you want the canonical credit, Claude can add an
 articles section to the site; publish there first, then set dev.to's canonical to that page.)
 
-**Title:** `Documentation that tests itself: 7,685 checked claims about curl`
+**Title:** `Documentation that tests itself: 7,685 checked claims about a curl port`
 
 ```markdown
 Most technical documentation is written once and slowly goes wrong. A flag changes, a default
@@ -82,6 +89,10 @@ server without setting up TLS.
 
 `surl` is a server built to answer anything curl can ask. Here it serves a folder, and curl
 reports which HTTP version the answer came in: `2`.
+
+A note on which curl: both programs are mine, open source, in C# on .NET 10. `curl` here is
+Curl, my port of the curl command line, which takes the same options. The recipes verify that
+port, and Surl is its server-side mate.
 
 The discussion then makes three claims, and each has a check:
 
@@ -138,12 +149,14 @@ Say you're the author in the first line. Post the text, not just a link.
 **Title:** `I wrote a server-side mate for curl in .NET 10, and a 1,036-recipe cookbook that tests every claim`
 
 ```
-I'm the author. Surl is a .NET 10 server built to answer every scheme curl can request (HTTP,
+I'm the author. Two .NET 10 programs: Curl, a port of the curl command line that takes the same
+options, and Surl, its server-side mate, built to answer every scheme curl can request (HTTP,
 FTP, SSH, mail, WebSocket, LDAP, brokers and more). To document it I wrote Surly, a free
 cookbook where every recipe pairs a surl with a curl and prints the observed result beside each
 claim. CI runs all 7,685 claims on Windows, Linux and macOS.
 
 The .NET parts that might interest this sub:
+- Surly.Curl: the curl port as a .NET tool
 - Surly.Surl.Console: surl as a .NET tool
 - Surly.Surl.Api: start surl servers in-process from a test suite
 - Surly.Surl.Mcp: an MCP server so an AI agent can start, list and stop surl servers
@@ -182,7 +195,7 @@ community Discord. Pick the one you already read.
 Built something for agents rather than people: a corpus of 1,036 network recipes where every
 answer is checked. Each recipe is JSON (servers, commands, timeouts, expected output) behind an
 llms.txt and an index.jsonl, so an agent can find a recipe by protocol, option or exit code and
-run it instead of guessing curl flags. 345 recipes are written as an agent driving surl and curl
+run it instead of guessing curl flags. (The curl side is my C# port of the curl command line.) 345 recipes are written as an agent driving surl and curl
 over MCP (NuGet: Surly.Surl.Mcp).
 
 llms.txt: https://surly.ohreallymedia.com/llms.txt
