@@ -3,8 +3,8 @@
 Status: DRAFTS. Nothing here has been posted. Each is posted by Stewart, under his own accounts.
 Facts checked against https://surly.ohreallymedia.com/ on 2026-12-10: 1,036 recipes, 7,685 checked claims,
 68 protocols, six parts; 347 recipes for the console, 344 in C#, 345 driven by an AI agent over MCP;
-verified on Windows, Linux and macOS (the site says "surl 0.1.18, curl 8.23.0"; the book pins the C# port at
-Curl 0.4.0-preview.16).
+verified on Windows, Linux and macOS. The output on recipe pages comes from the .NET port, Curl 0.4.0-preview.16,
+although the pages label it "curl 8.23.0" (the original it is derived from).
 Counts change as the book grows: re-check them on the Surly home page the day you post.
 
 Order: Show HN first (biggest reach, needs you present for ~3 hours), then dev.to a few days later,
@@ -16,14 +16,24 @@ How the testing works (Stewart, 2026-12-10): Stewart tests **both** clients agai
 Both matter. Every draft below says this up front, because "which curl?" is the first thing readers ask.
 
 Expect these follow-up questions. Answers, from Stewart (2026-12-10) and the Surl and Surly repos:
-- **"The page says curl 8.23.0, but your port is 0.4.0-preview?"** Two programs, two versions. (Confirm before
-  posting which client's results a recipe page shows; the page names only "curl 8.23.0".) 8.23.0 is
-  the original C curl, the golden copy. 0.4.0-preview.16 is the C# port (Surly `Book/build/pins.yml`).
+- **"The page says curl 8.23.0, but your port is 0.4.0-preview?"** The output printed on each recipe page
+  comes from the .NET port, Curl 0.4.0-preview.16 (Stewart, 2026-12-10; Surly `Book/build/pins.yml`).
+  8.23.0 is the version of the original C curl it is derived from, the golden copy. Say this directly;
+  better still, fix the label on the Surly site first (see "Before posting" below).
 - **"So the server is only tested by your own client? That's circular."** No. The original C curl is the
   golden copy, pinned by path and SHA-256 (Surl README, ADR-0003). Surl is right when the original completes
   the exchange; the port is never used to validate Surl. Where the port and the original disagree, the
   original is right.
 - **Naming:** why the port is called Curl, and its relationship to the curl project. (Answer still needed.)
+
+**Before posting:** each recipe page says "Verified against surl 0.1.18, curl 8.23.0", but the output on it
+comes from the .NET port. Readers will take "curl 8.23.0" to mean the original. Change the label in the Surly
+book build to name both, for example "Verified against surl 0.1.18 and Curl 0.4.0-preview.16 (the .NET port of
+curl 8.23.0)". This is a change in the Surly repository, not this one.
+Cause: `Book/build/verify.py` (`version()`, line 102) records the second word of `curl --version`. The .NET port
+is a drop-in replacement, so it prints `curl 8.23.0 ...` like the original, and that string lands in every
+recipe's `verified.versions.curl` and its page label. The pinned port version is in `Book/build/pins.yml` /
+`packages.yml`; the label could take it from there.
 
 ---
 
@@ -48,7 +58,7 @@ observed result beside each sentence it backs up. Both are mine, open source, in
 Surl is a server built to answer every scheme curl can request, and Curl is my port of the
 curl command line, derived from the original. I test both against Surl: the original C curl
 (8.23.0) is the golden copy that decides what's right, and my port is the new one, checked
-against it.
+against it. The output printed on each recipe page comes from my port.
 CI runs all 7,685 claims on Windows, Linux and macOS, and a recipe is only marked verified when
 every claim passes.
 
@@ -100,7 +110,7 @@ reports which HTTP version the answer came in: `2`.
 
 A note on which curl: I test two clients against Surl, the original curl, written in C (8.23.0),
 and Curl, my C# port derived from it. The original is the golden copy that decides what's right; the
-port is the new implementation being checked. Surl and the port are mine, open source, on .NET 10.
+port is the new implementation being checked. The output shown on each recipe page comes from the port. Surl and the port are mine, open source, on .NET 10.
 
 The discussion then makes three claims, and each has a check:
 
