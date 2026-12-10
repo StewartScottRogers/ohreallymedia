@@ -29,11 +29,14 @@ ORGANIZATION_ID = BASE_URL + "#organization"
 WEBSITE_ID = BASE_URL + "#website"
 TODAY = date.today().isoformat()
 
+EDITOR = PUB.get("editor", {})  # {"name": ..., "url": ...}: the editor's public profile
 FOOTER = ("Copyright (c) 2026 Stewart Rogers. Book text is under "
           '<a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a>; '
           'example code under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. '
           "Published by " + e(PUB["name"]) + "."
-          + (f' Contact: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a>.' if PUB.get("email") else ""))
+          + (f' Contact: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a>' if PUB.get("email") else "")
+          + (f' · Editor: <a href="{e(EDITOR["url"])}" rel="author">{e(EDITOR["name"])} on LinkedIn</a>' if EDITOR.get("url") else "")
+          + ("." if PUB.get("email") or EDITOR.get("url") else ""))
 
 VERIFICATION_META_NAMES = {
     "google": "google-site-verification",
@@ -114,6 +117,10 @@ def organization_schema():
     if PUB.get("email"):
         organization["email"] = PUB["email"]
         organization["contactPoint"] = {"@type": "ContactPoint", "contactType": "editorial", "email": PUB["email"]}
+        if EDITOR.get("name"):
+            organization["contactPoint"]["name"] = EDITOR["name"]
+        if EDITOR.get("url"):
+            organization["contactPoint"]["url"] = EDITOR["url"]
     logo = SEO.get("logo")
     if logo:
         organization["logo"] = {"@type": "ImageObject", "url": absolute_url(logo)}
@@ -380,6 +387,7 @@ page("about.html", "About | " + PUB["name"], f"""
 </div>
 <p>Source: <a href="{e(PUB['github'])}">{e(PUB['github'])}</a></p>
 {f'<h2>Contact</h2>{chr(10)}<p>Editorial: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a></p>' if PUB.get("email") else ""}
+{f'<p>Editor: <a href="{e(EDITOR["url"])}" rel="author">{e(EDITOR["name"])} on LinkedIn</a></p>' if EDITOR.get("url") else ""}
 """, PUB["description"], "about.html", page_type="AboutPage", crumbs=[("About", "about.html")],
      main_entity={"@id": ORGANIZATION_ID})
 
@@ -405,6 +413,8 @@ for b in BOOKS:
         lines.append(f"  - {k}: {u}")
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]
+if EDITOR.get("url"):
+    lines += ([] if PUB.get("email") else ["", "## Contact", ""]) + [f"- Editor: [{EDITOR['name']}]({EDITOR['url']})"]
 lines += ["", "## Catalog data", "", f"- [catalog.json]({BASE_URL}catalog.json)",
           f"- [sitemap.xml]({BASE_URL}sitemap.xml)", ""]
 (ROOT / "llms.txt").write_text("\n".join(lines), encoding="utf-8")
