@@ -351,6 +351,13 @@ for b in BOOKS:
     path = f"books/{b['slug']}.html"
     book_seo = b.get("seo", {})
     facts = "".join(f'<div class="fact"><b>{e(f["value"])}</b><span>{e(f["label"])}</span></div>' for f in b["facts"])
+    primary_link = next((l["url"] for l in b["links"] if l.get("primary")), "")
+    notice_parts = [e(b["notice"])] if b.get("notice") else []
+    if b.get("facts_as_of"):
+        notice_parts.append(f"The counts above are from {e(b['facts_as_of'])}.")
+    if notice_parts and primary_link:
+        notice_parts.append(f'<a href="{e(primary_link)}">The live book</a> always has the current ones.')
+    notice = f'<p class="notice">{" ".join(notice_parts)}</p>' if notice_parts else ""
     buttons = "".join(
         f'<a{"" if l.get("primary") else " class=alt"} href="{e(l["url"])}">{e(l["label"])}</a>' for l in b["links"])
     mr = "".join(f'<li><a href="{e(u)}">{e(k)}</a></li>' for k, u in b["machine_readable"].items())
@@ -364,6 +371,7 @@ for b in BOOKS:
 <p class="lede">{e(b['subtitle'])}. {e(b['tagline'])}</p>
 <p>{e(b['description'])}</p>
 <div class="facts">{facts}</div>
+{notice}
 <p class="cta">{buttons}</p>
 <p>By {e(b['author'])}. {e(b['license'])}</p>
 </div>
@@ -409,6 +417,8 @@ page("404.html", "Page not found | " + PUB["name"], f"""
 lines = [f"# {PUB['name']}", "", f"> {PUB['description']}", "", "## Titles", ""]
 for b in BOOKS:
     lines.append(f"- [{b['title']}: {b['subtitle']}]({absolute_url('books/' + b['slug'] + '.html')}): {b['summary']}")
+    if b.get("notice"):
+        lines.append(f"  - note: {b['notice']}" + (f" Counts as of {b['facts_as_of']}." if b.get("facts_as_of") else ""))
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
 if PUB.get("email"):
