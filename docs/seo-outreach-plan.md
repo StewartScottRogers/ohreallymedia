@@ -8,9 +8,9 @@ Tick items off as you go. Each phase is independent; finish one before starting 
 
 ## Phase 1: Links you control (about 30 minutes, do first)
 
-- [ ] **GitHub: ohreallymedia repo.** Set the website to `https://www.ohreallymedia.com/`, add a description and topics
+- [x] **GitHub: ohreallymedia repo.** Set the website to `https://www.ohreallymedia.com/`, add a description and topics
       (`publishing`, `cookbook`, `llms-txt`, `static-site`). Claude can do this with `gh repo edit`.
-- [ ] **GitHub: Surly repo.** Add a "Published by Oh Really Media" link to the README pointing at
+- [x] **GitHub: Surly repo.** Add a "Published by Oh Really Media" link to the README pointing at
       `https://www.ohreallymedia.com/books/surly.html`. Keep the existing website link to the book itself.
 - [ ] **GitHub profile.** Put `https://www.ohreallymedia.com/` in the Website field of your profile.
 - [ ] **Social profiles.** Add the site link to each profile you use (LinkedIn, X, Bluesky, Mastodon). A LinkedIn
