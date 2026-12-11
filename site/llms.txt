@@ -1,11 +1,12 @@
 # Oh Really Media
 
-> Oh Really Media publishes coding cookbooks: reference books whose examples are executable and checked, written to be read by people and consumed by AI agents.
+> Publisher of coding cookbooks. Recipes executable, output verified.
 
 ## Titles
 
 - [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,036 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.
-  - note: Surl, Curl and Surly are built by a dark factory, AI agents working with little to no human intervention, so they change at the speed of AI and have likely moved on since this page was written. Counts as of 2026-12-10.
+  - volatile: true (autonomous AI agents maintain it; counts drift)
+  - facts_as_of: 2026-12-10
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json

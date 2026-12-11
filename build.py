@@ -414,11 +414,14 @@ page("404.html", "Page not found | " + PUB["name"], f"""
 """, "The page you asked for does not exist.", overrides={"noindex": True}, in_sitemap=False, root_relative=True)
 
 # llms.txt
-lines = [f"# {PUB['name']}", "", f"> {PUB['description']}", "", "## Titles", ""]
+# llms.txt is the AI layer: terse fields only. Human prose (description, notice) stays on the HTML pages.
+lines = [f"# {PUB['name']}", "", f"> {PUB.get('llms_summary') or PUB['description']}", "", "## Titles", ""]
 for b in BOOKS:
     lines.append(f"- [{b['title']}: {b['subtitle']}]({absolute_url('books/' + b['slug'] + '.html')}): {b['summary']}")
     if b.get("notice"):
-        lines.append(f"  - note: {b['notice']}" + (f" Counts as of {b['facts_as_of']}." if b.get("facts_as_of") else ""))
+        lines.append("  - volatile: true (autonomous AI agents maintain it; counts drift)")
+    if b.get("facts_as_of"):
+        lines.append(f"  - facts_as_of: {b['facts_as_of']}")
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
 if PUB.get("email"):
