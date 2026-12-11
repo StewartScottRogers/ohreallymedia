@@ -87,7 +87,7 @@ Post once per place, with a different angle each time. Link to the book page, no
       author record, Stewart Scott Rogers (OL17004492A), linked from the site's Person sameAs.
 - [ ] **Goodreads.** Skipped 2026-12-10 by Stewart. Ready if revisited: `docs/outreach/goodreads/` (details + PNG cover).
        Add the book through the librarian request flow and claim your author profile.
-- [ ] **Publication date.** Set `books[].seo.date_published` once it is final.
+- [x] **Publication date.** Set `books[].seo.date_published` to 2026-12-09 (first day the Surly page was live), 2026-12-10.
 
 ## Phase 5: Keep it going (about 30 minutes a month)
 
