@@ -52,3 +52,14 @@ pre { background: var(--paper); border: 1px solid var(--rule); padding: 12px 14p
 footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40px; font: 14px/1.5 var(--font-heading); color: var(--muted); }
 
 @media (max-width: 700px) { .title-block { grid-template-columns: 1fr; } }
+
+/* A cover with a film in it: the still holds the space, the film plays over it, and the book's own picture,
+   which has a window where the film is, lies on top. */
+.live-cover { position: relative; display: block; align-self: start; }
+.live-cover > img { display: block; }
+.live-cover > .window, .live-cover > video { position: absolute; display: block; }
+.live-cover > video { object-fit: cover; }
+.live-cover > .window { left: 0; top: 0; width: 100%; height: 100%; box-shadow: none; }
+.live-cover.offline > .window, .live-cover.offline > video { display: none; }
+@media (prefers-reduced-motion: reduce) { .live-cover > .window, .live-cover > video { display: none; } }
+@media print { .live-cover > .window, .live-cover > video { display: none; } }

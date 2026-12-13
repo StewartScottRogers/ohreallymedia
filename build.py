@@ -107,6 +107,22 @@ def img_tag(site_path, alt, up, lazy=False):
     return f'<img src="{up}{e(site_path)}" alt="{e(alt)}"{dimensions}{loading}>'
 
 
+def cover_html(book, up, lazy=False):
+    """A book's cover. With live_cover set, the book's own site supplies a film and a picture with a window
+    for it, laid over the saved still; the still shows when that site is down or the reader wants less motion."""
+    still = img_tag(book["cover"], book["cover_alt"], up, lazy)
+    live = book.get("live_cover")
+    if not live:
+        return still
+    left, top, width, height = live["film_panel_percent"]
+    return (f'<span class="live-cover">{still}'
+            f'<video autoplay muted loop playsinline aria-hidden="true" tabindex="-1" '
+            f'style="left:{left}%;top:{top}%;width:{width}%;height:{height}%">'
+            f'<source src="{e(live["film"])}" type="video/mp4" media="(prefers-reduced-motion: no-preference)"></video>'
+            f'<img class="window" src="{e(live["picture"])}" alt="" '
+            f'onerror="this.parentNode.classList.add(\'offline\')"></span>')
+
+
 def first_non_empty(*values):
     return next((value for value in values if value), "")
 
@@ -321,7 +337,7 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 
 def card(b, up=""):
     return (f'<a class="book" href="{up}books/{e(b["slug"])}.html">'
-            + img_tag(b["cover"], b["cover_alt"], up, lazy=True)
+            + cover_html(b, up, lazy=True)
             + f'<div class="info"><h3>{e(b["title"])}: {e(b["subtitle"])}</h3>'
             f'<p>{e(b["tagline"])}</p></div></a>')
 
@@ -364,7 +380,7 @@ for b in BOOKS:
     page(path, f"{b['title']}: {b['subtitle']} | {PUB['name']}", f"""
 <p class="crumbs"><a href="../catalog.html">Catalog</a> / {e(b['title'])}</p>
 <section class="title-block">
-{img_tag(b['cover'], b['cover_alt'], '../')}
+{cover_html(b, '../')}
 <div>
 <span class="tag">{e(b['status'])}</span>
 <h1>{e(b['title'])}</h1>

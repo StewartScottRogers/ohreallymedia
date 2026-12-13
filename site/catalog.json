@@ -58,7 +58,17 @@
       "status": "Preview",
       "author": "Stewart Rogers",
       "cover": "assets/surly-cover.svg",
-      "cover_alt": "Cover of Surly: a scowling Gila monster in black and orange on sand",
+      "cover_alt": "Cover of Surly: the title over a film of its source code growing, and a scowling Gila monster in black and orange on sand",
+      "live_cover": {
+        "picture": "https://surly.ohreallymedia.com/cover-live.svg",
+        "film": "https://surly.ohreallymedia.com/surly-history-cover.mp4",
+        "film_panel_percent": [
+          3,
+          2.25,
+          94,
+          31.5
+        ]
+      },
       "summary": "1,174 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. It is written for three readers: people, AI agents and test runners.",
       "facts": [
