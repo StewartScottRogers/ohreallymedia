@@ -4,9 +4,9 @@
 
 ## Titles
 
-- [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,036 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.
+- [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,174 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.
   - volatile: true (autonomous AI agents maintain it; counts drift)
-  - facts_as_of: 2026-12-10
+  - facts_as_of: 2026-12-13
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json

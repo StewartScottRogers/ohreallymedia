@@ -59,23 +59,23 @@
       "author": "Stewart Rogers",
       "cover": "assets/surly-cover.svg",
       "cover_alt": "Cover of Surly: a scowling Gila monster in black and orange on sand",
-      "summary": "1,036 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
+      "summary": "1,174 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. It is written for three readers: people, AI agents and test runners.",
       "facts": [
         {
-          "value": "1,036",
+          "value": "1,174",
           "label": "recipes"
         },
         {
-          "value": "7,685",
+          "value": "8,992",
           "label": "checked claims"
         },
         {
-          "value": "68",
+          "value": "113",
           "label": "protocols"
         }
       ],
-      "facts_as_of": "2026-12-10",
+      "facts_as_of": "2026-12-13",
       "notice": "Surl, Curl and Surly are built by a dark factory, AI agents working with little to no human intervention, so they change at the speed of AI and have likely moved on since this page was written.",
       "links": [
         {
