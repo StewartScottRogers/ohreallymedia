@@ -3,8 +3,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Once a day: take each book's counts from its own site, and deploy if one changed.
+  schedule:
+    - cron: "23 9 * * *"
 permissions:
-  contents: read
+  contents: write   # saves changed counts to the repository
   pages: write
   id-token: write
 # One deploy at a time. A deploy already running finishes instead of being cancelled halfway.
@@ -12,11 +15,25 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  # Packages site/ as the Pages artifact.
+  # Refreshes the books' counts, then packages site/ as the Pages artifact.
   build:
     runs-on: ubuntu-latest
+    outputs:
+      should_deploy: ${{ github.event_name != 'schedule' || steps.counts.outputs.changed == 'true' }}
     steps:
       - uses: actions/checkout@v7
+      - name: Take each book's counts from its published index
+        id: counts
+        run: |
+          python3 tools/refresh_facts.py
+          if git diff --quiet -- site/catalog.json; then exit 0; fi
+          python3 build.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Counts refreshed from the books' published indexes" -- site
+          # If someone pushed meanwhile, that push runs this workflow again and saves the counts itself.
+          git push || echo "::warning::the new counts were not saved to the repository"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
@@ -25,6 +42,7 @@ jobs:
   # In one job, deploy-pages sometimes ran too early and failed with "No artifacts named github-pages".
   deploy:
     needs: build
+    if: needs.build.outputs.should_deploy == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
