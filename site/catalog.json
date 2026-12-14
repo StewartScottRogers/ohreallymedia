@@ -69,19 +69,19 @@
           31.5
         ]
       },
-      "summary": "1,174 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
+      "summary": "1,178 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. It is written for three readers: people, AI agents and test runners.",
       "facts": [
         {
-          "value": "1,174",
+          "value": "1,178",
           "label": "recipes"
         },
         {
-          "value": "8,992",
+          "value": "9,068",
           "label": "checked claims"
         },
         {
-          "value": "113",
+          "value": "40",
           "label": "protocols"
         }
       ],

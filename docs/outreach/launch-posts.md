@@ -1,10 +1,12 @@
 # Launch post drafts (Phase 3)
 
-Status: DRAFTS. Nothing here has been posted. Each is posted by Stewart, under his own accounts.
-Facts checked against https://surly.ohreallymedia.com/ on 2026-12-10: 1,036 recipes, 7,685 checked claims,
-68 protocols, six parts; 347 recipes for the console, 344 in C#, 345 driven by an AI agent over MCP;
-verified on Windows, Linux and macOS. The output on recipe pages comes from the .NET port, Curl 0.4.0-preview.16,
+Status: DRAFTS, except sections 2 and 4b, which are posted. Each is posted by Stewart, under his own accounts.
+Facts checked against https://surly.ohreallymedia.com/ on 2026-12-13: 1,178 recipes, 9,068 checked claims,
+40 protocols and 44 more curl features, six parts; 396 recipes for the console, 391 in C#, 391 driven by an AI agent over MCP;
+verified on Windows, Linux and macOS. The output on recipe pages comes from the .NET port, Curl 0.4.0-preview.23,
 and the pages say so: "Curl (the .NET port of curl 8.23.0)".
+Sections 2 and 4b were posted on 2026-12-10 and keep that day's numbers; their "68 protocols" counted curl features
+as protocols, which the book now lists apart.
 Counts change as the book grows: re-check them on the Surly home page the day you post.
 
 **Pace note, in every post (Stewart, 2026-12-10):** Surl, Curl and Surly are built by a dark factory, AI
@@ -22,7 +24,7 @@ Both matter. Every draft below says this up front, because "which curl?" is the 
 
 Expect these follow-up questions. Answers, from Stewart (2026-12-10) and the Surl and Surly repos:
 - **"The page says curl 8.23.0, but your port is 0.4.0-preview?"** The output printed on each recipe page
-  comes from the .NET port, Curl 0.4.0-preview.16 (Stewart, 2026-12-10; Surly `Book/build/pins.yml`).
+  comes from the .NET port, Curl 0.4.0-preview.23 (Stewart, 2026-12-10; Surly `Book/build/pins.yml`).
   8.23.0 is the version of the original C curl it is derived from, the golden copy. The pages now say
   this themselves.
 - **"So the server is only tested by your own client? That's circular."** No. The original C curl is the
@@ -44,7 +46,7 @@ which the drop-in port prints exactly like the original. The JSON for agents kee
 **Title** (HN limit 80 characters):
 
 ```
-Show HN: Surly – 1,036 network recipes that print the proof beside each claim
+Show HN: Surly – 1,178 network recipes that print the proof beside each claim
 ```
 
 **URL:** `https://surly.ohreallymedia.com/`
@@ -60,7 +62,7 @@ Surl is a server built to answer every scheme curl can request, and Curl is my p
 curl command line, derived from the original. I test both against Surl: the original C curl
 (8.23.0) is the golden copy that decides what's right, and my port is the new one, checked
 against it. The output printed on each recipe page comes from my port.
-CI runs all 7,685 claims on Windows, Linux and macOS, and a recipe is only marked verified when
+CI runs all 9,068 claims on Windows, Linux and macOS, and a recipe is only marked verified when
 every claim passes.
 
 Example: "Choosing the HTTP Version" claims that over HTTP/2 the status line has no reason phrase
@@ -68,7 +70,7 @@ and header names are lower-case. The check is `curl -s -I --http2-prior-knowledg
 page shows the output it matched.
 https://surly.ohreallymedia.com/recipes/http-choose-the-http-version.html
 
-It covers 68 protocols, from HTTP and FTP through SSH, the mail protocols, WebSocket, LDAP and
+It covers 40 protocols, from HTTP and FTP through SSH, the mail protocols, WebSocket, LDAP and
 message brokers to DICT and Gopher. Each recipe is also published as JSON (servers, commands,
 timeouts, expected results), so the same corpus works as a conformance suite: point SURLY_CURL
 at another build and run verify.py.
@@ -178,14 +180,14 @@ Say you're the author in the first line. Post the text, not just a link.
 
 ### r/dotnet
 
-**Title:** `I wrote a server-side mate for curl in .NET 10, and a 1,036-recipe cookbook that tests every claim`
+**Title:** `I wrote a server-side mate for curl in .NET 10, and a 1,178-recipe cookbook that tests every claim`
 
 ```
 I'm the author. Two .NET 10 programs: Curl, a C# port of the curl command line, checked recipe by
 recipe against the original C curl as the golden copy, and Surl, its server-side mate, built to answer every scheme curl can request (HTTP,
 FTP, SSH, mail, WebSocket, LDAP, brokers and more). To document it I wrote Surly, a free
 cookbook where every recipe pairs a surl with a curl and prints the observed result beside each
-claim. CI runs all 7,685 claims on Windows, Linux and macOS.
+claim. CI runs all 9,068 claims on Windows, Linux and macOS.
 
 The .NET parts that might interest this sub:
 - Surly.Curl: the curl port as a .NET tool
@@ -211,7 +213,7 @@ Happy to answer questions about how the claims are verified.
 Author here. Surly.Surl.Api starts Surl protocol servers in-process from a .NET test, so a test
 can talk to a real HTTP/2, FTP or mail server and stop it afterwards, with no Docker.
 
-344 of the recipes in Surly, my free cookbook for surl and curl, are written as C# programs
+391 of the recipes in Surly, my free cookbook for surl and curl, are written as C# programs
 that do exactly this, and every claim they make is run as a test on Windows, Linux and macOS.
 (Built by a dark factory, AI agents with little to no human intervention, so it changes fast:
 check the live pages for current versions.)
@@ -230,10 +232,10 @@ its Solution block. Code gets far more engagement than links on r/csharp.)
 community Discord. Pick the one you already read.
 
 ```
-Built something for agents rather than people: a corpus of 1,036 network recipes where every
+Built something for agents rather than people: a corpus of 1,178 network recipes where every
 answer is checked. Each recipe is JSON (servers, commands, timeouts, expected output) behind an
-llms.txt and an index.jsonl, so an agent can find a recipe by protocol, option or exit code and
-run it instead of guessing curl flags. (I test both the original C curl, as the reference, and my C# port of it against Surl.) 345 recipes are written as an agent driving surl and curl
+llms.txt and a small index-small.json, so an agent can find a recipe by protocol, option or exit code and
+run it instead of guessing curl flags. (I test both the original C curl, as the reference, and my C# port of it against Surl.) 391 recipes are written as an agent driving surl and curl
 over MCP (NuGet: Surly.Surl.Mcp).
 
 llms.txt: https://surly.ohreallymedia.com/llms.txt

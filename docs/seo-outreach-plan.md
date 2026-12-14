@@ -55,7 +55,7 @@ Drafts for every item: `docs/outreach/launch-posts.md` (written 2026-12-10). Eac
 
 Post once per place, with a different angle each time. Link to the book page, not the home page.
 
-- [ ] **Hacker News: Show HN.** Suggested title: "Show HN: Surly – 1,032 curl recipes that print proof of each claim".
+- [ ] **Hacker News: Show HN.** Suggested title: "Show HN: Surly – 1,178 network recipes that print the proof beside each claim".
       Post on a weekday morning US time, and stay around to answer comments.
       Blocked 2026-12-10: HN won't let a new account post. Next: email hn@ycombinator.com (draft given in chat),
       or build comment history for a week or two first. Post dev.to meanwhile.

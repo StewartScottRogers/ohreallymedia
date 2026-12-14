@@ -44,7 +44,7 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 
 ### Book counts
 
-`python tools/refresh_facts.py` takes a book's counts (recipes, checked claims, protocols) from its `machine_readable.index_json` and writes them into `catalog.json`; then run `python build.py`. Do not type the counts by hand. The deploy workflow does both once a day and on every push, and commits the result when a count changed, so pull before you edit. If the index cannot be read, or a count drops by more than a tenth, the old counts stay. `--check` only prints.
+`python tools/refresh_facts.py` takes a book's counts (recipes, checked claims, protocols) from its `machine_readable.index_json` and `llms_txt` and writes them into `catalog.json`; then run `python build.py`. Do not type the counts by hand. The deploy workflow does both once a day and on every push, and commits the result when a count changed, so pull before you edit. If the index cannot be read, or a count drops by more than a tenth, the old counts stay. `--check` only prints.
 
 ### Images
 

@@ -3,14 +3,17 @@
   python tools/refresh_facts.py            update catalog.json when a count changed (then run build.py)
   python tools/refresh_facts.py --check    print what would change, and write nothing
 
-A book takes part when its machine_readable.index_json is set. The counts are the recipes in that index,
-their claims, and the different protocols they use. The deploy workflow runs this once a day.
+A book takes part when its machine_readable.index_json and llms_txt are set. The counts are the recipes in that index and
+their claims, and the protocols listed under "By protocol" in the book's llms.txt. The index cannot give the
+protocols: it names http and https apart, and curl features such as download checksums beside them.
+The deploy workflow runs this once a day.
 
 The counts in catalog.json stay as they are when the index cannot be read, or when a new count is missing
 or more than a tenth lower than the old one: a book grows, so a big drop means a broken index.
 facts_as_of is the day the counts last changed, so an unchanged book does not look like a changed page."""
 import argparse
 import json
+import re
 import sys
 import urllib.request
 from datetime import date
@@ -20,15 +23,25 @@ CATALOG = Path(__file__).resolve().parent.parent / "site" / "catalog.json"
 SMALLEST_PLAUSIBLE_SHARE = 0.9
 
 
-def published_counts(index_url):
-    """{fact label: count} from a book's index.json."""
-    request = urllib.request.Request(index_url, headers={"User-Agent": "refresh-facts/1.0"})
+def read_text(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "refresh-facts/1.0"})
     with urllib.request.urlopen(request, timeout=60) as response:
-        recipes = json.load(response)["recipes"]
+        return response.read().decode("utf-8")
+
+
+def protocols_listed(llms_text):
+    """How many links stand under the "By protocol" heading of a book's llms.txt; 0 without that heading."""
+    section = re.search(r"^## By protocol\s*$(.*?)(?=^## |\Z)", llms_text, re.MULTILINE | re.DOTALL)
+    return len(re.findall(r"^- \[", section[1], re.MULTILINE)) if section else 0
+
+
+def published_counts(index_url, llms_url):
+    """{fact label: count} from a book's index.json and llms.txt."""
+    recipes = json.loads(read_text(index_url))["recipes"]
     return {
         "recipes": len(recipes),
         "checked claims": sum(len(recipe["claims"]) for recipe in recipes),
-        "protocols": len({protocol for recipe in recipes for protocol in recipe["protocols"]}),
+        "protocols": protocols_listed(read_text(llms_url)),
     }
 
 
@@ -47,13 +60,14 @@ def implausible(old_counts, new_counts):
 
 def refresh(book):
     """Update one book's facts in place. True when something changed."""
-    index_url = book.get("machine_readable", {}).get("index_json")
-    if not index_url:
+    machine_readable = book.get("machine_readable", {})
+    index_url, llms_url = machine_readable.get("index_json"), machine_readable.get("llms_txt")
+    if not index_url or not llms_url:
         return False
     try:
-        counts = published_counts(index_url)
+        counts = published_counts(index_url, llms_url)
     except (OSError, ValueError, KeyError, TypeError) as problem:
-        print(f"WARNING {book['slug']}: kept the old counts; {index_url} could not be read: {problem}", file=sys.stderr)
+        print(f"WARNING {book['slug']}: kept the old counts; {index_url} or {llms_url} could not be read: {problem}", file=sys.stderr)
         return False
 
     known_facts = [fact for fact in book["facts"] if fact["label"] in counts]
