@@ -8,6 +8,7 @@
     <File Path="Start-ClaudeCode.cmd" />
   </Folder>
   <Project Path=".github/OhReallyMedia.GitHub.shproj" />
+  <Project Path="bookplanning/bookplanning.shproj" Id="27d7a6c1-d832-48c5-a1ea-dee857cc4dcb" />
   <Project Path="site/OhReallyMedia.Site.shproj" />
   <Project Path="tools/OhReallyMedia.Tools.shproj" />
 </Solution>
