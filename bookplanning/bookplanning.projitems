@@ -9,7 +9,7 @@
     <Import_RootNamespace>bookplanning</Import_RootNamespace>
   </PropertyGroup>
   <ItemGroup>
-    <None Include="$(MSBuildThisFileDirectory)Download Toolsmith Project Brief.md" />
-    <None Include="$(MSBuildThisFileDirectory)Toolsmith Technical Requirements.md" />
+    <None Include="$(MSBuildThisFileDirectory)DownloadToolsmithProjectBrief.md" />
+    <None Include="$(MSBuildThisFileDirectory)ToolsmithTechnicalRequirements.md" />
   </ItemGroup>
 </Project>
