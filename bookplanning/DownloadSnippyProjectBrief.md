@@ -1,19 +1,23 @@
-# Toolsmith: Unified Command-Line Toolkit and Cookbook
+# Snip and the Snippy Cookbook: Unified Command-Line Toolkit
 
 **Oh Really Media | Project concept and resumption brief**  
 **Recorded:** December 15, 2026  
 **Status:** Proposed, not yet implemented  
-**Working title:** Toolsmith (not finalized)
+**Names (decided December 16, 2026; formerly the working title "Toolsmith"):**  
+- **Snippy:** the cookbook and the domain (`snippy.ohreallymedia.com`).  
+- **Snip:** the console application the cookbook teaches, its command (`snip`), and its solution (`Snip.slnx`). NuGet package `Snippy.Snip`.  
+- **Ported libraries:** one per upstream utility, named after the upstream like `Surly.Curl`: `Snippy.Fd`, `Snippy.Ripgrep`, and so on (see section 4).  
+- Trademark check still pending.
 
 ## 1. Executive summary
 
-Toolsmith is a proposed **single, modular, cross-platform C# command-line application** combining complementary capabilities inspired by established open-source utilities. It will be developed with an AI-agent **Dark Factory** and accompanied by executable, human-readable and AI-agent-friendly cookbooks published by **Oh Really Media**.
+Snip is a proposed **single, modular, cross-platform C# command-line application** combining complementary capabilities inspired by established open-source utilities. It will be developed with an AI-agent **Dark Factory** and accompanied by executable, human-readable and AI-agent-friendly cookbooks published by **Oh Really Media**.
 
-The central engineering constraint is **.NET Base Class Library (BCL) first**. Toolsmith must leverage existing BCL services and **must not substantially reimplement functionality already supplied by the BCL**. The value is in higher-level algorithms, command behavior, integration, orchestration, and verifiable recipes.
+The central engineering constraint is **.NET Base Class Library (BCL) first**. Snip must leverage existing BCL services and **must not substantially reimplement functionality already supplied by the BCL**. The value is in higher-level algorithms, command behavior, integration, orchestration, and verifiable recipes.
 
-**Surly is explicitly excluded.** It has already been written and is a separate project, not a Toolsmith port. Its software-plus-cookbook publishing approach can inform this project without absorbing its functionality.
+**Surly is explicitly excluded.** It has already been written and is a separate project, not a Snip port. Its software-plus-cookbook publishing approach can inform this project without absorbing its functionality.
 
-**Key product decision:** Consolidate the remaining complementary utilities into **one executable and one codebase**, but keep each command family modular, separately testable, and independently maintainable. Start with one comprehensive cookbook, then optionally publish focused companion volumes from the same software foundation.
+**Key product decision:** Consolidate the remaining complementary utilities into **one executable (Snip) and one codebase (`Snip.slnx`)**. Each ported utility is its own library, named after its upstream (`Snippy.Fd`, `Snippy.Ripgrep`, and so on), separately testable and independently maintainable. Snip is the console that dispatches each subcommand to its library. Start with one comprehensive cookbook, then optionally publish focused companion volumes from the same software foundation.
 
 ## 2. Background and business model
 
@@ -32,28 +36,44 @@ The Oh Really Media approach is not simply to write books about software. The pr
 **Publisher:** [Oh Really Media](https://www.ohreallymedia.com/)  
 **Separate precedent:** [Surly cookbook](https://surly.ohreallymedia.com/)
 
+### Name: Surly and Snippy as siblings
+
+Snippy is named as Surly's sibling. Both are short-tempered adjectives with a hidden pun:
+
+| | Surly | Snippy |
+|---|---|---|
+| Pun | Sounds like **curl** | **Snippets**, the cookbook's recipes |
+| Domain | Network protocols and HTTP | Local files and data |
+| Site | `surly.ohreallymedia.com` | `snippy.ohreallymedia.com` (proposed) |
+| Console the cookbook teaches | surl (`Surly.Surl`) | Snip (`Snippy.Snip`, `Snip.slnx`) |
+| Upstream ports | `Surly.Curl` | `Snippy.Fd`, `Snippy.Ripgrep`, and the rest in section 4 |
+
+The two families share a publishing model but no functionality: Snip never touches the network.
+
 ## 3. Technical requirements
 
-Constraints, BCL reuse, architecture, command contracts, acceptance gates, the recipe contract, and deliberate exclusions are in [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20Requirements.md).
+Constraints, BCL reuse, architecture, command contracts, acceptance gates, the recipe contract, and deliberate exclusions are in [SnippyTechnicalRequirements.md](SnippyTechnicalRequirements.md).
 
 ## 4. Proposed command families and GitHub inspirations
 
 These are **candidate upstream reference implementations**, not approved code imports. Their current licensing, versions, maintenance, and feature coverage must be rechecked during project intake.
 
-| Command | Inspiration | Repository | Distinctive application functionality |
-|---|---|---|---|
-| `find` | fd | [sharkdp/fd](https://github.com/sharkdp/fd) | File discovery, filters, ignore semantics |
-| `search` | ripgrep | [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep) | Recursive content search, match context, ignore handling |
-| `fuzzy` | fzf | [junegunn/fzf](https://github.com/junegunn/fzf) | Fuzzy scoring, ranking, interactive/headless selection |
-| `duplicates` | duff | [elmindreda/duff](https://github.com/elmindreda/duff) | Duplicate candidate grouping, content verification |
-| `disk` | gdu | [dundee/gdu](https://github.com/dundee/gdu) | Hierarchical storage analysis and reporting |
-| `list` | exa | [ogham/exa](https://github.com/ogham/exa) | Rich listings, sorting, tree views, Git-aware presentation |
-| `view` | bat | [sharkdp/bat](https://github.com/sharkdp/bat) | Syntax-aware inspection, paging, safe display |
-| `csv` | csvkit | [wireservice/csvkit](https://github.com/wireservice/csvkit) | Tabular filtering, conversion, transformation |
-| `json` | jq | [jqlang/jq](https://github.com/jqlang/jq) | JSON query and transformation language |
-| `data` | Miller | [johnkerl/miller](https://github.com/johnkerl/miller) | Field-oriented record transformations and DSL |
+| Snip command | Library (NuGet) | Inspiration | Repository | Distinctive application functionality |
+|---|---|---|---|---|
+| `snip find` | `Snippy.Fd` | fd | [sharkdp/fd](https://github.com/sharkdp/fd) | File discovery, filters, ignore semantics |
+| `snip search` | `Snippy.Ripgrep` | ripgrep | [BurntSushi/ripgrep](https://github.com/BurntSushi/ripgrep) | Recursive content search, match context, ignore handling |
+| `snip fuzzy` | `Snippy.Fzf` | fzf | [junegunn/fzf](https://github.com/junegunn/fzf) | Fuzzy scoring, ranking, interactive/headless selection |
+| `snip duplicates` | `Snippy.Duff` | duff | [elmindreda/duff](https://github.com/elmindreda/duff) | Duplicate candidate grouping, content verification |
+| `snip disk` | `Snippy.Gdu` | gdu | [dundee/gdu](https://github.com/dundee/gdu) | Hierarchical storage analysis and reporting |
+| `snip list` | `Snippy.Eza` or `Snippy.Exa` (see note) | exa | [ogham/exa](https://github.com/ogham/exa) | Rich listings, sorting, tree views, Git-aware presentation |
+| `snip view` | `Snippy.Bat` | bat | [sharkdp/bat](https://github.com/sharkdp/bat) | Syntax-aware inspection, paging, safe display |
+| `snip csv` | `Snippy.Csvkit` | csvkit | [wireservice/csvkit](https://github.com/wireservice/csvkit) | Tabular filtering, conversion, transformation |
+| `snip json` | `Snippy.Jq` | jq | [jqlang/jq](https://github.com/jqlang/jq) | JSON query and transformation language |
+| `snip data` | `Snippy.Miller` | Miller | [johnkerl/miller](https://github.com/johnkerl/miller) | Field-oriented record transformations and DSL |
 
-**Note:** The original exa project identifies [eza](https://github.com/eza-community/eza) as its maintained successor. Treat exa as a possible historical reference, not proof that its capabilities are unavailable elsewhere.
+Library package IDs follow the `Surly.Curl` pattern: `Snippy.` plus the upstream's name.
+
+**Note:** The original exa project identifies [eza](https://github.com/eza-community/eza) as its maintained successor. Treat exa as a possible historical reference, not proof that its capabilities are unavailable elsewhere. The library is named after whichever upstream is actually ported.
 
 ### Tentative engineering assessment
 
@@ -163,19 +183,19 @@ Treat each command as a bounded workstream with clear ownership and acceptance c
 
 ### Acceptance gates
 
-See section 3 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20Requirements.md).
+See section 3 of [SnippyTechnicalRequirements.md](SnippyTechnicalRequirements.md).
 
 ## 8. Cookbook publishing plan
 
 ### Initial publication
 
-**Working title:** *Toolsmith: The Complete Command-Line Cookbook for Humans and AI Agents*
+**Working title:** *Snippy: The Complete Command-Line Cookbook for Humans and AI Agents*
 
 Possible positioning: *One tool. Many capabilities. Verifiable recipes.*
 
 ### Suggested table of contents
 
-1. Introducing Toolsmith and its design principles
+1. Introducing Snip and its design principles
 2. Installation, CLI conventions, output contracts
 3. Filesystem discovery (`find`)
 4. Directory listing and metadata (`list`)
@@ -197,17 +217,17 @@ Sections for unimplemented commands should remain clearly labeled **planned** un
 
 ### Potential later focused volumes
 
-- *Toolsmith: Filesystem Discovery*
-- *Toolsmith: Search and Inspection*
-- *Toolsmith: Structured Data Processing*
-- *Toolsmith: Automation and Workflows*
-- *Toolsmith: AI Agent Integration*
+- *Snippy: Filesystem Discovery*
+- *Snippy: Search and Inspection*
+- *Snippy: Structured Data Processing*
+- *Snippy: Automation and Workflows*
+- *Snippy: AI Agent Integration*
 
 These would be **multiple books about one product**, not multiple separately maintained software ports.
 
 ### Recipe contract
 
-See section 4 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20Requirements.md).
+See section 4 of [SnippyTechnicalRequirements.md](SnippyTechnicalRequirements.md).
 
 ## 9. Risks and open decisions
 
@@ -224,7 +244,7 @@ See section 4 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20R
 
 ### Decisions to make before implementation
 
-1. Final product and book name; check trademarks and domain availability.
+1. ~~Final product and book name~~ Decided: Snippy (cookbook, domain), Snip (console, `Snip.slnx`), `Snippy.<Upstream>` (libraries). Still to do: check trademarks, reserve the `Snippy.*` NuGet prefix, check the `snip` command for clashes, and create the `snippy.ohreallymedia.com` subdomain.
 2. Target .NET version and distribution model (framework-dependent, self-contained, Native AOT feasibility).
 3. Exact MVP feature subset and upstream compatibility claims.
 4. Source port versus clean independent implementation per command.
@@ -233,11 +253,11 @@ See section 4 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20R
 7. Whether command modules are separate assemblies or simply separate namespaces/projects.
 8. Initial cookbook publishing format and recipe harness.
 9. How to benchmark human usability and agent task success.
-10. How Toolsmith interoperates with Surly without duplicating its network functionality.
+10. How Snip interoperates with Surly without duplicating its network functionality.
 
 ## 10. Where to resume next time
 
-**Current conclusion:** Build **one BCL-first C# Toolsmith application**, excluding Surly, with modular commands inspired by fd, ripgrep, fzf, duff, gdu, exa, bat, csvkit, jq, and Miller. Publish one executable cookbook first, with optional focused books later. Start with `find`, `list`, `search`, `duplicates`, and `disk`.
+**Current conclusion:** Build **one BCL-first C# console, Snip**, excluding Surly, with one library per upstream (`Snippy.Fd`, `Snippy.Ripgrep`, and so on) inspired by fd, ripgrep, fzf, duff, gdu, exa, bat, csvkit, jq, and Miller. Publish one executable cookbook (Snippy) first, with optional focused books later. Start with `find`, `list`, `search`, `duplicates`, and `disk`.
 
 ### Recommended next session
 
@@ -251,7 +271,7 @@ See section 4 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20R
 
 ### Copy/paste resumption prompt
 
-> Resume the Oh Really Media Toolsmith project using this Markdown brief and Toolsmith Technical Requirements.md as the source of truth. Surly is already written and is excluded. Toolsmith is a single modular C# CLI and companion executable cookbook. Use the .NET BCL first and do not substantially reimplement BCL functionality. Begin by auditing the five MVP upstream references (fd, exa, ripgrep, duff, gdu), confirming licenses and compatibility scope, then produce a detailed Dark Factory implementation plan with acceptance tests and cookbook recipe gates. Clearly distinguish verified upstream facts from proposed features. Do not begin a broad ten-tool port until the first vertical slice is proven.
+> Resume the Oh Really Media Snippy project using this Markdown brief and SnippyTechnicalRequirements.md as the source of truth. Surly is already written and is excluded. Snip (solution `Snip.slnx`, NuGet `Snippy.Snip`) is a single modular C# console; each ported utility is a library named after its upstream (`Snippy.Fd`, `Snippy.Ripgrep`, and so on). Snippy is the companion executable cookbook. Use the .NET BCL first and do not substantially reimplement BCL functionality. Begin by auditing the five MVP upstream references (fd, exa, ripgrep, duff, gdu), confirming licenses and compatibility scope, then produce a detailed Dark Factory implementation plan with acceptance tests and cookbook recipe gates. Clearly distinguish verified upstream facts from proposed features. Do not begin a broad ten-tool port until the first vertical slice is proven.
 
 ---
 

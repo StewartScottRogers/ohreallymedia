@@ -1,23 +1,23 @@
-# Toolsmith: Technical Requirements
+# Snip: Technical Requirements
 
-**Oh Really Media | Companion to the Toolsmith project brief**  
-**Split from:** [Download Toolsmith Project Brief.md](Download%20Toolsmith%20Project%20Brief.md) (recorded December 15, 2026)  
+**Oh Really Media | Companion to the Snippy project brief**  
+**Split from:** [DownloadSnippyProjectBrief.md](DownloadSnippyProjectBrief.md) (recorded December 15, 2026)  
 **Status:** Proposed, not yet implemented
 
-This file holds the engineering constraints, architecture, command contracts, acceptance gates, recipe contract, and exclusions for Toolsmith. Product purpose, business model, phases, and open decisions stay in the project brief.
+This file holds the engineering constraints, architecture, command contracts, acceptance gates, recipe contract, and exclusions for Snip, the console that the Snippy cookbook teaches. Product purpose, business model, phases, and open decisions stay in the project brief.
 
 ## 1. Nonnegotiable scope and constraints
 
 - **Language:** C#.
 - **Runtime foundation:** .NET BCL first; prefer BCL-only runtime dependencies unless an exception is explicitly approved.
 - **No substantial BCL duplication:** Do not build alternative implementations of existing BCL capabilities merely to imitate an upstream utility's internal architecture.
-- **One product:** A single CLI executable, with modular command implementations.
+- **One product:** A single CLI executable (Snip), with each ported utility in its own library.
 - **Cross-platform goal:** Windows, Linux, macOS.
 - **Agent-friendly:** Noninteractive operation, structured outputs, deterministic exit codes, discoverable help and schemas.
 - **Testable:** Behavioral compatibility tests, edge cases, cross-platform tests, recipe verification.
 - **Publishing:** A synchronized executable cookbook, not documentation that drifts away from the program.
 - **Surly excluded:** No HTTP-client or general network-protocol replacement project in this scope.
-- **No shell replacement:** Toolsmith is a focused toolkit, not a general-purpose shell or programming-language runtime.
+- **No shell replacement:** Snip is a focused toolkit, not a general-purpose shell or programming-language runtime.
 - **Licenses:** Review every upstream repository and transitive component before incorporating source. Independent implementation and source-derived porting have different obligations.
 
 ### BCL reuse examples
@@ -39,37 +39,36 @@ This file holds the engineering constraints, architecture, command contracts, ac
 ## 2. Proposed architecture
 
 ```text
-Toolsmith/
-  Toolsmith.Cli/
+Snip.slnx
+  Snippy.Snip/          console; .NET tool, command `snip`
     Program.cs
     CommandDispatcher.cs
-  Toolsmith.Core/
+  Snippy.Core/          shared contracts (name proposed)
     ICommand.cs
     CommandContext.cs
     CommandRegistry.cs
     Result.cs
-  Toolsmith.Services/
+  Snippy.Services/      shared services, only where genuinely reused (name proposed)
     FileTraversal.cs
     PatternMatching.cs
     Streaming.cs
     Formatting.cs
     Configuration.cs
-  Toolsmith.Commands/
-    Find/
-    Search/
-    Fuzzy/
-    Duplicates/
-    Disk/
-    List/
-    View/
-    Csv/
-    Json/
-    Data/
-  Toolsmith.Tests/
-  Toolsmith.Cookbook/
+  Snippy.Fd/            snip find
+  Snippy.Ripgrep/       snip search
+  Snippy.Fzf/           snip fuzzy
+  Snippy.Duff/          snip duplicates
+  Snippy.Gdu/           snip disk
+  Snippy.Eza/           snip list (or Snippy.Exa; see the brief)
+  Snippy.Bat/           snip view
+  Snippy.Csvkit/        snip csv
+  Snippy.Jq/            snip json
+  Snippy.Miller/        snip data
+  Snippy.Tests/
+  Snippy.Cookbook/
 ```
 
-This is a **conceptual layout**, not a prescribed assembly count. Prefer a small core and command modules. Avoid making every command initialize every other command's dependencies.
+Each upstream library is its own project and package, so it can be referenced without Snip. Shared projects are a **conceptual layout**, not a prescribed assembly count. Prefer a small core. Avoid making every command initialize every other command's dependencies.
 
 ### Four logical layers
 
@@ -93,19 +92,31 @@ This is a **conceptual layout**, not a prescribed assembly count. Prefer a small
 ### Illustrative commands (not yet implemented)
 
 ```powershell
-toolsmith find --ext json --output json
-toolsmith search "connectionString" --output json
-toolsmith duplicates --path . --output json
-toolsmith disk --path . --output json
+snip find --ext json --output json
+snip search "connectionString" --output json
+snip duplicates --path . --output json
+snip disk --path . --output json
 ```
 
 A possible later extension:
 
 ```powershell
-toolsmith run workflow.json
+snip run workflow.json
 ```
 
 These examples are **proposed syntax**, not claims about an existing executable.
+
+### Proposed NuGet packages
+
+Package IDs follow the existing Surly pattern (`Surly.Surl` for the console, `Surly.Curl` for an upstream port). Decided December 16, 2026:
+
+| Package | Contents | Surly equivalent |
+|---|---|---|
+| `Snippy.Snip` | The Snip console as a .NET tool (`dotnet tool install -g Snippy.Snip`, command `snip`); solution `Snip.slnx` | `Surly.Surl` |
+| `Snippy.<Upstream>` | One library per ported utility: `Snippy.Fd`, `Snippy.Ripgrep`, `Snippy.Fzf`, `Snippy.Duff`, `Snippy.Gdu`, `Snippy.Eza`/`Snippy.Exa`, `Snippy.Bat`, `Snippy.Csvkit`, `Snippy.Jq`, `Snippy.Miller` | `Surly.Curl` |
+| `Snippy.Snip.Api` (proposed) | Runs Snip commands in-process, for .NET test suites and cookbook recipes | `Surly.Surl.Api` |
+
+Publishing each library commits to a stable public API and semantic versioning for that package.
 
 ## 3. Acceptance gates
 
@@ -138,7 +149,7 @@ Example acceptance scenario:
 ```text
 Recipe: Find files modified within 24 hours
 Given: A generated fixture tree with controlled timestamps
-When: The documented Toolsmith command executes
+When: The documented Snip command executes
 Then: The result set matches expected files
 Verify: Exit code, stdout, stderr, JSON schema, platform behavior
 ```
