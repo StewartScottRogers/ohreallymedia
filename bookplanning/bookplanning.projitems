@@ -10,5 +10,6 @@
   </PropertyGroup>
   <ItemGroup>
     <None Include="$(MSBuildThisFileDirectory)Download Toolsmith Project Brief.md" />
+    <None Include="$(MSBuildThisFileDirectory)Toolsmith Technical Requirements.md" />
   </ItemGroup>
 </Project>

@@ -32,35 +32,9 @@ The Oh Really Media approach is not simply to write books about software. The pr
 **Publisher:** [Oh Really Media](https://www.ohreallymedia.com/)  
 **Separate precedent:** [Surly cookbook](https://surly.ohreallymedia.com/)
 
-## 3. Nonnegotiable scope and constraints
+## 3. Technical requirements
 
-- **Language:** C#.
-- **Runtime foundation:** .NET BCL first; prefer BCL-only runtime dependencies unless an exception is explicitly approved.
-- **No substantial BCL duplication:** Do not build alternative implementations of existing BCL capabilities merely to imitate an upstream utility's internal architecture.
-- **One product:** A single CLI executable, with modular command implementations.
-- **Cross-platform goal:** Windows, Linux, macOS.
-- **Agent-friendly:** Noninteractive operation, structured outputs, deterministic exit codes, discoverable help and schemas.
-- **Testable:** Behavioral compatibility tests, edge cases, cross-platform tests, recipe verification.
-- **Publishing:** A synchronized executable cookbook, not documentation that drifts away from the program.
-- **Surly excluded:** No HTTP-client or general network-protocol replacement project in this scope.
-- **No shell replacement:** Toolsmith is a focused toolkit, not a general-purpose shell or programming-language runtime.
-- **Licenses:** Review every upstream repository and transitive component before incorporating source. Independent implementation and source-derived porting have different obligations.
-
-### BCL reuse examples
-
-| Need | Prefer BCL |
-|---|---|
-| Files, paths, metadata | `System.IO` |
-| Streaming | `Stream`, `FileStream`, async I/O |
-| Regular expressions | `System.Text.RegularExpressions` |
-| JSON parsing and serialization | `System.Text.Json` |
-| Hashing | `System.Security.Cryptography` |
-| Compression and ZIP | `System.IO.Compression` |
-| Collections, filtering, grouping | `System.Collections`, LINQ |
-| Parallelism and cancellation | `Task`, `Parallel`, `CancellationToken` |
-| Console I/O and formatting primitives | `System.Console`, text APIs |
-
-**Important nuance:** BCL primitives are not full replacements for application behaviors. For example, regex does not supply ripgrep's repository-aware search workflow, and JSON parsing does not supply jq's expression language.
+Constraints, BCL reuse, architecture, command contracts, acceptance gates, the recipe contract, and deliberate exclusions are in [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20Requirements.md).
 
 ## 4. Proposed command families and GitHub inspirations
 
@@ -106,78 +80,7 @@ Several command families share filesystem traversal, filtering, file metadata, s
 
 The strongest differentiator is **composition**: one tool can discover files, inspect contents, transform data, and emit structured results. Future versions may support a workflow runner, but it is **not** required for the MVP.
 
-## 6. Proposed architecture
-
-```text
-Toolsmith/
-  Toolsmith.Cli/
-    Program.cs
-    CommandDispatcher.cs
-  Toolsmith.Core/
-    ICommand.cs
-    CommandContext.cs
-    CommandRegistry.cs
-    Result.cs
-  Toolsmith.Services/
-    FileTraversal.cs
-    PatternMatching.cs
-    Streaming.cs
-    Formatting.cs
-    Configuration.cs
-  Toolsmith.Commands/
-    Find/
-    Search/
-    Fuzzy/
-    Duplicates/
-    Disk/
-    List/
-    View/
-    Csv/
-    Json/
-    Data/
-  Toolsmith.Tests/
-  Toolsmith.Cookbook/
-```
-
-This is a **conceptual layout**, not a prescribed assembly count. Prefer a small core and command modules. Avoid making every command initialize every other command's dependencies.
-
-### Four logical layers
-
-1. **BCL foundation:** Standard .NET I/O, JSON, regex, hashing, concurrency, collections.
-2. **Application behavior:** Distinctive algorithms and upstream-compatible command semantics.
-3. **Factory extensions:** Structured results, diagnostics, batch operation, agent discovery, safe execution, and eventually composition.
-4. **Executable cookbook:** Recipes, examples, expected outcomes, automated verification, and recovery.
-
-### Suggested command contracts
-
-- Consistent command names and `--help` behavior.
-- Consistent `--output text|json` where applicable.
-- Stable, documented exit codes.
-- Clear separation of stdout results and stderr diagnostics.
-- Explicit dry-run/confirmation for destructive operations.
-- Cancellation and timeouts for potentially long operations.
-- Stable structured schemas with versioning where needed.
-- A machine-readable capability manifest for agent discovery.
-- No mandatory interactive terminal for core operations.
-
-### Illustrative commands (not yet implemented)
-
-```powershell
-toolsmith find --ext json --output json
-toolsmith search "connectionString" --output json
-toolsmith duplicates --path . --output json
-toolsmith disk --path . --output json
-```
-
-A possible later extension:
-
-```powershell
-toolsmith run workflow.json
-```
-
-These examples are **proposed syntax**, not claims about an existing executable.
-
-## 7. MVP scope and release phases
+## 6. MVP scope and release phases
 
 ### Phase 0: Repository intake and design
 
@@ -234,7 +137,7 @@ Full jq or Miller language compatibility should be separately scoped; both could
 
 Cookbook content begins with the first command and grows continuously. Publishing gates must verify that documented recipes still run against the release being shipped.
 
-## 8. Dark Factory operating model
+## 7. Dark Factory operating model
 
 Treat each command as a bounded workstream with clear ownership and acceptance criteria.
 
@@ -260,17 +163,9 @@ Treat each command as a bounded workstream with clear ownership and acceptance c
 
 ### Acceptance gates
 
-1. Code builds cleanly for intended targets.
-2. Every new capability has automated tests.
-3. Compatibility claims are supported by differential tests against pinned upstream versions where practical.
-4. BCL functionality is reused rather than needlessly reimplemented.
-5. Structured output conforms to a documented schema.
-6. Destructive commands have explicit safeguards.
-7. Every published recipe is executed and checked.
-8. License notices and upstream attribution are complete.
-9. No unverified feature is described as implemented.
+See section 3 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20Requirements.md).
 
-## 9. Cookbook publishing plan
+## 8. Cookbook publishing plan
 
 ### Initial publication
 
@@ -312,49 +207,9 @@ These would be **multiple books about one product**, not multiple separately mai
 
 ### Recipe contract
 
-Every recipe should include:
+See section 4 of [Toolsmith Technical Requirements.md](Toolsmith%20Technical%20Requirements.md).
 
-- Stable recipe ID and version applicability.
-- Purpose and prerequisites.
-- Input fixtures and environment assumptions.
-- Exact command invocation.
-- Expected exit code, stdout/stderr, or output schema.
-- Verification procedure.
-- Common failure modes and recovery.
-- Safety notes for state-changing operations.
-- Agent-readable metadata or capability reference.
-
-Example acceptance scenario:
-
-```text
-Recipe: Find files modified within 24 hours
-Given: A generated fixture tree with controlled timestamps
-When: The documented Toolsmith command executes
-Then: The result set matches expected files
-Verify: Exit code, stdout, stderr, JSON schema, platform behavior
-```
-
-Avoid fragile examples that depend on live external data unless specifically marked as integration tests.
-
-## 10. Deliberate exclusions
-
-| Area | Decision |
-|---|---|
-| Surly/network protocol cookbook | Already written; separate product |
-| Generic HTTP stack | Do not replace `HttpClient` |
-| JSON parser/serializer | Use `System.Text.Json` |
-| Regex engine | Use BCL regex |
-| Filesystem implementation | Use `System.IO` |
-| Cryptographic primitives | Use BCL crypto |
-| ZIP/Deflate engine | Use BCL compression |
-| General-purpose shell | Out of scope |
-| Database engine | Out of scope |
-| Complete SSH implementation | Out of scope |
-| Full cloud-storage ecosystem | Out of initial scope |
-
-The `json` command remains valuable only for the **query language and transformations** above the BCL JSON foundation. The `search` command remains valuable for the **search application behavior** above BCL regex.
-
-## 11. Risks and open decisions
+## 9. Risks and open decisions
 
 ### Risks
 
@@ -380,7 +235,7 @@ The `json` command remains valuable only for the **query language and transforma
 9. How to benchmark human usability and agent task success.
 10. How Toolsmith interoperates with Surly without duplicating its network functionality.
 
-## 12. Where to resume next time
+## 10. Where to resume next time
 
 **Current conclusion:** Build **one BCL-first C# Toolsmith application**, excluding Surly, with modular commands inspired by fd, ripgrep, fzf, duff, gdu, exa, bat, csvkit, jq, and Miller. Publish one executable cookbook first, with optional focused books later. Start with `find`, `list`, `search`, `duplicates`, and `disk`.
 
@@ -396,11 +251,11 @@ The `json` command remains valuable only for the **query language and transforma
 
 ### Copy/paste resumption prompt
 
-> Resume the Oh Really Media Toolsmith project using this Markdown brief as the source of truth. Surly is already written and is excluded. Toolsmith is a single modular C# CLI and companion executable cookbook. Use the .NET BCL first and do not substantially reimplement BCL functionality. Begin by auditing the five MVP upstream references (fd, exa, ripgrep, duff, gdu), confirming licenses and compatibility scope, then produce a detailed Dark Factory implementation plan with acceptance tests and cookbook recipe gates. Clearly distinguish verified upstream facts from proposed features. Do not begin a broad ten-tool port until the first vertical slice is proven.
+> Resume the Oh Really Media Toolsmith project using this Markdown brief and Toolsmith Technical Requirements.md as the source of truth. Surly is already written and is excluded. Toolsmith is a single modular C# CLI and companion executable cookbook. Use the .NET BCL first and do not substantially reimplement BCL functionality. Begin by auditing the five MVP upstream references (fd, exa, ripgrep, duff, gdu), confirming licenses and compatibility scope, then produce a detailed Dark Factory implementation plan with acceptance tests and cookbook recipe gates. Clearly distinguish verified upstream facts from proposed features. Do not begin a broad ten-tool port until the first vertical slice is proven.
 
 ---
 
-## 13. Reference links
+## 11. Reference links
 
 - [Oh Really Media](https://www.ohreallymedia.com/)
 - [Surly](https://surly.ohreallymedia.com/)
