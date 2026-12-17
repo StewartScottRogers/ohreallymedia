@@ -39,36 +39,26 @@ This file holds the engineering constraints, architecture, command contracts, ac
 ## 2. Proposed architecture
 
 ```text
-Snip.slnx
-  Snippy.Snip/          console; .NET tool, command `snip`
-    Program.cs
-    CommandDispatcher.cs
-  Snippy.Core/          shared contracts (name proposed)
-    ICommand.cs
-    CommandContext.cs
-    CommandRegistry.cs
-    Result.cs
-  Snippy.Services/      shared services, only where genuinely reused (name proposed)
-    FileTraversal.cs
-    PatternMatching.cs
-    Streaming.cs
-    Formatting.cs
-    Configuration.cs
-  Snippy.Fd/            snip find
-  Snippy.Ripgrep/       snip search
-  Snippy.Fzf/           snip fuzzy
-  Snippy.Duff/          snip duplicates
-  Snippy.Gdu/           snip disk
-  Snippy.Eza/           snip list (or Snippy.Exa; see the brief)
-  Snippy.Bat/           snip view
-  Snippy.Csvkit/        snip csv
-  Snippy.Jq/            snip json
-  Snippy.Miller/        snip data
-  Snippy.Tests/
-  Snippy.Cookbook/
+Snip.slnx                       (repository: Z:\repos\Snip, github.com/StewartScottRogers/Snip)
+  Hosts/Snip/Snip.Console         console; package Snippy.Snip, command `snip`
+  Hosts/Api/Snip.Api              package Snippy.Snip.Api (+ Snip.Api.UnitLibrary)
+  Hosts/Mcp/Snip.Mcp              package Snippy.Snip.Mcp, command `snip-mcp` (+ Protocol and tools libraries)
+  CommandLine/                    Snip.Command.Abstractions, Snip.Cli, Snip.Output, Snip.Composition
+  Shared/                         Snip.Globset, Snip.Ignore, Snip.Walk
+  Original/Fd/                    Snip.Fd.UnitLibrary (command) + Options, Filters, Exec, Output
+  Original/Ripgrep/               + Options, Matcher, Searcher, Printer
+  Original/Fzf/                   + Options, Algorithm, Query, Filter
+  Original/Duff/                  + Grouping, Verification
+  Original/Gdu/                   + Scanner, Analysis, Report
+  Original/Eza/                   + Metadata, Sorting, Tree, Git, Render
+  Original/Bat/                   + Syntax, Themes, Decorations, Paging
+  Original/Csvkit/                + one project per csvkit tool (11)
+  Original/Jq/                    + Options, Lexer, Parser, Evaluator, Builtins.Strings/Math/Paths/Dates
+  Original/Miller/                + Options, Formats, Verbs.Basic/Stats/Join/Reshape, Dsl.Parser/Evaluator/Functions
+  Conformance/Harness/            Snip.Conformance (differential tests against pinned upstreams)
 ```
 
-Each upstream library is its own project and package, so it can be referenced without Snip. Shared projects are a **conceptual layout**, not a prescribed assembly count. Prefer a small core. Avoid making every command initialize every other command's dependencies.
+Built December 16, 2026 following Curl's pattern: every library is a `Snip.<Area>.UnitLibrary` project with a `Snip.<Area>.UnitTests` project beside it (154 projects). Each upstream ships as one package, `Snippy.<Upstream>`, bundling its projects. A build check keeps every upstream independent of every other (ADR-0004 in the Snip repository), so many agents can work at once.
 
 ### Four logical layers
 
@@ -113,7 +103,7 @@ Package IDs follow the existing Surly pattern (`Surly.Surl` for the console, `Su
 | Package | Contents | Surly equivalent |
 |---|---|---|
 | `Snippy.Snip` | The Snip console as a .NET tool (`dotnet tool install -g Snippy.Snip`, command `snip`); solution `Snip.slnx` | `Surly.Surl` |
-| `Snippy.<Upstream>` | One library per ported utility: `Snippy.Fd`, `Snippy.Ripgrep`, `Snippy.Fzf`, `Snippy.Duff`, `Snippy.Gdu`, `Snippy.Eza`/`Snippy.Exa`, `Snippy.Bat`, `Snippy.Csvkit`, `Snippy.Jq`, `Snippy.Miller` | `Surly.Curl` |
+| `Snippy.<Upstream>` | One library per ported utility: `Snippy.Fd`, `Snippy.Ripgrep`, `Snippy.Fzf`, `Snippy.Duff`, `Snippy.Gdu`, `Snippy.Eza`, `Snippy.Bat`, `Snippy.Csvkit`, `Snippy.Jq`, `Snippy.Miller` | `Surly.Curl` |
 | `Snippy.Snip.Api` (proposed) | Runs Snip commands in-process, for .NET test suites and cookbook recipes | `Surly.Surl.Api` |
 
 Publishing each library commits to a stable public API and semantic versioning for that package.

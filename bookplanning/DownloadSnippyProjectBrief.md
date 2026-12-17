@@ -65,7 +65,7 @@ These are **candidate upstream reference implementations**, not approved code im
 | `snip fuzzy` | `Snippy.Fzf` | fzf | [junegunn/fzf](https://github.com/junegunn/fzf) | Fuzzy scoring, ranking, interactive/headless selection |
 | `snip duplicates` | `Snippy.Duff` | duff | [elmindreda/duff](https://github.com/elmindreda/duff) | Duplicate candidate grouping, content verification |
 | `snip disk` | `Snippy.Gdu` | gdu | [dundee/gdu](https://github.com/dundee/gdu) | Hierarchical storage analysis and reporting |
-| `snip list` | `Snippy.Eza` or `Snippy.Exa` (see note) | exa | [ogham/exa](https://github.com/ogham/exa) | Rich listings, sorting, tree views, Git-aware presentation |
+| `snip list` | `Snippy.Eza` | eza | [eza-community/eza](https://github.com/eza-community/eza) | Rich listings, sorting, tree views, Git-aware presentation |
 | `snip view` | `Snippy.Bat` | bat | [sharkdp/bat](https://github.com/sharkdp/bat) | Syntax-aware inspection, paging, safe display |
 | `snip csv` | `Snippy.Csvkit` | csvkit | [wireservice/csvkit](https://github.com/wireservice/csvkit) | Tabular filtering, conversion, transformation |
 | `snip json` | `Snippy.Jq` | jq | [jqlang/jq](https://github.com/jqlang/jq) | JSON query and transformation language |
@@ -73,7 +73,7 @@ These are **candidate upstream reference implementations**, not approved code im
 
 Library package IDs follow the `Surly.Curl` pattern: `Snippy.` plus the upstream's name.
 
-**Note:** The original exa project identifies [eza](https://github.com/eza-community/eza) as its maintained successor. Treat exa as a possible historical reference, not proof that its capabilities are unavailable elsewhere. The library is named after whichever upstream is actually ported.
+**Note:** The original exa project identifies [eza](https://github.com/eza-community/eza) as its maintained successor. Treat exa as a possible historical reference, not proof that its capabilities are unavailable elsewhere. Decided December 16, 2026: the port follows eza (v0.23.5). eza is EUPL-1.2, so `Snippy.Eza` is an independent reimplementation from its documentation and observed behaviour, never a translation of its source (ADR-0003 in the Snip repository).
 
 ### Tentative engineering assessment
 
