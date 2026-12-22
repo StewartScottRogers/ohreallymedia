@@ -19,8 +19,8 @@ REM  for the Oh Really Media project -- no other files required.
 REM
 REM  It performs these steps, each a no-op if already satisfied:
 REM
-REM      [1/8] Ensure git            (installs via winget if missing)
-REM      [2/8] Ensure Node.js / npm  (installs/updates to the latest LTS via winget)
+REM      [1/8] Ensure git            (winget, else a direct download)
+REM      [2/8] Ensure Node.js / npm  (latest LTS: winget, else a direct download)
 REM      [3/8] Ensure Claude Code    (installs/updates via npm)
 REM      [4/8] Ensure ByteRover MCP  (installs/updates brv, registers it with Claude)
 REM      [5/8] Ensure herdr          (installs/updates the terminal multiplexer)
@@ -42,8 +42,14 @@ REM    %USERPROFILE%\ohreallymedia.
 REM
 REM  REQUIREMENTS ON A BARE MACHINE
 REM  ------------------------------
-REM  * winget (ships with Windows 10 1809+ / Windows 11) is used to install git
-REM    and Node.js when they are absent; those MSI installs may raise a UAC prompt.
+REM  * Windows 10 1809+ or Windows 11, and an internet connection. Nothing else has
+REM    to be installed first.
+REM  * git and Node.js are installed with winget when they are absent; those installs
+REM    may raise a UAC prompt. If winget is missing or fails, or the prompt is
+REM    declined, private copies are downloaded from the official git-for-windows and
+REM    nodejs.org releases, checked against their published SHA-256, and unpacked
+REM    into %LOCALAPPDATA%\ohreallymedia-tools (no admin rights needed).
+REM  * npm downloads Claude Code and ByteRover with every Node.js library they use.
 REM  * The repo is public, so cloning needs no credentials.
 REM  * Claude Code will ask you to sign in on first run -- that cannot be baked in.
 REM
@@ -85,8 +91,11 @@ if "%SELF_DIR:~-1%"=="\" set "SELF_DIR=%SELF_DIR:~0,-1%"
 set "REPO_DIR=%DEFAULT_REPO_DIR%"
 if exist "%SELF_DIR%\.git" set "REPO_DIR=%SELF_DIR%"
 
-REM  winget is our fallback installer for git and Node.js. Locate it once; a blank
-REM  WINGET means "not available", which is only fatal if a tool actually needs it.
+REM  Where the private copies of git and Node.js go when winget cannot install them.
+set "TOOLS_DIR=%LOCALAPPDATA%\ohreallymedia-tools"
+
+REM  winget is the first choice for installing git and Node.js. Locate it once; a
+REM  blank WINGET means "not available", so the direct downloads are used instead.
 set "WINGET="
 where winget >nul 2>nul && set "WINGET=winget"
 
@@ -103,21 +112,25 @@ where git >nul 2>nul && set "GIT=git"
 if not defined GIT if exist "%ProgramFiles%\Git\cmd\git.exe" set "GIT=%ProgramFiles%\Git\cmd\git.exe"
 if defined GIT goto :git_ready
 
+if exist "%TOOLS_DIR%\git.txt" goto :git_portable
+if not defined WINGET goto :git_portable
 echo       git not found - installing via winget ...
-if not defined WINGET (
-    set "ERRMSG=winget is unavailable, so git cannot be auto-installed. Install Git for Windows from git-scm.com, then retry."
-    goto :die
-)
 winget install -e --id Git.Git --silent --accept-package-agreements --accept-source-agreements
 REM  A fresh winget install does not refresh THIS session's PATH, so extend it to
 REM  git's install dir and then locate git (by PATH lookup, or the known path).
 set "PATH=%PATH%;%ProgramFiles%\Git\cmd"
 where git >nul 2>nul && set "GIT=git"
 if not defined GIT if exist "%ProgramFiles%\Git\cmd\git.exe" set "GIT=%ProgramFiles%\Git\cmd\git.exe"
+if defined GIT goto :git_ready
+
+:git_portable
+call :portable_git
+if defined GIT_DIR set "GIT=%GIT_DIR%\cmd\git.exe"
+if defined GIT_DIR set "PATH=%GIT_DIR%\cmd;%PATH%"
 
 :git_ready
 if not defined GIT (
-    set "ERRMSG=git could not be installed or located. Install Git for Windows from git-scm.com, then retry."
+    set "ERRMSG=git could not be installed or downloaded. Check your network connection and the output above, then retry."
     goto :die
 )
 
@@ -131,24 +144,18 @@ where npm >nul 2>nul && set "NPM=npm"
 if not defined NPM if exist "%ProgramFiles%\nodejs\npm.cmd" set "NPM=%ProgramFiles%\nodejs\npm.cmd"
 if defined NPM goto :node_ready
 
+if exist "%TOOLS_DIR%\node.txt" goto :node_portable
+if not defined WINGET goto :node_portable
 echo       Node.js not found - installing via winget ...
-if not defined WINGET (
-    set "ERRMSG=winget is unavailable, so Node.js cannot be auto-installed. Install Node.js LTS from nodejs.org, then retry."
-    goto :die
-)
 winget install -e --id OpenJS.NodeJS.LTS --silent --accept-package-agreements --accept-source-agreements
 REM  Extend PATH to Node's install dir (winget will not refresh it this session),
 REM  then locate npm (by PATH lookup, or the known path).
 set "PATH=%PATH%;%ProgramFiles%\nodejs"
 where npm >nul 2>nul && set "NPM=npm"
 if not defined NPM if exist "%ProgramFiles%\nodejs\npm.cmd" set "NPM=%ProgramFiles%\nodejs\npm.cmd"
+if not defined NPM goto :node_portable
 
 :node_ready
-if not defined NPM (
-    set "ERRMSG=npm could not be installed or located. Install Node.js LTS from nodejs.org, then retry."
-    goto :die
-)
-
 REM  Put Node and the npm global-bin directory on THIS session's PATH. This matters
 REM  twice over: `claude` resolves here, and it also resolves inside the herdr
 REM  server (and its panes) that we launch later, because a freshly started server
@@ -199,29 +206,59 @@ REM  The LTS package replaces whichever older Node.js is in Program Files, inclu
 REM  one installed from a pinned package such as OpenJS.NodeJS.22.
 %WINGET% install -e --id OpenJS.NodeJS.LTS --silent --accept-package-agreements --accept-source-agreements
 if errorlevel 1 echo       WARNING: the Node.js update did not complete; see winget's output above.
-REM  A half-finished install must stop here, not fail confusingly in a later step.
-"%NODE_EXE%" --version >nul 2>nul
-if errorlevel 1 (
-    set "ERRMSG=Node.js does not run after the update. Reinstall Node.js LTS from nodejs.org, then retry."
-    goto :die
-)
 
 :node_done
+REM  ByteRover needs Node.js 20 or newer. If the Node.js found here is older, or does
+REM  not run (a half-finished update, say), use a private copy for this session and
+REM  leave the installed one alone.
+call node -e "process.exit(parseInt(process.versions.node) >= 20 ? 0 : 1)" >nul 2>nul
+if not errorlevel 1 goto :node_usable
+echo       the installed Node.js does not run or is older than version 20.
+
+:node_portable
+call :portable_node
+if not defined NODE_DIR (
+    set "ERRMSG=Node.js could not be installed or downloaded. Check your network connection and the output above, then retry."
+    goto :die
+)
+REM  The zip build of Node.js would put global packages inside its own folder; send
+REM  them to the usual per-user folder, as the installed build does.
+set "npm_config_prefix=%APPDATA%\npm"
+set "PATH=%NODE_DIR%;%PATH%;%APPDATA%\npm"
+
+:node_usable
+REM  Call npm by its full path from here on: a quoted bare "npm" makes npm.cmd look
+REM  for npm in the CURRENT folder.
+set "NPM="
+for /f "delims=" %%N in ('where npm.cmd 2^>nul') do if not defined NPM set "NPM=%%N"
+if not defined NPM (
+    set "ERRMSG=npm was not found next to Node.js. Reinstall Node.js LTS from nodejs.org, then retry."
+    goto :die
+)
+if not exist "%APPDATA%\npm" mkdir "%APPDATA%\npm"
 
 
 REM -----------------------------------------------------------------------------
 REM  [3/8]  Ensure Claude Code  (npm global package), then update it
 REM -----------------------------------------------------------------------------
-REM  Missing  -> install. Present -> best-effort update (an offline failure is
-REM  swallowed so the launch still proceeds on the version already installed).
+REM  Missing, or present but unable to run (an interrupted install) -> install.
+REM  Working -> best-effort update (an offline failure is swallowed so the launch
+REM  still proceeds on the version already installed).
+REM  Claude Code's program file is an optional npm package that an install script
+REM  puts in place, so the flags below override npm settings that would skip either.
 echo [3/8] Checking for Claude Code ...
-where claude >nul 2>nul
+call claude --version >nul 2>nul
 if not errorlevel 1 goto :claude_update
 
 echo       installing Claude Code via npm ...
-call "%NPM%" install -g @anthropic-ai/claude-code
+call "%NPM%" install -g @anthropic-ai/claude-code@latest --include=optional --ignore-scripts=false --allow-scripts=@anthropic-ai/claude-code
 if errorlevel 1 (
     set "ERRMSG=npm could not install Claude Code ^(exit code !ERRORLEVEL!^). Check your network connection and npm's output above, then retry."
+    goto :die
+)
+call claude --version >nul 2>nul
+if errorlevel 1 (
+    set "ERRMSG=Claude Code was installed but does not run. See npm's output above, then retry."
     goto :die
 )
 goto :claude_ready
@@ -243,27 +280,27 @@ REM  installed into its own folder, not npm's global one: a global install of a
 REM  large tree on Windows fails with ENOTEMPTY. Every launch reinstalls @latest,
 REM  so it stays current (the first install takes several minutes).
 REM
-REM  Claude is pointed at node and brv's script by full path, so nothing depends
-REM  on PATH. The registration is user-wide and redone on every launch, so it
-REM  always names the current install; the old "cipher" registration is removed.
+REM  Claude is pointed at brv's script by full path, and at node by full path too
+REM  when it is the private copy, which is not on the PATH of other programs. The
+REM  registration is user-wide and redone on every launch, so it always names the
+REM  current install; the old "cipher" registration is removed.
 REM  brv's LLM provider is set once with "brv providers connect" (or "brv webui").
 REM  Any failure here only warns: Claude still starts.
 echo [4/8] Ensuring the ByteRover MCP server ...
 set "BRV_DIR=%LOCALAPPDATA%\byterover-cli"
 set "BRV_ENTRY=%BRV_DIR%\node_modules\byterover-cli\bin\run.js"
 if not exist "%BRV_DIR%" mkdir "%BRV_DIR%"
-REM  A quoted bare "npm" makes npm.cmd look for npm in the CURRENT folder, so
-REM  call npm by its full path (NPM is just "npm" when it was found on PATH).
-set "BRV_NPM=%NPM%"
-if /I "%NPM%"=="npm" for /f "delims=" %%N in ('where npm.cmd 2^>nul') do if /I "!BRV_NPM!"=="npm" set "BRV_NPM=%%N"
-call "%BRV_NPM%" install --prefix "%BRV_DIR%" byterover-cli@latest --no-audit --no-fund --loglevel=error
+call "%NPM%" install --prefix "%BRV_DIR%" byterover-cli@latest --include=optional --ignore-scripts=false --no-audit --no-fund --loglevel=error
+if errorlevel 1 echo       WARNING: npm did not finish installing ByteRover; see its output above.
 if not exist "%BRV_ENTRY%" (
     echo       WARNING: ByteRover could not be installed; Claude will start without it.
     goto :byterover_ready
 )
+set "BRV_NODE=node"
+if defined NODE_DIR set "BRV_NODE=%NODE_DIR%\node.exe"
 call claude mcp remove cipher -s user >nul 2>nul
 call claude mcp remove byterover -s user >nul 2>nul
-call claude mcp add byterover -s user -- node "%BRV_ENTRY%" mcp >nul
+call claude mcp add byterover -s user -- "%BRV_NODE%" "%BRV_ENTRY%" mcp >nul
 if errorlevel 1 echo       WARNING: ByteRover could not be registered with Claude.
 
 :byterover_ready
@@ -488,4 +525,43 @@ if not errorlevel 1 (
 )
 echo       installing herdr %~1 integration hook ...
 "%HERDR%" integration install %~1
+goto :eof
+
+
+REM -----------------------------------------------------------------------------
+REM  :portable_node  --  set NODE_DIR to a private copy of the latest Node.js LTS,
+REM  downloading it when that version is not there yet. Each version has its own
+REM  folder, so an update never touches files a running session is using. node.txt
+REM  names the folder in use and is written only once that copy has been shown to
+REM  run; when the download fails, the previous copy is used. NODE_DIR stays blank
+REM  if there is none.
+REM -----------------------------------------------------------------------------
+:portable_node
+set "NODE_DIR="
+set "NODE_FOLDER="
+echo       using a private copy of Node.js LTS (downloaded from nodejs.org if needed) ...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { 'x64' }; $v = (Invoke-RestMethod https://nodejs.org/dist/index.json -TimeoutSec 30 | ForEach-Object { $_ } | Where-Object { $_.lts } | Select-Object -First 1).version; $name = 'node-' + $v + '-win-' + $arch; $marker = Join-Path $env:TOOLS_DIR 'node.txt'; if ((Test-Path $marker) -and (Get-Content $marker) -eq $name -and (Test-Path (Join-Path $env:TOOLS_DIR ($name + '\npm.cmd')))) { exit 0 }; New-Item -ItemType Directory -Force $env:TOOLS_DIR | Out-Null; $zip = Join-Path $env:TOOLS_DIR ($name + '.zip'); $base = 'https://nodejs.org/dist/' + $v + '/'; Invoke-WebRequest ($base + $name + '.zip') -OutFile $zip -UseBasicParsing; $line = (Invoke-RestMethod ($base + 'SHASUMS256.txt')) -split '\n' | Where-Object { $_.Trim().EndsWith('  ' + $name + '.zip') }; if (-not $line -or $line.Substring(0, 64) -ne (Get-FileHash $zip -Algorithm SHA256).Hash) { Remove-Item $zip; throw 'the Node.js download does not match its published SHA-256' }; & (Join-Path $env:SystemRoot 'System32\tar.exe') -xf $zip -C $env:TOOLS_DIR; if ($LASTEXITCODE) { throw 'the Node.js download could not be unpacked' }; Remove-Item $zip; & (Join-Path $env:TOOLS_DIR ($name + '\node.exe')) --version | Out-Null; if ($LASTEXITCODE) { throw 'the downloaded Node.js does not run' }; Set-Content $marker $name -Encoding ASCII"
+if errorlevel 1 echo       WARNING: the Node.js download did not complete; see the message above.
+if exist "%TOOLS_DIR%\node.txt" set /p NODE_FOLDER=<"%TOOLS_DIR%\node.txt"
+if defined NODE_FOLDER if exist "%TOOLS_DIR%\%NODE_FOLDER%\npm.cmd" set "NODE_DIR=%TOOLS_DIR%\%NODE_FOLDER%"
+goto :eof
+
+
+REM -----------------------------------------------------------------------------
+REM  :portable_git  --  set GIT_DIR to a private copy of Git for Windows, downloading
+REM  it the first time. This is the PortableGit build, which includes the Git Bash
+REM  that Claude Code uses. git.txt works like node.txt above; an existing copy is
+REM  kept as it is. GIT_DIR stays blank if git could not be downloaded.
+REM -----------------------------------------------------------------------------
+:portable_git
+set "GIT_DIR="
+set "GIT_FOLDER="
+if exist "%TOOLS_DIR%\git.txt" set /p GIT_FOLDER=<"%TOOLS_DIR%\git.txt"
+if defined GIT_FOLDER if exist "%TOOLS_DIR%\%GIT_FOLDER%\cmd\git.exe" goto :portable_git_found
+echo       downloading a private copy of Git for Windows from github.com ...
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue'; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $arch = if ($env:PROCESSOR_ARCHITECTURE -eq 'ARM64') { 'arm64' } else { '64-bit' }; $asset = (Invoke-RestMethod https://api.github.com/repos/git-for-windows/git/releases/latest -TimeoutSec 30).assets | Where-Object { $_.name -like ('PortableGit-*-' + $arch + '.7z.exe') } | Select-Object -First 1; if (-not $asset) { throw 'no PortableGit download was found in the latest release' }; New-Item -ItemType Directory -Force $env:TOOLS_DIR | Out-Null; $name = $asset.name -replace '\.7z\.exe$', ''; $exe = Join-Path $env:TOOLS_DIR $asset.name; $dir = Join-Path $env:TOOLS_DIR $name; Invoke-WebRequest $asset.browser_download_url -OutFile $exe -UseBasicParsing; if ($asset.digest -ne ('sha256:' + (Get-FileHash $exe -Algorithm SHA256).Hash)) { Remove-Item $exe; throw 'the git download does not match its published SHA-256' }; $q = [string][char]34; Start-Process $exe -ArgumentList ('-y -o' + $q + $dir + $q) -Wait; Remove-Item $exe; & (Join-Path $dir 'cmd\git.exe') --version | Out-Null; if ($LASTEXITCODE) { throw 'the downloaded git does not run' }; Set-Content (Join-Path $env:TOOLS_DIR 'git.txt') $name -Encoding ASCII"
+if errorlevel 1 echo       WARNING: the git download did not complete; see the message above.
+if exist "%TOOLS_DIR%\git.txt" set /p GIT_FOLDER=<"%TOOLS_DIR%\git.txt"
+:portable_git_found
+if defined GIT_FOLDER if exist "%TOOLS_DIR%\%GIT_FOLDER%\cmd\git.exe" set "GIT_DIR=%TOOLS_DIR%\%GIT_FOLDER%"
 goto :eof
