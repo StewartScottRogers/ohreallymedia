@@ -11,6 +11,7 @@ See README.md for every key. The build prints SEO warnings; it never fails on th
 import json
 import re
 import struct
+import sys
 from datetime import date
 from html import escape as e
 from pathlib import Path
@@ -20,6 +21,10 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).parent / "site"
 DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
+STAGES = DATA.get("stages", {})  # what an unfinished book says about itself; a book picks one with "stage"
+for b in BOOKS:
+    if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
+        sys.exit(f"{b['slug']}: unknown stage {b['stage']!r}; catalog.json defines: {', '.join(STAGES) or 'none'}")
 SEO = PUB.get("seo", {})
 PAGE_OVERRIDES = DATA.get("pages", {})
 BASE_URL = PUB["site_url"].rstrip("/") + "/"
@@ -107,7 +112,40 @@ def img_tag(site_path, alt, up, lazy=False):
     return f'<img src="{up}{e(site_path)}" alt="{e(alt)}"{dimensions}{loading}>'
 
 
+def stage_of(book):
+    """The stage of an unfinished book ({"label", "short", "banner"}), or None for a published one."""
+    return STAGES[book["stage"]] if book.get("stage") else None
+
+
+def full_title(book):
+    """Title and subtitle, marked with the stage: "Snippy: The Snip Cookbook (alpha)"."""
+    stage = stage_of(book)
+    return f"{book['title']}: {book['subtitle']}" + (f" ({stage['label'].lower()})" if stage else "")
+
+
+def staged_text(book, text):
+    """Text that is read away from the page (search results, llms.txt), led by the stage."""
+    stage = stage_of(book)
+    return f"{stage['label']}, {stage['short'].lower()}: {text}" if stage else text
+
+
+def stage_banner(book):
+    stage = stage_of(book)
+    if not stage:
+        return ""
+    return (f'<aside class="stage-banner" aria-label="{e(stage["label"])} notice"><div class="wrap">'
+            f'<strong>{e(stage["label"])}: {e(stage["short"].lower())}.</strong> {e(stage["banner"])}</div></aside>\n')
+
+
 def cover_html(book, up, lazy=False):
+    """A book's cover, with a ribbon across it while the book is in a stage."""
+    cover, stage = plain_cover_html(book, up, lazy), stage_of(book)
+    if not stage:
+        return cover
+    return f'<span class="staged-cover">{cover}<span class="ribbon">{e(stage["label"])}</span></span>'
+
+
+def plain_cover_html(book, up, lazy):
     """A book's cover. With live_cover set, the book's own site supplies a film and a picture with a window
     for it, laid over the saved still; the still shows when that site is down or the reader wants less motion."""
     still = img_tag(book["cover"], book["cover_alt"], up, lazy)
@@ -162,7 +200,7 @@ def breadcrumb_schema(page_url, crumbs):
 def book_list_schema():
     return {"@type": "ItemList", "itemListOrder": "https://schema.org/ItemListUnordered",
             "numberOfItems": len(BOOKS),
-            "itemListElement": [{"@type": "ListItem", "position": position, "name": f"{b['title']}: {b['subtitle']}",
+            "itemListElement": [{"@type": "ListItem", "position": position, "name": full_title(b),
                                  "url": absolute_url(f"books/{b['slug']}.html")}
                                 for position, b in enumerate(BOOKS, start=1)]}
 
@@ -181,7 +219,7 @@ def person_schema(name):
 def book_schema(b, page_url):
     book_seo = b.get("seo", {})
     book = {"@type": "Book", "@id": page_url + "#book", "name": b["title"], "alternativeHeadline": b["subtitle"],
-            "headline": f"{b['title']}: {b['subtitle']}", "description": b["description"], "abstract": b["summary"],
+            "headline": f"{b['title']}: {b['subtitle']}", "description": b["description"], "abstract": staged_text(b, b["summary"]),
             "url": page_url, "image": absolute_url(b["cover"]), "inLanguage": LANGUAGE,
             "author": person_schema(b["author"]), "publisher": {"@id": ORGANIZATION_ID},
             "creativeWorkStatus": b.get("status", ""), "license": b.get("license_url", ""),
@@ -268,7 +306,7 @@ PREVIOUS_LASTMODS = previous_lastmods()
 
 
 def page(path, title, body, description, current="", *, overrides=None, og_type="website", page_type="WebPage",
-         crumbs=(), main_entity=None, extra_og=(), in_sitemap=True, root_relative=False):
+         crumbs=(), main_entity=None, extra_og=(), in_sitemap=True, root_relative=False, banner=""):
     """Writes one page. overrides comes from catalog.json (pages.<path> or a book's seo block)."""
     overrides = {**PAGE_OVERRIDES.get(path, {}), **(overrides or {})}
     title = first_non_empty(overrides.get("title"), title)
@@ -315,7 +353,7 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 </head>
 <body>
 <nav class="bar"><div class="wrap"><a class="brand" href="{home}">{e(PUB['name'])}</a>{links}</div></nav>
-<main class="wrap">
+{banner}<main class="wrap">
 {body}
 </main>
 <footer><div class="wrap">{FOOTER}</div></footer>
@@ -336,9 +374,11 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 
 
 def card(b, up=""):
+    stage = stage_of(b)
+    stage_tag = f'<span class="tag">{e(stage["short"])}</span>' if stage else ""
     return (f'<a class="book" href="{up}books/{e(b["slug"])}.html">'
             + cover_html(b, up, lazy=True)
-            + f'<div class="info"><h3>{e(b["title"])}: {e(b["subtitle"])}</h3>'
+            + f'<div class="info">{stage_tag}<h3>{e(b["title"])}: {e(b["subtitle"])}</h3>'
             f'<p>{e(b["tagline"])}</p></div></a>')
 
 
@@ -365,8 +405,12 @@ page("catalog.html", "Catalog | " + PUB["name"], f"""
 # Book pages
 for b in BOOKS:
     path = f"books/{b['slug']}.html"
-    book_seo = b.get("seo", {})
+    book_seo = dict(b.get("seo", {}))
+    for key in ("title", "description"):  # hand-written overrides carry the stage too
+        if stage_of(b) and book_seo.get(key):
+            book_seo[key] = staged_text(b, book_seo[key])
     facts = "".join(f'<div class="fact"><b>{e(f["value"])}</b><span>{e(f["label"])}</span></div>' for f in b["facts"])
+    facts = f'<div class="facts">{facts}</div>' if facts else ""
     primary_link = next((l["url"] for l in b["links"] if l.get("primary")), "")
     notice_parts = [e(b["notice"])] if b.get("notice") else []
     if b.get("facts_as_of"):
@@ -377,7 +421,7 @@ for b in BOOKS:
     buttons = "".join(
         f'<a{"" if l.get("primary") else " class=alt"} href="{e(l["url"])}">{e(l["label"])}</a>' for l in b["links"])
     mr = "".join(f'<li><a href="{e(u)}">{e(k)}</a></li>' for k, u in b["machine_readable"].items())
-    page(path, f"{b['title']}: {b['subtitle']} | {PUB['name']}", f"""
+    page(path, f"{full_title(b)} | {PUB['name']}", f"""
 <p class="crumbs"><a href="../catalog.html">Catalog</a> / {e(b['title'])}</p>
 <section class="title-block">
 {cover_html(b, '../')}
@@ -386,7 +430,7 @@ for b in BOOKS:
 <h1>{e(b['title'])}</h1>
 <p class="lede">{e(b['subtitle'])}. {e(b['tagline'])}</p>
 <p>{e(b['description'])}</p>
-<div class="facts">{facts}</div>
+{facts}
 {notice}
 <p class="cta">{buttons}</p>
 <p>By {e(b['author'])}. {e(b['license'])}</p>
@@ -394,7 +438,7 @@ for b in BOOKS:
 </section>
 <h2>Machine-readable files</h2>
 <div class="card"><ul>{mr}</ul></div>
-""", b["summary"], overrides=book_seo, og_type="book", page_type="ItemPage",
+""", staged_text(b, b["summary"]), banner=stage_banner(b), overrides=book_seo, og_type="book", page_type="ItemPage",
          crumbs=[("Catalog", "catalog.html"), (b["title"], path)],
          main_entity=book_schema(b, absolute_url(path)),
          extra_og=[("book:isbn", book_seo.get("isbn")), ("book:release_date", book_seo.get("date_published"))]
@@ -433,7 +477,9 @@ page("404.html", "Page not found | " + PUB["name"], f"""
 # llms.txt is the AI layer: terse fields only. Human prose (description, notice) stays on the HTML pages.
 lines = [f"# {PUB['name']}", "", f"> {PUB.get('llms_summary') or PUB['description']}", "", "## Titles", ""]
 for b in BOOKS:
-    lines.append(f"- [{b['title']}: {b['subtitle']}]({absolute_url('books/' + b['slug'] + '.html')}): {b['summary']}")
+    lines.append(f"- [{full_title(b)}]({absolute_url('books/' + b['slug'] + '.html')}): {staged_text(b, b['summary'])}")
+    if stage_of(b):
+        lines.append(f"  - stage: {b['stage']} ({stage_of(b)['banner']})")
     if b.get("notice"):
         lines.append("  - volatile: true (autonomous AI agents maintain it; counts drift)")
     if b.get("facts_as_of"):

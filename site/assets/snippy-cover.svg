@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600" role="img" aria-label="The cover of Snippy: The Snip Cookbook, with CHIHUAHUA written across a chihuahua">
+  <!-- Copyright (c) 2026 Stewart Rogers. All rights reserved. -->
+  <defs>
+    <!-- A slight wobble on the lettering, as if drawn in crayon. -->
+    <filter id="crayon" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1600" fill="#F3E6D0"/>
+  <rect x="36" y="36" width="1128" height="504" fill="#1C1A17"/>
+  <rect x="36" y="534" width="1128" height="6" fill="#2E8B8B"/>
+  <rect x="0" y="1572" width="1200" height="28" fill="#1C1A17"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#F3E6D0">
+    <text x="90" y="300" font-size="280" font-weight="800" letter-spacing="-10">Snippy</text>
+    <text x="96" y="410" font-size="54" font-weight="500">The Snip Cookbook</text>
+    <text x="96" y="468" font-size="34" fill="#D9C7A8">Finding, searching and shaping files and data, from one command</text>
+  </g>
+  <svg x="60" y="600" width="1080" height="605" viewBox="0 0 1000 560">
+  <!-- Copyright (c) 2026 Stewart Rogers. The mark of the Snippy cookbook and the Oh Really Media imprint. All rights reserved. -->
+  <!-- tail: a tight curl over the back -->
+  <path d="M704 276 C760 236 774 168 732 146 C698 128 668 156 686 184" fill="none" stroke="#1C1A17" stroke-width="24" stroke-linecap="round"/>
+  <!-- far legs, set back a little -->
+  <g fill="#1C1A17">
+    <path d="M420 350 C416 400 414 440 418 464 C420 474 444 474 446 464 C448 440 452 400 456 356 Z"/>
+    <ellipse cx="424" cy="468" rx="22" ry="9"/>
+    <path d="M580 350 C576 400 586 440 594 464 C598 474 622 474 624 464 C620 430 620 392 630 354 Z"/>
+    <ellipse cx="602" cy="468" rx="22" ry="9"/>
+  </g>
+  <!-- body: small, round-chested, tucked belly -->
+  <path d="M330 262 C356 222 460 214 560 220 C630 226 694 240 712 290 C726 336 694 372 636 376 C570 382 484 380 404 372 C344 366 302 320 330 262 Z" fill="#1C1A17"/>
+  <!-- near legs: thin and twitchy -->
+  <g fill="#1C1A17">
+    <path d="M356 340 C350 398 348 440 352 464 C354 474 380 474 382 464 C384 440 390 400 396 352 Z"/>
+    <ellipse cx="358" cy="468" rx="24" ry="10"/>
+    <path d="M638 340 C630 396 642 440 650 464 C654 474 678 474 680 464 C676 430 676 392 690 344 Z"/>
+    <ellipse cx="658" cy="468" rx="24" ry="10"/>
+  </g>
+  <!-- ears: far too big, straight up -->
+  <path d="M204 176 L144 34 C190 58 242 108 260 136 Z" fill="#1C1A17"/>
+  <path d="M296 126 L356 22 C374 76 378 128 364 174 Z" fill="#1C1A17"/>
+  <path d="M214 164 L168 72 C198 94 228 120 242 138 Z" fill="#E8752A"/>
+  <path d="M310 132 L350 64 C358 98 360 128 352 158 Z" fill="#E8752A"/>
+  <!-- neck -->
+  <path d="M262 250 C292 226 350 230 368 262 L384 344 C344 356 292 334 272 302 Z" fill="#1C1A17"/>
+  <!-- head: apple dome, short snout -->
+  <path d="M200 236 C196 160 250 112 310 120 C372 128 396 190 376 246 C362 290 318 312 268 308 C240 306 220 304 200 304 C176 304 146 300 136 286 C128 272 140 258 160 252 C178 246 190 244 200 236 Z" fill="#1C1A17"/>
+  <!-- collar and tag -->
+  <path d="M344 234 C364 262 374 300 370 334" fill="none" stroke="#2E8B8B" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="374" cy="348" r="12" fill="#E8752A"/>
+  <!-- the glare: a bulging eye under a hard brow -->
+  <path d="M206 194 C232 182 262 172 294 172" stroke="#E8752A" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="252" cy="216" rx="30" ry="24" fill="#F3E6D0"/>
+  <circle cx="240" cy="218" r="12" fill="#1C1A17"/>
+  <!-- nose -->
+  <ellipse cx="138" cy="270" rx="11" ry="8" fill="#E8752A"/>
+  <!-- snarl: wrinkled snout, lip curled over bared teeth -->
+  <path d="M162 254 C170 248 180 248 188 254 M172 242 C178 238 186 238 192 242" fill="none" stroke="#F3E6D0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M142 288 C168 294 200 294 230 288" fill="none" stroke="#F3E6D0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M150 290 l6 16 l6 -16 Z M172 292 l5 11 l5 -11 Z M190 292 l5 11 l5 -11 Z M208 290 l6 16 l6 -16 Z" fill="#F3E6D0"/>
+  <!-- the yap -->
+  <path d="M114 266 l-34 -14 M110 284 l-38 0 M114 302 l-34 14" fill="none" stroke="#E8752A" stroke-width="7" stroke-linecap="round"/>
+  <!-- ground line -->
+  <path d="M30 492 C300 480 700 506 980 490" fill="none" stroke="#1C1A17" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+</svg>
+  <!-- The animal's name across its body, in wobbly crayon block letters as a child would print them. -->
+  <g id="animal-name" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)">
+   <g transform="rotate(-40 632 920)">
+    <g stroke="#F3E6D0" stroke-width="17">
+      <path transform="translate(428 894) scale(0.67) rotate(-6 30 45)" d="M53 19 C44 2 16 2 9 28 C3 54 8 80 27 85 C40 88 50 81 54 70"/>
+      <path transform="translate(474 884) scale(0.67) rotate(4 30 45)" d="M10 5 L10 85 M50 5 L50 85 M10 45 L50 45"/>
+      <path transform="translate(520 896) scale(0.67) rotate(-3 30 45)" d="M30 5 L30 85 M15 5 L45 5 M15 85 L45 85"/>
+      <path transform="translate(566 888) scale(0.67) rotate(5 30 45)" d="M10 5 L10 85 M50 5 L50 85 M10 45 L50 45"/>
+      <path transform="translate(612 895) scale(0.67) rotate(-4 30 45)" d="M9 5 L9 58 C9 94 51 94 51 58 L51 5"/>
+      <path transform="translate(658 886) scale(0.67) rotate(3 30 45)" d="M7 85 L30 5 L53 85 M17 57 L43 57"/>
+      <path transform="translate(704 894) scale(0.67) rotate(-5 30 45)" d="M10 5 L10 85 M50 5 L50 85 M10 45 L50 45"/>
+      <path transform="translate(750 887) scale(0.67) rotate(6 30 45)" d="M9 5 L9 58 C9 94 51 94 51 58 L51 5"/>
+      <path transform="translate(796 896) scale(0.67) rotate(-3 30 45)" d="M7 85 L30 5 L53 85 M17 57 L43 57"/>
+    </g>
+    <g stroke-width="8">
+      <path transform="translate(428 894) scale(0.67) rotate(-6 30 45)" d="M53 19 C44 2 16 2 9 28 C3 54 8 80 27 85 C40 88 50 81 54 70" stroke="#E8752A"/>
+      <path transform="translate(474 884) scale(0.67) rotate(4 30 45)" d="M10 5 L10 85 M50 5 L50 85 M10 45 L50 45" stroke="#F5C94C"/>
+      <path transform="translate(520 896) scale(0.67) rotate(-3 30 45)" d="M30 5 L30 85 M15 5 L45 5 M15 85 L45 85" stroke="#7FB8D8"/>
+      <path transform="translate(566 888) scale(0.67) rotate(5 30 45)" d="M10 5 L10 85 M50 5 L50 85 M10 45 L50 45" stroke="#F2A7B8"/>
+      <path transform="translate(612 895) scale(0.67) rotate(-4 30 45)" d="M9 5 L9 58 C9 94 51 94 51 58 L51 5" stroke="#8CC084"/>
+      <path transform="translate(658 886) scale(0.67) rotate(3 30 45)" d="M7 85 L30 5 L53 85 M17 57 L43 57" stroke="#E8752A"/>
+      <path transform="translate(704 894) scale(0.67) rotate(-5 30 45)" d="M10 5 L10 85 M50 5 L50 85 M10 45 L50 45" stroke="#F5C94C"/>
+      <path transform="translate(750 887) scale(0.67) rotate(6 30 45)" d="M9 5 L9 58 C9 94 51 94 51 58 L51 5" stroke="#7FB8D8"/>
+      <path transform="translate(796 896) scale(0.67) rotate(-3 30 45)" d="M7 85 L30 5 L53 85 M17 57 L43 57" stroke="#F2A7B8"/>
+    </g>
+   </g>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1C1A17">
+    <text x="96" y="1380" font-size="54" font-weight="700">Stewart Rogers</text>
+    <text x="96" y="1430" font-size="30" fill="#6B5E4D">Recipes that run, verified against the program they describe</text>
+  </g>
+  <text x="1104" y="1500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#1C1A17" text-anchor="end">Oh Really Media</text>
+</svg>

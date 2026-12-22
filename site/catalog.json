@@ -49,6 +49,13 @@
       }
     }
   },
+  "stages": {
+    "alpha": {
+      "label": "Alpha",
+      "short": "In the works",
+      "banner": "This book isn't written yet. You're welcome to look around, but there are no finished recipes, and anything here may change."
+    }
+  },
   "books": [
     {
       "slug": "surly",
@@ -128,6 +135,60 @@
         "same_as": [
           "https://openlibrary.org/books/OL63760810M/Surly_The_Surl_and_Curl_Cookbook"
         ],
+        "schema": {}
+      }
+    },
+    {
+      "slug": "snippy",
+      "title": "Snippy",
+      "subtitle": "The Snip Cookbook",
+      "stage": "alpha",
+      "tagline": "Finding, searching and shaping files and data, from one command.",
+      "status": "Alpha",
+      "author": "Stewart Rogers",
+      "cover": "assets/snippy-cover.svg",
+      "cover_alt": "Cover of Snippy: the title above a chihuahua with CHIHUAHUA lettered across it in crayon",
+      "summary": "A planned cookbook for Snip, one command line for finding, searching and shaping files and data. No recipes yet.",
+      "description": "Snippy will be a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. The plan is for every recipe to be run and checked, as in its sibling, Surly. The website is up, but no recipe has been written. Alpha describes the book: Snip is a separate program, available as a preview release.",
+      "facts": [],
+      "links": [
+        {
+          "label": "Visit the work-in-progress site",
+          "url": "https://snippy.ohreallymedia.com/",
+          "primary": true
+        },
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/StewartScottRogers/Snippy"
+        },
+        {
+          "label": "For AI agents (llms.txt)",
+          "url": "https://snippy.ohreallymedia.com/llms.txt"
+        }
+      ],
+      "machine_readable": {
+        "llms_txt": "https://snippy.ohreallymedia.com/llms.txt",
+        "index_json": "https://snippy.ohreallymedia.com/index.json",
+        "schema": "https://snippy.ohreallymedia.com/schema/recipe.schema.json"
+      },
+      "license": "Text: CC BY-ND 4.0. Code: Apache 2.0.",
+      "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "seo": {
+        "title": "",
+        "description": "",
+        "image": "assets/social/snippy.png",
+        "image_alt": "Snippy: The Snip Cookbook, marked Alpha: in the works.",
+        "keywords": [
+          "command line",
+          "files",
+          "data",
+          "C#",
+          ".NET",
+          "cookbook"
+        ],
+        "date_published": "",
+        "isbn": "",
+        "same_as": [],
         "schema": {}
       }
     }

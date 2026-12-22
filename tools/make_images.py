@@ -19,6 +19,7 @@ from pathlib import Path
 SITE = Path(__file__).resolve().parent.parent / "site"
 DATA = json.loads((SITE / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
+STAGES = DATA.get("stages", {})
 
 
 def theme_colours():
@@ -80,7 +81,7 @@ def brand():
 def home_card():
     covers = "".join(
         f'<img src="{(SITE / b["cover"]).as_uri()}" style="height:360px;box-shadow:0 18px 40px rgba(0,0,0,.28);margin-left:-40px">'
-        for b in BOOKS[:3])
+        for b in [b for b in BOOKS if not b.get("stage")][:3])  # finished books only: no ribbon fits here
     return card_page(f"""
 <div style="position:absolute;left:72px;top:72px;width:640px">
   {brand()}
@@ -90,12 +91,22 @@ def home_card():
 <div style="position:absolute;right:96px;top:110px;display:flex;padding-left:40px">{covers}</div>""")
 
 
+def stage_strip(b):
+    """A strip along the bottom of the share card of a book that is still in a stage."""
+    if not b.get("stage"):
+        return ""
+    stage = STAGES[b["stage"]]
+    return (f'<div style="position:absolute;left:0;right:0;bottom:0;z-index:1;background:{C["accent"]};color:{C["bar-bg"]};'
+            f'font-weight:800;font-size:34px;line-height:64px;text-align:center;letter-spacing:.06em">'
+            f'{e(stage["label"].upper())}: {e(stage["short"].upper())}</div>')
+
+
 def book_card(b):
     facts = "".join(
         f'<div style="margin-right:44px"><div style="font-weight:800;font-size:40px;line-height:1">{e(f["value"])}</div>'
         f'<div class="muted" style="font-weight:600;font-size:18px;line-height:1.4;text-transform:uppercase;letter-spacing:.08em">{e(f["label"])}</div></div>'
         for f in b.get("facts", [])[:3])
-    return card_page(f"""
+    return card_page(f"""{stage_strip(b)}
 <img src="{(SITE / b['cover']).as_uri()}" style="position:absolute;left:72px;top:52px;height:508px;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div style="position:absolute;left:530px;top:72px;right:64px">
   {brand()}

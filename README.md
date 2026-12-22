@@ -38,6 +38,12 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 | `books[]` | `notice`, `facts_as_of` | A short note shown under a book's facts and in `llms.txt`, and the date its counts were taken. Both optional. |
 | `books[].seo` | the same keys, plus `keywords`, `isbn`, `date_published` | Book page overrides. `schema` merges into the Book entity. Blank values are skipped. |
 
+### A book that isn't finished
+
+Add `"stage": "alpha"` to a book and it is marked everywhere: a ribbon on its cover, a banner on its page, and "alpha" in its page title, search description, share card, structured data and `llms.txt`. The daily count refresh skips it. The wording lives once, in `stages` at the top level of `catalog.json` (`label`, `short`, `banner`); add another entry there for another stage. An unknown stage stops the build.
+
+When the book is ready, delete its `stage` line, update its `status`, summary, description and link labels, run `python tools/make_images.py`, then `python build.py`.
+
 ### A cover with a film in it
 
 `books[].live_cover` is optional: `picture` (an SVG or PNG with a transparent window), `film` (a silent MP4) and `film_panel_percent` (the window's left, top, width and height as percentages of the cover). Both files are loaded from the book's own site, so the pages follow that site's cover. `cover` is still needed: it shows when the book's site is down, when the reader asks for less motion, in print, and on the share card. Refresh it by hand when the design changes (Surly: `https://surly.ohreallymedia.com/cover.svg`), then run `python tools/make_images.py`.

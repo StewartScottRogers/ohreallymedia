@@ -3,7 +3,8 @@
   python tools/refresh_facts.py            update catalog.json when a count changed (then run build.py)
   python tools/refresh_facts.py --check    print what would change, and write nothing
 
-A book takes part when its machine_readable.index_json and llms_txt are set. The counts are the recipes in that index and
+A book takes part when its machine_readable.index_json and llms_txt are set and it has no "stage" (an
+unfinished book has no counts to show). The counts are the recipes in that index and
 their claims, and the protocols listed under "By protocol" in the book's llms.txt. The index cannot give the
 protocols: it names http and https apart, and curl features such as download checksums beside them.
 The deploy workflow runs this once a day.
@@ -60,6 +61,8 @@ def implausible(old_counts, new_counts):
 
 def refresh(book):
     """Update one book's facts in place. True when something changed."""
+    if book.get("stage"):
+        return False
     machine_readable = book.get("machine_readable", {})
     index_url, llms_url = machine_readable.get("index_json"), machine_readable.get("llms_txt")
     if not index_url or not llms_url:
