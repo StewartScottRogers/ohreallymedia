@@ -20,7 +20,7 @@ REM
 REM  It performs these steps, each a no-op if already satisfied:
 REM
 REM      [1/8] Ensure git            (installs via winget if missing)
-REM      [2/8] Ensure Node.js / npm  (installs via winget if missing)
+REM      [2/8] Ensure Node.js / npm  (installs/updates to the latest LTS via winget)
 REM      [3/8] Ensure Claude Code    (installs/updates via npm)
 REM      [4/8] Ensure ByteRover MCP  (installs/updates brv, registers it with Claude)
 REM      [5/8] Ensure herdr          (installs/updates the terminal multiplexer)
@@ -123,7 +123,7 @@ if not defined GIT (
 
 
 REM -----------------------------------------------------------------------------
-REM  [2/8]  Ensure Node.js / npm  (needed to install Claude Code)
+REM  [2/8]  Ensure Node.js / npm  (needed to install Claude Code), then update it
 REM -----------------------------------------------------------------------------
 echo [2/8] Checking for Node.js / npm ...
 set "NPM="
@@ -154,6 +154,59 @@ REM  twice over: `claude` resolves here, and it also resolves inside the herdr
 REM  server (and its panes) that we launch later, because a freshly started server
 REM  inherits this console's environment.
 set "PATH=%PATH%;%ProgramFiles%\nodejs;%APPDATA%\npm"
+
+REM  Bring Node.js up to the newest LTS release listed on nodejs.org. Best-effort:
+REM  every failure (offline, UAC declined, no winget) only warns, and the launch
+REM  carries on with the version already installed. Two cases are left alone:
+REM    * node on PATH is not the one in Program Files (nvm, fnm, volta, ...), since
+REM      installing over it would only add a second copy beside it.
+REM    * node.exe is in use. The silent installer can close running programs, which
+REM      would kill dev servers and the MCP servers of other open Claude sessions.
+REM  NODE_CHECK becomes "current", "busy <version>", "update <version>", or stays
+REM  blank when the check itself failed.
+set "NODE_EXE=%ProgramFiles%\nodejs\node.exe"
+set "NODE_ON_PATH="
+for %%N in (node.exe) do set "NODE_ON_PATH=%%~$PATH:N"
+if /I not "%NODE_ON_PATH%"=="%NODE_EXE%" (
+    echo       Node.js is managed outside "%ProgramFiles%\nodejs" - not updating it.
+    goto :node_done
+)
+set "NODE_CHECK="
+set "NODE_LATEST="
+for /f "usebackq tokens=1,2" %%A in (`powershell -NoProfile -Command "$ErrorActionPreference = 'Stop'; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; $have = (& $env:NODE_EXE --version).TrimStart('v'); $want = (Invoke-RestMethod https://nodejs.org/dist/index.json -TimeoutSec 15 | ForEach-Object { $_ } | Where-Object { $_.lts } | Select-Object -First 1).version.TrimStart('v'); if ([version]$have -ge [version]$want) { 'current' } elseif (Get-Process node -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $env:NODE_EXE }) { 'busy ' + $want } else { 'update ' + $want }" 2^>nul`) do (
+    set "NODE_CHECK=%%A"
+    set "NODE_LATEST=%%B"
+)
+if not defined NODE_CHECK (
+    echo       WARNING: could not check for a newer Node.js; keeping the installed one.
+    goto :node_done
+)
+if "%NODE_CHECK%"=="current" (
+    echo       Node.js is up to date.
+    goto :node_done
+)
+if "%NODE_CHECK%"=="busy" (
+    echo       WARNING: Node.js %NODE_LATEST% LTS is available, but node.exe is in use. To update,
+    echo       close all Claude sessions and dev servers, then run this script again.
+    goto :node_done
+)
+if not defined WINGET (
+    echo       WARNING: Node.js %NODE_LATEST% LTS is available, but winget is not, so it was not updated.
+    goto :node_done
+)
+echo       updating Node.js to %NODE_LATEST% LTS ...
+REM  The LTS package replaces whichever older Node.js is in Program Files, including
+REM  one installed from a pinned package such as OpenJS.NodeJS.22.
+%WINGET% install -e --id OpenJS.NodeJS.LTS --silent --accept-package-agreements --accept-source-agreements
+if errorlevel 1 echo       WARNING: the Node.js update did not complete; see winget's output above.
+REM  A half-finished install must stop here, not fail confusingly in a later step.
+"%NODE_EXE%" --version >nul 2>nul
+if errorlevel 1 (
+    set "ERRMSG=Node.js does not run after the update. Reinstall Node.js LTS from nodejs.org, then retry."
+    goto :die
+)
+
+:node_done
 
 
 REM -----------------------------------------------------------------------------
