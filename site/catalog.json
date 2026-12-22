@@ -53,7 +53,7 @@
     "alpha": {
       "label": "Alpha",
       "short": "In the works",
-      "banner": "This book isn't written yet. You're welcome to look around, but there are no finished recipes, and anything here may change."
+      "banner": "This book is still being written. You're welcome to look around, but most of it is only planned, and anything here may change."
     }
   },
   "books": [
@@ -148,8 +148,8 @@
       "author": "Stewart Rogers",
       "cover": "assets/snippy-cover.svg",
       "cover_alt": "Cover of Snippy: the title above a chihuahua with CHIHUAHUA lettered across it in crayon",
-      "summary": "A planned cookbook for Snip, one command line for finding, searching and shaping files and data. No recipes yet.",
-      "description": "Snippy will be a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. The plan is for every recipe to be run and checked, as in its sibling, Surly. The website is up, but no recipe has been written. Alpha describes the book: Snip is a separate program, available as a preview release.",
+      "summary": "A cookbook for Snip, one command line for finding, searching and shaping files and data. Most recipes are still to be written.",
+      "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly. The first recipes are being written, and most chapters are still only planned. Alpha describes the book: Snip is a separate program, available as a preview release.",
       "facts": [],
       "links": [
         {

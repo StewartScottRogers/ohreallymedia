@@ -92,7 +92,7 @@
   </g>
   <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1C1A17">
     <text x="96" y="1380" font-size="54" font-weight="700">Stewart Rogers</text>
-    <text x="96" y="1430" font-size="30" fill="#6B5E4D">Recipes that run, verified against the program they describe</text>
+    <text x="96" y="1430" font-size="30" fill="#6B5E4D">In the works: every recipe will be run before it counts</text>
   </g>
   <text x="1104" y="1500" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#1C1A17" text-anchor="end">Oh Really Media</text>
 </svg>
