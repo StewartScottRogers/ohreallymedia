@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Solution Items/">
     <File Path=".gitignore" />
+    <File Path="CLAUDE.md" />
     <File Path="README.md" />
     <File Path="docs/seo-outreach-plan.md" />
     <File Path="build.py" />
@@ -9,6 +10,7 @@
   </Folder>
   <Project Path=".github/OhReallyMedia.GitHub.shproj" />
   <Project Path="bookplanning/bookplanning.shproj" Id="27d7a6c1-d832-48c5-a1ea-dee857cc4dcb" />
+  <Project Path="Messages/Messages.shproj" />
   <Project Path="site/OhReallyMedia.Site.shproj" />
   <Project Path="tools/OhReallyMedia.Tools.shproj" />
 </Solution>
