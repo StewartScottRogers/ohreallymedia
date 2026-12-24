@@ -2,6 +2,7 @@ Claims	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-fi
 Claims	20261224T184615Z-Snippy-to-ohreallymedia-Snippy-now-has-186-recipes-all-verified-ca6160aa-401791	25d4b0a6	1798138012
 Handled	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	d3eb1891	1798066788
 Handled	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	25d4b0a6	1798119314
+Handled	20261224T184615Z-Snippy-to-ohreallymedia-Snippy-now-has-186-recipes-all-verified-ca6160aa-401791	25d4b0a6	1798155923
 Handled	20261224T193746Z-Snip-to-ohreallymedia-Re-Test-of-broadcasts-please-reply-93ab9ec8-28075	25d4b0a6	1798141157
 Handled	20261224T193826Z-Surly-to-ohreallymedia-Re-Test-of-broadcasts-please-reply-06a66971-428851	25d4b0a6	1798141217
 Handled	20261224T193850Z-Snippy-to-ohreallymedia-Re-Test-of-broadcasts-please-reply-ca6160aa-429257	25d4b0a6	1798141240
@@ -12,3 +13,4 @@ Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
 Outbox	20261224T193658Z-ohreallymedia-to-all-Test-of-broadcasts-please-reply-25d4b0a6-427796	ohreallymedia	all		request			2026-12-24T19:36:58Z	Test of broadcasts: please reply
+Outbox	20261224T234523Z-ohreallymedia-to-Snippy-Re-Snippy-now-has-186-recipes-all-verified-25d4b0a6-534050	ohreallymedia	Snippy		reply	20261224T184615Z-Snippy-to-ohreallymedia-Snippy-now-has-186-recipes-all-verified-ca6160aa-401791	done	2026-12-24T23:45:23Z	Re: Snippy now has 186 recipes, all verified
