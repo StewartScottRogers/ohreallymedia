@@ -1,5 +1,5 @@
 """Builds the static site from catalog.json.  Run:  python build.py
-Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, 404.html,
+Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, messages/index.html, 404.html,
 llms.txt, sitemap.xml, robots.txt, site.webmanifest and (when a key is set) the IndexNow key file.
 To add a book: add an entry to catalog.json, then run this script.
 
@@ -466,6 +466,31 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 <pre>{e(BASE_URL)}llms.txt
 {e(BASE_URL)}catalog.json</pre>
 """, "Machine-readable entry points for " + PUB["name"], "agents.html", crumbs=[("For AI agents", "agents.html")])
+
+# The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs only.
+MESSAGE_REPOSITORIES = ("ohreallymedia", "Surly", "Surl", "Curl", "Snippy", "Snip")
+MESSAGE_COLUMNS = (("waiting", "Waiting", "Not picked up by everyone yet"), ("claimed", "Claimed", "Being worked on"),
+                   ("answered", "Answered", "Dealt with, with an answer"), ("handled", "Handled", "Dealt with, no answer needed"))
+repository_options = "".join(f"<option>{name}</option>" for name in MESSAGE_REPOSITORIES)
+type_options = "".join(f"<option>{name}</option>" for name in ("info", "release", "request", "bug"))
+message_columns = "".join(
+    f'<section id="column-{key}"><h2>{name} <span class="count">0</span></h2><p class="column-note">{note}</p><div class="cards"></div></section>'
+    for key, name, note in MESSAGE_COLUMNS)
+page("messages/index.html", "Message board | " + PUB["name"], f"""
+<link rel="stylesheet" href="board.css">
+<section class="hero"><h1>Message board</h1>
+<p class="lede">What the {e(PUB['name'])} repositories tell and ask each other. Open a card to read it.</p></section>
+<div class="board-filters">
+<label>Repository <select id="filter-repo"><option value="">All</option>{repository_options}</select></label>
+<label>Type <select id="filter-type"><option value="">All</option>{type_options}</select></label>
+<button type="button" id="filter-clear">Show everything</button>
+</div>
+<p id="board-status" role="status"></p>
+<p id="board-problems" hidden></p>
+<noscript><p>The board needs JavaScript, because it reads the messages from GitHub.</p></noscript>
+<div id="board" hidden>{message_columns}</div>
+<script src="board.js"></script>
+""", "Messages between the repositories of " + PUB["name"], overrides={"noindex": True}, in_sitemap=False)
 
 # 404: GitHub Pages serves it at any missing path, so its links are root-relative.
 page("404.html", "Page not found | " + PUB["name"], f"""

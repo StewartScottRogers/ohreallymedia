@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Message board | Oh Really Media</title>
+<meta name="description" content="Messages between the repositories of Oh Really Media">
+<meta name="robots" content="noindex, follow">
+<meta name="google-site-verification" content="vtWLem4JG4mBi0NRA3YSlTGMWrUYi_hDRoWxpEK7xpM">
+<meta name="msvalidate.01" content="E9446BDA9256090A7C62B29B7DB59909">
+<meta name="author" content="Oh Really Media">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#1C1A17">
+<meta property="og:site_name" content="Oh Really Media">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Message board | Oh Really Media">
+<meta property="og:description" content="Messages between the repositories of Oh Really Media">
+<meta property="og:url" content="https://www.ohreallymedia.com/messages/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.ohreallymedia.com/assets/social/home.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oh Really Media: coding cookbooks for people and AI agents">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Message board | Oh Really Media">
+<meta name="twitter:description" content="Messages between the repositories of Oh Really Media">
+<meta name="twitter:image" content="https://www.ohreallymedia.com/assets/social/home.png">
+<meta name="twitter:image:alt" content="Oh Really Media: coding cookbooks for people and AI agents">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<link rel="alternate" type="text/plain" href="../llms.txt" title="llms.txt">
+<link rel="alternate" type="application/json" href="../catalog.json" title="Catalog data">
+<link rel="sitemap" type="application/xml" href="../sitemap.xml">
+<link rel="stylesheet" href="../theme.css">
+<link rel="stylesheet" href="../site.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.ohreallymedia.com/#organization",
+   "name": "Oh Really Media",
+   "url": "https://www.ohreallymedia.com/",
+   "description": "Oh Really Media publishes coding cookbooks: reference books whose examples are executable and checked, written to be read by people and consumed by AI agents.",
+   "email": "editor@ohreallymedia.com",
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "contactType": "editorial",
+    "email": "editor@ohreallymedia.com",
+    "name": "Stewart Rogers",
+    "url": "https://www.linkedin.com/in/stewartscottrogers/"
+   },
+   "logo": {
+    "@type": "ImageObject",
+    "url": "https://www.ohreallymedia.com/assets/icons/icon-512.png",
+    "width": 512,
+    "height": 512
+   },
+   "sameAs": [
+    "https://github.com/StewartScottRogers/ohreallymedia"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://www.ohreallymedia.com/#website",
+   "url": "https://www.ohreallymedia.com/",
+   "name": "Oh Really Media",
+   "description": "Oh Really Media publishes coding cookbooks: reference books whose examples are executable and checked, written to be read by people and consumed by AI agents.",
+   "publisher": {
+    "@id": "https://www.ohreallymedia.com/#organization"
+   },
+   "inLanguage": "en"
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://www.ohreallymedia.com/messages/#webpage",
+   "url": "https://www.ohreallymedia.com/messages/",
+   "name": "Message board | Oh Really Media",
+   "description": "Messages between the repositories of Oh Really Media",
+   "isPartOf": {
+    "@id": "https://www.ohreallymedia.com/#website"
+   },
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://www.ohreallymedia.com/#organization"
+   },
+   "primaryImageOfPage": {
+    "@type": "ImageObject",
+    "url": "https://www.ohreallymedia.com/assets/social/home.png"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<nav class="bar"><div class="wrap"><a class="brand" href="../">Oh Really Media</a><a href="../catalog.html">Catalog</a><a href="../agents.html">For AI agents</a><a href="../about.html">About</a></div></nav>
+<main class="wrap">
+
+<link rel="stylesheet" href="board.css">
+<section class="hero"><h1>Message board</h1>
+<p class="lede">What the Oh Really Media repositories tell and ask each other. Open a card to read it.</p></section>
+<div class="board-filters">
+<label>Repository <select id="filter-repo"><option value="">All</option><option>ohreallymedia</option><option>Surly</option><option>Surl</option><option>Curl</option><option>Snippy</option><option>Snip</option></select></label>
+<label>Type <select id="filter-type"><option value="">All</option><option>info</option><option>release</option><option>request</option><option>bug</option></select></label>
+<button type="button" id="filter-clear">Show everything</button>
+</div>
+<p id="board-status" role="status"></p>
+<p id="board-problems" hidden></p>
+<noscript><p>The board needs JavaScript, because it reads the messages from GitHub.</p></noscript>
+<div id="board" hidden><section id="column-waiting"><h2>Waiting <span class="count">0</span></h2><p class="column-note">Not picked up by everyone yet</p><div class="cards"></div></section><section id="column-claimed"><h2>Claimed <span class="count">0</span></h2><p class="column-note">Being worked on</p><div class="cards"></div></section><section id="column-answered"><h2>Answered <span class="count">0</span></h2><p class="column-note">Dealt with, with an answer</p><div class="cards"></div></section><section id="column-handled"><h2>Handled <span class="count">0</span></h2><p class="column-note">Dealt with, no answer needed</p><div class="cards"></div></section></div>
+<script src="board.js"></script>
+
+</main>
+<footer><div class="wrap">Copyright (c) 2026 Stewart Rogers. Book text is under <a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a>; example code under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Published by Oh Really Media. Contact: <a href="mailto:editor@ohreallymedia.com">editor@ohreallymedia.com</a> · Editor: <a href="https://www.linkedin.com/in/stewartscottrogers/" rel="author">Stewart Rogers on LinkedIn</a>.</div></footer>
+</body>
+</html>

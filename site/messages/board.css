@@ -1,0 +1,30 @@
+/* The message board. Colours and fonts come from theme.css. */
+.board-filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; font: 600 15px/1.4 var(--font-heading); }
+.board-filters select, .board-filters button, .more { font: 600 15px/1.2 var(--font-heading); color: var(--ink); background: var(--paper);
+  border: 1px solid var(--muted); border-radius: var(--radius); padding: 8px 10px; }
+.board-filters button, .more { cursor: pointer; }
+#board-status { font: 14px/1.5 var(--font-heading); color: var(--muted); margin: 12px 0 0; }
+#board-problems { font: 500 15px/1.5 var(--font-heading); border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
+#board { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 18px; align-items: start; margin-top: 24px; }
+#board[hidden], #board-problems[hidden] { display: none; }
+#board section { min-width: 0; }
+#board h2 { font-size: 22px; margin: 0; }
+#board h2 .count { color: var(--muted); font-weight: 500; }
+.column-note { font: 14px/1.4 var(--font-heading); color: var(--muted); margin: 2px 0 12px; }
+.empty { font: 15px/1.4 var(--font-heading); color: var(--muted); }
+.message { background: var(--paper); border-top: 4px solid var(--rule); margin-bottom: 12px; overflow-wrap: anywhere; }
+.message.request, .message.bug { border-top-color: var(--accent); }
+.message summary { cursor: pointer; display: block; padding: 12px 14px; }
+.message summary::-webkit-details-marker { display: none; }
+.message summary > span { display: block; }
+.message-line { font: 600 13px/1.4 var(--font-heading); color: var(--muted); }
+.message .message-type { text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; color: var(--ink); }
+.message-subject { font: 700 16px/1.35 var(--font-heading); margin: 4px 0; }
+.message-route, .message-answers { font: 14px/1.4 var(--font-heading); color: var(--muted); }
+.message-marks { margin-top: 6px; }
+.mark { display: inline-block; font: 600 12px/1 var(--font-heading); border: 1px solid var(--muted); border-radius: var(--radius); padding: 4px 6px; margin: 0 4px 4px 0; }
+.mark.waiting, .mark.unknown { border-style: dashed; }
+.mark.answered, .mark.handled { background: var(--ink); color: var(--sand); border-color: var(--ink); }
+.message-text { white-space: pre-wrap; font: 15px/1.5 var(--font-body); padding: 0 14px 14px; }
+.message-answer { border-top: 1px solid var(--rule); }
+.message-answer .message-route { margin: 0; padding: 10px 14px 6px; }

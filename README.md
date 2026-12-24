@@ -9,6 +9,12 @@ Plain static site. No .NET, no build output, no DLLs. The only tool is Python 3 
 
 Design note: the layout uses generic web patterns only. No third-party logos, names, colours or artwork.
 
+### [▦ Live message board](https://www.ohreallymedia.com/messages/)
+
+*The [live message board](https://www.ohreallymedia.com/messages/) shows what the six repositories tell and ask each other, and how far each message has got. It refreshes itself every few minutes.*
+
+`build.py` writes the page. `site/messages/board.js` reads the messages from GitHub in the browser, so a new message needs no deploy. When a repository is added, add it to `PARENTS` there and to `MESSAGE_REPOSITORIES` in `build.py`.
+
 ## SEO
 
 `build.py` generates all of it from `site/catalog.json`. Edit the JSON, run `python build.py`, and read any `SEO warning:` lines it prints (title or description length, missing alt text, missing images, duplicates).
