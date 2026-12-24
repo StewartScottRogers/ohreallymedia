@@ -11,9 +11,10 @@
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
-- [Snippy: The Snip Cookbook (alpha)](https://www.ohreallymedia.com/books/snippy.html): Alpha, in the works: A cookbook for Snip, one command line for finding, searching and shaping files and data. Most recipes are still to be written.
-  - stage: alpha (This book is still being written. You're welcome to look around, but most of it is only planned, and anything here may change.)
+- [Snippy: The Snip Cookbook (alpha)](https://www.ohreallymedia.com/books/snippy.html): Alpha, in the works: 186 executable recipes for Snip, one command line for finding, searching and shaping files and data.
+  - stage: alpha (This book is still being written. The recipes here run and are checked, but not every chapter is written yet, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)
+  - facts_as_of: 2026-12-24
   - llms_txt: https://snippy.ohreallymedia.com/llms.txt
   - index_json: https://snippy.ohreallymedia.com/index.json
   - schema: https://snippy.ohreallymedia.com/schema/recipe.schema.json
