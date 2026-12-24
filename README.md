@@ -52,7 +52,7 @@ To take the marking off, delete the book's `stage` line and leave the entry in `
 
 ### A cover with a film in it
 
-`books[].live_cover` is optional: `picture` (an SVG or PNG with a transparent window), `film` (a silent MP4) and `film_panel_percent` (the window's left, top, width and height as percentages of the cover). Both files are loaded from the book's own site, so the pages follow that site's cover. `cover` is still needed: it shows when the book's site is down, when the reader asks for less motion, in print, and on the share card. Refresh it by hand when the design changes (Surly: `https://surly.ohreallymedia.com/cover.svg`), then run `python tools/make_images.py`.
+`books[].live_cover` is optional: `picture` (an SVG or PNG with a transparent window), `film` (a silent MP4) and `film_panel_percent` (the window's left, top, width and height as percentages of the cover). Both files are loaded from the book's own site, so the pages follow that site's cover. `cover` is still needed: it shows when the book's site is down, when the reader asks for less motion, in print, and on the share card. Refresh it by hand when the design changes (`https://surly.ohreallymedia.com/cover.svg`, `https://snippy.ohreallymedia.com/cover.svg`), then run `python tools/make_images.py`.
 
 ### Book counts
 

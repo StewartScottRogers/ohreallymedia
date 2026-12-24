@@ -154,7 +154,17 @@
       "status": "Alpha",
       "author": "Stewart Rogers",
       "cover": "assets/snippy-cover.svg",
-      "cover_alt": "Cover of Snippy: the title above a chihuahua with CHIHUAHUA lettered across it in crayon",
+      "cover_alt": "Cover of Snippy: the title over a film of its source code growing, and a black chihuahua with CHIHUAHUA lettered across it in crayon",
+      "live_cover": {
+        "picture": "https://snippy.ohreallymedia.com/cover-live.svg",
+        "film": "https://snippy.ohreallymedia.com/snippy-history-cover.mp4",
+        "film_panel_percent": [
+          3,
+          2.25,
+          94,
+          31.5
+        ]
+      },
       "summary": "A cookbook for Snip, one command line for finding, searching and shaping files and data. Most recipes are still to be written.",
       "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly. The first recipes are being written, and most chapters are still only planned. Alpha describes the book: Snip is a separate program, available as a preview release.",
       "facts": [],
