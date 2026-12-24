@@ -18,6 +18,29 @@
   - index_json: https://snippy.ohreallymedia.com/index.json
   - schema: https://snippy.ohreallymedia.com/schema/recipe.schema.json
 
+## Dark factories
+
+- tour (human): https://www.ohreallymedia.com/factory/
+- messages (human): https://www.ohreallymedia.com/messages/
+- Curl: The curl command-line client, rewritten in C#
+  - live lanes: https://raw.githubusercontent.com/StewartScottRogers/Curl/board/status.json
+  - messages: https://raw.githubusercontent.com/StewartScottRogers/Curl/messages/Index
+  - stats: https://stewartscottrogers.github.io/Curl/stats.json
+  - board: https://stewartscottrogers.github.io/Curl/board/
+  - coverage: https://stewartscottrogers.github.io/Curl/coverage/
+- Surl: The server that answers Curl
+  - live lanes: https://raw.githubusercontent.com/StewartScottRogers/Surl/board/status.json
+  - messages: https://raw.githubusercontent.com/StewartScottRogers/Surl/messages/Index
+  - stats: https://stewartscottrogers.github.io/Surl/stats.json
+  - board: https://stewartscottrogers.github.io/Surl/board/
+  - coverage: https://stewartscottrogers.github.io/Surl/coverage/
+- Snip: Ten file and data tools behind one command
+  - live lanes: https://raw.githubusercontent.com/StewartScottRogers/Snip/board/status.json
+  - messages: https://raw.githubusercontent.com/StewartScottRogers/Snip/messages/Index
+  - stats: https://stewartscottrogers.github.io/Snip/stats.json
+  - board: https://stewartscottrogers.github.io/Snip/board/
+  - coverage: https://stewartscottrogers.github.io/Snip/coverage/
+
 ## Contact
 
 - Editorial: editor@ohreallymedia.com

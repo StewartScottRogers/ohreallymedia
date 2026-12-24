@@ -72,3 +72,11 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .live-cover.offline > .window, .live-cover.offline > video { display: none; }
 @media (prefers-reduced-motion: reduce) { .live-cover > .window, .live-cover > video { display: none; } }
 @media print { .live-cover > .window, .live-cover > video { display: none; } }
+
+/* The way in to the factory tour, dark in both colour schemes like the tour's own first screen */
+.factory-invitation { display: flex; flex-wrap: wrap; gap: 16px 20px; align-items: center; justify-content: space-between; margin: 24px 0;
+                      background: var(--bar-bg); color: var(--bar-ink); padding: 26px 28px; border-radius: var(--radius); text-decoration: none; font: 17px/1.4 var(--font-heading); }
+.invitation-text { flex: 1 1 300px; }
+.invitation-text strong { display: block; font: 800 clamp(22px, 3vw, 30px)/1.15 var(--font-heading); letter-spacing: -.02em; margin-bottom: 6px; }
+.invitation-go { font-weight: 700; background: var(--accent); color: var(--bar-bg); padding: 12px 18px; border-radius: var(--radius); }
+.factory-invitation:hover .invitation-go { text-decoration: underline; }

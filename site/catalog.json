@@ -211,6 +211,23 @@
       }
     }
   ],
+  "factories": [
+    {
+      "name": "Curl",
+      "makes": "The curl command-line client, rewritten in C#",
+      "pages": "https://stewartscottrogers.github.io/Curl/"
+    },
+    {
+      "name": "Surl",
+      "makes": "The server that answers Curl",
+      "pages": "https://stewartscottrogers.github.io/Surl/"
+    },
+    {
+      "name": "Snip",
+      "makes": "Ten file and data tools behind one command",
+      "pages": "https://stewartscottrogers.github.io/Snip/"
+    }
+  ],
   "pages": {
     "index.html": {},
     "catalog.html": {
@@ -224,6 +241,12 @@
     "agents.html": {
       "title": "For AI agents: llms.txt and catalog.json | Oh Really Media",
       "description": "Machine-readable entry points for AI agents: llms.txt and catalog.json list every Oh Really Media title and where its machine-readable files live."
+    },
+    "factory/index.html": {
+      "title": "Tour a working dark factory | Oh Really Media",
+      "description": "Watch AI agents build software right now: the live task boards, the test results, the messages between repositories, and every commit on film.",
+      "image": "assets/social/factory.png",
+      "image_alt": "Tour the dark factory: AI agents build the software, and you can watch"
     }
   }
 }

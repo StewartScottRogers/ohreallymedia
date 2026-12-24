@@ -1,5 +1,5 @@
 """Builds the static site from catalog.json.  Run:  python build.py
-Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, messages/index.html, 404.html,
+Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, factory/index.html, messages/index.html, 404.html,
 llms.txt, sitemap.xml, robots.txt, site.webmanifest and (when a key is set) the IndexNow key file.
 To add a book: add an entry to catalog.json, then run this script.
 
@@ -21,6 +21,7 @@ from xml.sax.saxutils import escape as xml_escape
 ROOT = Path(__file__).parent / "site"
 DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
+FACTORIES = DATA["factories"]  # the dark factories on the tour; "pages" is where each publishes its film, board and coverage
 STAGES = DATA.get("stages", {})  # what an unfinished book says about itself; a book picks one with "stage"
 for b in BOOKS:
     if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
@@ -318,9 +319,9 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 
     up = ROOT_PATH if root_relative else "../" * path.count("/")
     home = up or "./"
-    nav = [("catalog.html", "Catalog"), ("agents.html", "For AI agents"), ("about.html", "About")]
+    nav = [("catalog.html", "Catalog"), ("factory/index.html", "Factory tour"), ("agents.html", "For AI agents"), ("about.html", "About")]
     links = "".join(
-        f'<a href="{up}{href}"{" aria-current=page" if href == current else ""}>{text}</a>' for href, text in nav)
+        f'<a href="{up}{href.removesuffix('index.html')}"{" aria-current=page" if href == current else ""}>{text}</a>' for href, text in nav)
 
     web_page = {"@type": page_type, "@id": page_url + "#webpage", "url": page_url, "name": title,
                 "description": description, "isPartOf": {"@id": WEBSITE_ID}, "inLanguage": LANGUAGE,
@@ -384,6 +385,14 @@ def card(b, up=""):
 
 grid = '<div class="grid">' + "".join(card(b) for b in BOOKS) + "</div>"
 
+FACTORY_NAMES = e(" ".join(f["name"] for f in FACTORIES))
+# The way in to the factory tour from other pages; factory.js adds how many tasks are being worked on.
+FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
+<span class="invitation-text"><strong>AI agents build our software. You can watch.</strong>
+<span id="invitation-live">Three dark factories, open to visitors.</span></span>
+<span class="invitation-go">Take the factory tour</span></a>
+<script src="factory/factory.js" data-factories="{FACTORY_NAMES}" defer></script>"""
+
 # Home
 page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 <section class="hero">
@@ -391,6 +400,7 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 <p class="lede">{e(PUB['description'])}</p>
 <p class="cta"><a href="catalog.html">Browse the catalog</a><a class="alt" href="agents.html">For AI agents</a></p>
 </section>
+{FACTORY_INVITATION}
 <h2>Catalog</h2>
 {grid}
 """, PUB["description"], main_entity=book_list_schema())
@@ -453,6 +463,8 @@ page("about.html", "About | " + PUB["name"], f"""
 <div class="card"><h3>Checked</h3><p>Claims are verified, and the observed result is printed next to each one.</p></div>
 <div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
+<h2>How it is made</h2>
+{FACTORY_INVITATION}
 <p>Source: <a href="{e(PUB['github'])}">{e(PUB['github'])}</a></p>
 {f'<h2>Contact</h2>{chr(10)}<p>Editorial: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a></p>' if PUB.get("email") else ""}
 {f'<p>Editor: <a href="{e(EDITOR["url"])}" rel="author">{e(EDITOR["name"])} on LinkedIn</a></p>' if EDITOR.get("url") else ""}
@@ -467,7 +479,60 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 {e(BASE_URL)}catalog.json</pre>
 """, "Machine-readable entry points for " + PUB["name"], "agents.html", crumbs=[("For AI agents", "agents.html")])
 
-# The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs only.
+# The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.
+floor_lines = "".join(f"""<section class="line" id="line-{e(f['name'])}"><h2>{e(f['name'])}</h2><p class="makes">{e(f['makes'])}</p>
+<ul class="lanes"><li class="lane-note">The live task list is on the {e(f['name'])} board.</li></ul></section>"""
+                      for f in FACTORIES)
+board_buttons = "".join(f'<a class="alt" href="{e(f["pages"])}board/">{e(f["name"])} board</a>' for f in FACTORIES)
+gates = "".join(f"""<a class="gate" id="gate-{e(f['name'])}" href="{e(f['pages'])}coverage/"><h3>{e(f['name'])}</h3>
+<b class="gate-lines">Test coverage</b><span class="gate-detail">Open the latest measurement.</span></a>""" for f in FACTORIES)
+films = "".join(f"""<figure><video controls preload="none" playsinline poster="{e(f['pages'])}poster.jpg" aria-label="Film of every commit to {e(f['name'])}">
+<source src="{e(f['pages'])}gource.mp4" type="video/mp4"></video>
+<figcaption><strong>{e(f['name'])}</strong> <span id="film-{e(f['name'])}">Every commit, from the first day.</span>
+<a href="{e(f['pages'])}">Watch in 4K</a></figcaption></figure>""" for f in FACTORIES)
+build_accounts = ", ".join(f'<a href="https://github.com/StewartScottRogers/{e(f["name"])}#built-by-a-dark-factory">{e(f["name"])}</a>'
+                           for f in FACTORIES)
+page("factory/index.html", "Factory tour | " + PUB["name"], f"""
+<link rel="stylesheet" href="factory.css">
+<section class="floor" id="floor">
+<h1>Our factory runs with the lights off. Come in and watch.</h1>
+<p class="lede">A dark factory is a plant with no workers on the floor, so nobody needs the lights. Ours makes software. AI agents write it, test it and hand it on, and a person sets the direction.</p>
+<p id="floor-count" role="status"></p>
+<div class="lines">{floor_lines}</div>
+<p class="floor-help">Each row is one small task and the agents working on it. Come back in a few hours and the rows will have changed. The boards show every task: waiting, being worked on, blocked and done.</p>
+<p class="cta">{board_buttons}</p>
+</section>
+<nav class="stops" aria-label="Tour stops"><ol>
+<li><a href="#floor">The floor</a></li><li><a href="#inspection">Inspection</a></li><li><a href="#mail">The mail room</a></li>
+<li><a href="#film">The film</a></li><li><a href="#books">The books</a></li></ol></nav>
+
+<section id="inspection"><h2>Inspection: every line has to be tested</h2>
+<p>Agents write quickly, so the checks have to be strict. Every library is held to tests that run 100% of its lines and take 100% of its branches, and its code has to stay simple enough to follow. Each factory measures itself and publishes the result, including anything that misses.</p>
+<div class="gates">{gates}</div>
+<p>Open one and scroll. Every library has its own row, and a miss says “fail”.</p></section>
+
+<section id="mail"><h2>The mail room: the agents write to each other</h2>
+<p>The books and the programs live in separate repositories, each with its own agents. When one finds a bug in another’s work, or ships a release the others need, it sends a message. These are the latest.</p>
+<ol class="mail" id="mail-latest"><li>The messages are on the message board.</li></ol>
+<p class="cta"><a class="alt" href="../messages/">Read the message board</a></p></section>
+
+<section id="film"><h2>The film: watch the code grow</h2>
+<p>Each dot is a file and each branch is a folder. The films replay every commit since the first day.</p>
+<dl class="totals" id="totals" hidden></dl>
+<div class="films">{films}</div></section>
+
+<section id="books"><h2>The books: what leaves the factory</h2>
+<p>The programs go out with cookbooks, and the cookbooks are made the same way. A recipe is a program that runs. It prints what happened next to what the book says will happen, so you can check the book yourself.</p>
+<div class="grid">{"".join(card(b, "../") for b in BOOKS)}</div></section>
+
+<section id="people"><h2>Where the people are</h2>
+<p>A person decides what gets built and what the rules are. When a task needs a decision that an agent should not make alone, the agent moves it to “Blocked” and writes the question down. You can see those on the boards too.</p>
+<p>If you want to build this way, read how each factory works: {build_accounts}.</p></section>
+<script src="factory.js" data-factories="{FACTORY_NAMES}" defer></script>
+""", "A tour of the dark factories that build the software and books of " + PUB["name"], "factory/index.html",
+     crumbs=[("Factory tour", "factory/index.html")])
+
+# The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs and the factory tour.
 MESSAGE_REPOSITORIES = ("ohreallymedia", "Surly", "Surl", "Curl", "Snippy", "Snip")
 MESSAGE_COLUMNS = (("waiting", "Waiting", "Not picked up by everyone yet"), ("claimed", "Claimed", "Being worked on"),
                    ("answered", "Answered", "Dealt with, with an answer"), ("handled", "Handled", "Dealt with, no answer needed"))
@@ -511,6 +576,12 @@ for b in BOOKS:
         lines.append(f"  - facts_as_of: {b['facts_as_of']}")
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
+lines += ["", "## Dark factories", "", f"- tour (human): {absolute_url('factory/index.html')}",
+          f"- messages (human): {absolute_url('messages/index.html')}"]
+for f in FACTORIES:
+    raw = f"https://raw.githubusercontent.com/StewartScottRogers/{f['name']}"
+    lines += [f"- {f['name']}: {f['makes']}", f"  - live lanes: {raw}/board/status.json", f"  - messages: {raw}/messages/Index",
+              f"  - stats: {f['pages']}stats.json", f"  - board: {f['pages']}board/", f"  - coverage: {f['pages']}coverage/"]
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]
 if EDITOR.get("url"):

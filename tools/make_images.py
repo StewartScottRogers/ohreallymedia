@@ -2,6 +2,7 @@
 Writes:
   site/assets/social/home.png          1200x630 share card for the publisher (used by every page without its own image)
   site/assets/social/<slug>.png        1200x630 share card for each book
+  site/assets/social/factory.png       1200x630 share card for the factory tour
   site/assets/icons/apple-touch-icon.png  180x180, from site/favicon.svg
   site/assets/icons/icon-192.png / icon-512.png  app and logo icons, from site/favicon.svg
 Colours come from site/theme.css. Run it again after changing a book, the theme or the favicon, then run build.py.
@@ -131,6 +132,19 @@ def book_card(b):
 </div>""")
 
 
+def factory_card():
+    """The factory tour, over the last frame of the first factory's film (read from that factory's site)."""
+    return card_page(f"""
+<div style="position:absolute;inset:0;background:{C['bar-bg']}"></div>
+<img src="{e(DATA['factories'][0]['pages'])}poster.jpg" style="position:absolute;right:-240px;top:-130px;height:800px">
+<div style="position:absolute;inset:0;background:linear-gradient(90deg,{C['bar-bg']} 45%,transparent 72%)"></div>
+<div style="position:absolute;left:72px;top:72px;width:560px;color:{C['bar-ink']}">
+  {brand()}
+  <h1 style="font-size:80px;line-height:1.02;margin-top:72px">Tour the dark factory</h1>
+  <p style="font-weight:500;font-size:30px;line-height:1.35;margin-top:28px">AI agents build the software. You can watch.</p>
+</div>""")
+
+
 def icon_page(size):
     svg = (SITE / PUB.get("seo", {}).get("favicon", "favicon.svg")).as_uri()
     return (f'<!DOCTYPE html><html><body style="margin:0;width:{size}px;height:{size}px;overflow:hidden;background:{C["bar-bg"]}">'
@@ -138,6 +152,7 @@ def icon_page(size):
 
 
 render(home_card(), SITE / "assets/social/home.png", 1200, 630)
+render(factory_card(), SITE / "assets/social/factory.png", 1200, 630)
 for book in BOOKS:
     render(book_card(book), SITE / f"assets/social/{book['slug']}.png", 1200, 630)
 for name, size in (("apple-touch-icon", 180), ("icon-192", 192), ("icon-512", 512)):

@@ -15,6 +15,10 @@ Design note: the layout uses generic web patterns only. No third-party logos, na
 
 `build.py` writes the page. `site/messages/board.js` reads the messages from GitHub in the browser, so a new message needs no deploy. When a repository is added, add it to `PARENTS` there and to `MESSAGE_REPOSITORIES` in `build.py`.
 
+### [Factory tour](https://www.ohreallymedia.com/factory/)
+
+The visitors' way in to the dark factories: the tasks being worked on now, the test results, the latest messages, the films and the books. `build.py` writes the page from `factories` in `site/catalog.json`. `site/factory/factory.js` reads the live parts in the browser, from files each factory already publishes: `status.json` on its `board` branch, `Index` on its `messages` branch, and `stats.json` and `coverage/` on its GitHub Pages site. New numbers need no deploy. When one of them cannot be read, the page keeps its text and links. The home and About pages show the number of tasks being worked on.
+
 ## SEO
 
 `build.py` generates all of it from `site/catalog.json`. Edit the JSON, run `python build.py`, and read any `SEO warning:` lines it prints (title or description length, missing alt text, missing images, duplicates).
