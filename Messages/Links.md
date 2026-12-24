@@ -7,3 +7,6 @@
 | self | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
 | child | Surly | master | https://github.com/StewartScottRogers/Surly.git |  |
 | child | Snippy | master | https://github.com/StewartScottRogers/Snippy.git |  |
+| descendant | Surl | master | https://github.com/StewartScottRogers/Surl.git |  |
+| descendant | Curl | master | https://github.com/StewartScottRogers/Curl.git |  |
+| descendant | Snip | master | https://github.com/StewartScottRogers/Snip.git |  |
