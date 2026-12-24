@@ -54,6 +54,12 @@
       "label": "Alpha",
       "short": "In the works",
       "banner": "This book is still being written. You're welcome to look around, but most of it is only planned, and anything here may change."
+    },
+    "beta": {
+      "label": "Beta",
+      "short": "Still being tested",
+      "banner": "The recipes are here to use, but some are not yet verified on every platform, and anything here may change.",
+      "on_home_card": true
     }
   },
   "books": [
@@ -61,8 +67,9 @@
       "slug": "surly",
       "title": "Surly",
       "subtitle": "The Surl and Curl Cookbook",
+      "stage": "beta",
       "tagline": "Network documentation that proves its claims.",
-      "status": "Preview",
+      "status": "Beta",
       "author": "Stewart Rogers",
       "cover": "assets/surly-cover.svg",
       "cover_alt": "Cover of Surly: the title over a film of its source code growing, and a scowling Gila monster in black and orange on sand",

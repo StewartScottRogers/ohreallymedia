@@ -78,10 +78,24 @@ def brand():
     return f'<div class="brand">{e(PUB["name"])}<b>.</b></div>'
 
 
+def on_home_card(b):
+    """Finished books, and those in a stage that asks for it with "on_home_card"."""
+    return not b.get("stage") or STAGES[b["stage"]].get("on_home_card", False)
+
+
+def home_card_cover(b):
+    """A cover 360px high, with the same ribbon as on the site while the book is in a stage."""
+    ribbon = ""
+    if b.get("stage"):
+        ribbon = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:13%;display:flex;align-items:center;'
+                  f'justify-content:center;background:{C["accent"]};color:{C["bar-bg"]};font-weight:800;font-size:24px;'
+                  f'letter-spacing:.2em;text-transform:uppercase">{e(STAGES[b["stage"]]["label"])}</div>')
+    return (f'<div style="position:relative;height:360px;box-shadow:0 18px 40px rgba(0,0,0,.28);margin-left:-40px">'
+            f'<img src="{(SITE / b["cover"]).as_uri()}" style="display:block;height:360px">{ribbon}</div>')
+
+
 def home_card():
-    covers = "".join(
-        f'<img src="{(SITE / b["cover"]).as_uri()}" style="height:360px;box-shadow:0 18px 40px rgba(0,0,0,.28);margin-left:-40px">'
-        for b in [b for b in BOOKS if not b.get("stage")][:3])  # finished books only: no ribbon fits here
+    covers = "".join(home_card_cover(b) for b in [b for b in BOOKS if on_home_card(b)][:3])
     return card_page(f"""
 <div style="position:absolute;left:72px;top:72px;width:640px">
   {brand()}

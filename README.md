@@ -40,9 +40,9 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 
 ### A book that isn't finished
 
-Add `"stage": "alpha"` to a book and it is marked everywhere: a ribbon on its cover, a banner on its page, and "alpha" in its page title, search description, share card, structured data and `llms.txt`. The daily count refresh skips it. The wording lives once, in `stages` at the top level of `catalog.json` (`label`, `short`, `banner`); add another entry there for another stage. An unknown stage stops the build.
+Add `"stage": "alpha"` or `"stage": "beta"` to a book and it is marked everywhere: a ribbon on its cover, a banner on its page, and the stage in its page title, search description, share card, structured data and `llms.txt`. The daily count refresh carries on for a book that has `facts`. The wording lives once, in `stages` at the top level of `catalog.json` (`label`, `short`, `banner`, and `on_home_card` to show such books on the home page's share card); add another entry there for another stage. No cover file changes, so the same stage can mark any book. An unknown stage stops the build.
 
-When the book is ready, delete its `stage` line, update its `status`, summary, description and link labels, run `python tools/make_images.py`, then `python build.py`.
+To take the marking off, delete the book's `stage` line and leave the entry in `stages` for next time. Also update its `status`, and its summary, description and link labels where they mention the stage. Then run `python tools/make_images.py`, then `python build.py`.
 
 ### A cover with a film in it
 
