@@ -168,6 +168,7 @@
       "summary": "A cookbook for Snip, one command line for finding, searching and shaping files and data. Most recipes are still to be written.",
       "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly. The first recipes are being written, and most chapters are still only planned. Alpha describes the book: Snip is a separate program, available as a preview release.",
       "facts": [],
+      "notice": "Snip, its NuGet packages, Snippy and its website are created, maintained and extended in dark factories, unattended production lines operated by Claude agents, so they change at the speed of AI, and the details on this page may be behind.",
       "links": [
         {
           "label": "Visit the work-in-progress site",
