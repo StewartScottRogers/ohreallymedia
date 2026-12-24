@@ -17,6 +17,16 @@
 .message summary { cursor: pointer; display: block; padding: 12px 14px; }
 .message summary::-webkit-details-marker { display: none; }
 .message summary > span { display: block; }
+/* Who the message is for: one colour a repository, each dark enough for white text (at least 4.5:1). */
+.message-for { display: block; background: var(--for, #33312e); color: #fff; font: 500 14px/1.3 var(--font-heading); padding: 7px 14px; }
+.message summary > .message-for { margin: -12px -14px 10px; }
+.message-for strong { font-weight: 700; }
+.for-ohreallymedia { --for: #5b3a8c; }
+.for-Surly { --for: #9c2f1f; }
+.for-Surl { --for: #8a5200; }
+.for-Curl { --for: #1f5fa8; }
+.for-Snippy { --for: #a02468; }
+.for-Snip { --for: #1d6b45; }
 .message-line { font: 600 13px/1.4 var(--font-heading); color: var(--muted); }
 .message .message-type { text-transform: uppercase; letter-spacing: .06em; margin-right: 10px; color: var(--ink); }
 .message-subject { font: 700 16px/1.35 var(--font-heading); margin: 4px 0; }

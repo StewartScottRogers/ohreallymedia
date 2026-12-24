@@ -130,6 +130,16 @@ function startBoard() {
     return text;
   }
 
+  /* The band that names who a message is for, or was for once everyone it went to has dealt with it. The repository's colour
+     only helps the eye: the name is always written. */
+  function recipientBand(message, receivers) {
+    const past = receivers.every(({ state }) => ['answered', 'handled'].includes(state));
+    const names = receivers.map(({ repository }) => repository).join(', ');
+    const band = make('span', `message-for ${message.to === 'all' ? 'for-all' : `for-${message.to}`}`, past ? 'Was for ' : 'For ');
+    band.append(make('strong', '', names));
+    return band;
+  }
+
   function cardOf(thread) {
     const { message, receivers, answers } = thread;
     const card = make('details', `message ${message.type}`);
@@ -137,7 +147,7 @@ function startBoard() {
     const line = make('span', 'message-line');
     line.append(make('span', 'message-type', message.type === 'reply' ? 'answer' : message.type),
                 make('span', 'message-age', ageOf(message.date, Date.now())));
-    summary.append(line, make('span', 'message-subject', message.subject),
+    summary.append(recipientBand(message, receivers), line, make('span', 'message-subject', message.subject),
       make('span', 'message-route', `${message.from} → ${message.to === 'all' ? 'everyone below' : message.to}${message.copy ? `, copy to ${message.copy}` : ''}`));
     if (message.to === 'all' || receivers[0].state === 'unknown') {
       const marks = make('span', 'message-marks');
@@ -155,7 +165,7 @@ function startBoard() {
       card.append(messageText(message));
       for (const answer of answers) {
         const block = make('div', 'message-answer');
-        block.append(make('p', 'message-route', `${answer.from} → ${answer.to}: ${answer.status}, ${ageOf(answer.date, Date.now())}`), messageText(answer));
+        block.append(recipientBand(answer, [{ repository: answer.to, state: answer.state }]), make('p', 'message-route', `${answer.from} → ${answer.to}: ${answer.status}, ${ageOf(answer.date, Date.now())}`), messageText(answer));
         card.append(block);
       }
     };
