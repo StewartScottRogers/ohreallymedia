@@ -1,11 +1,11 @@
 ---
 name: message
-description: Walks Stewart through sending a message or a broadcast to the linked repositories, one question at a time, with a preview before anything is sent. Use when Stewart types /message, or asks to send, write or broadcast a message to Surly, Snippy or all repositories. Not for messages Claude sends as part of its own work.
+description: Walks Stewart through sending a message or a broadcast to the linked repositories, one question at a time, with a preview before anything is sent. Use when Stewart types /message, or asks to send, write or broadcast a message to a linked repository (ohreallymedia, Surly, Surl, Curl, Snippy, Snip) or to all of them. Not for messages Claude sends as part of its own work.
 ---
 
 # Send a message, step by step
 
-Stewart starts this. Nothing is sent until he has seen the preview and says "send". `Messages/README.md` has the rules.
+Stewart starts this. Nothing is sent until he has seen the preview and says "send". `Messages/README.md` has the rules. This file is the same in every repository.
 
 Ask one short question per turn, and say which step it is. Skip a question that is already answered, also by text given with `/message`. Suggest an answer whenever one is likely, so that "yes" is enough.
 
@@ -27,6 +27,8 @@ Suggest one and say what it causes:
 | `release` | A new version is out | Only if work follows from it |
 | `request` | Work wanted from them | Always; in a broadcast, from every repository |
 | `bug` | Something of theirs is broken | Always. One repository only, never a broadcast |
+
+If this repository already files that kind of thing another way (`Messages/README.md`, rule 7), say so and offer that instead.
 
 ## 4. Check, before the preview
 
