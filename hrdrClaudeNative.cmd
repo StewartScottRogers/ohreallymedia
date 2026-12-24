@@ -4,6 +4,7 @@ REM  pull may have replaced it. The brackets make cmd read all of it before the 
 if defined MESSAGES_PULLED goto :messages_pulled
 setlocal DisableDelayedExpansion
 set "MESSAGES_PULLED=1"
+set "GIT_DIR="
 where git >nul 2>nul && if exist "%~dp0Messages\messages.sh" (
     git -C "%~dp0." -c "alias.messages=!sh Messages/messages.sh" messages pull
     call "%~f0" %*
@@ -12,6 +13,8 @@ where git >nul 2>nul && if exist "%~dp0Messages\messages.sh" (
 endlocal
 :messages_pulled
 set "MESSAGES_PULLED="
+REM  git reads GIT_DIR as the repository to use, and herdr would hand it on to every pane.
+set "GIT_DIR="
 setlocal EnableDelayedExpansion
 
 REM  Anchor to this script's own folder so every step runs relative to where the
@@ -138,8 +141,8 @@ if defined GIT goto :git_ready
 
 :git_portable
 call :portable_git
-if defined GIT_DIR set "GIT=%GIT_DIR%\cmd\git.exe"
-if defined GIT_DIR set "PATH=%GIT_DIR%\cmd;%PATH%"
+if defined GIT_PORTABLE_DIR set "GIT=%GIT_PORTABLE_DIR%\cmd\git.exe"
+if defined GIT_PORTABLE_DIR set "PATH=%GIT_PORTABLE_DIR%\cmd;%PATH%"
 
 :git_ready
 if not defined GIT (
@@ -567,13 +570,13 @@ goto :eof
 
 
 REM -----------------------------------------------------------------------------
-REM  :portable_git  --  set GIT_DIR to a private copy of Git for Windows, downloading
+REM  :portable_git  --  set GIT_PORTABLE_DIR to a private copy of Git for Windows, downloading
 REM  it the first time. This is the PortableGit build, which includes the Git Bash
 REM  that Claude Code uses. git.txt works like node.txt above; an existing copy is
-REM  kept as it is. GIT_DIR stays blank if git could not be downloaded.
+REM  kept as it is. GIT_PORTABLE_DIR stays blank if git could not be downloaded.
 REM -----------------------------------------------------------------------------
 :portable_git
-set "GIT_DIR="
+set "GIT_PORTABLE_DIR="
 set "GIT_FOLDER="
 if exist "%TOOLS_DIR%\git.txt" set /p GIT_FOLDER=<"%TOOLS_DIR%\git.txt"
 if defined GIT_FOLDER if exist "%TOOLS_DIR%\%GIT_FOLDER%\cmd\git.exe" goto :portable_git_found
@@ -582,5 +585,5 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command "$ErrorActionPreference =
 if errorlevel 1 echo       WARNING: the git download did not complete; see the message above.
 if exist "%TOOLS_DIR%\git.txt" set /p GIT_FOLDER=<"%TOOLS_DIR%\git.txt"
 :portable_git_found
-if defined GIT_FOLDER if exist "%TOOLS_DIR%\%GIT_FOLDER%\cmd\git.exe" set "GIT_DIR=%TOOLS_DIR%\%GIT_FOLDER%"
+if defined GIT_FOLDER if exist "%TOOLS_DIR%\%GIT_FOLDER%\cmd\git.exe" set "GIT_PORTABLE_DIR=%TOOLS_DIR%\%GIT_FOLDER%"
 goto :eof
