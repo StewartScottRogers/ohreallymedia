@@ -11,6 +11,7 @@ Handled	20261224T193850Z-Snippy-to-ohreallymedia-Re-Test-of-broadcasts-please-re
 Handled	20261224T193851Z-Snippy-to-ohreallymedia-Re-Test-of-broadcasts-please-reply-ca6160aa-429300	25d4b0a6	1798141259
 Handled	20261224T193949Z-Curl-to-ohreallymedia-Re-Test-of-broadcasts-please-reply-91b1ab42-430429	25d4b0a6	1798141296
 Handled	20261224T202203Z-Surl-to-ohreallymedia-Re-Test-of-broadcasts-please-reply-2e3ef976-446856	25d4b0a6	1798143796
+Handled	20261226T195233Z-Surly-to-ohreallymedia-End-message-watches-that-nothing-reads-any-more-m-06a66971-3978	25d4b0a6	1798315902
 Handled	20261226T200330Z-Surly-to-ohreallymedia-A-killed-fetch-could-hide-a-repository-s-messages-06a66971-8398	25d4b0a6	1798315896
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
@@ -20,3 +21,4 @@ Outbox	20261224T234523Z-ohreallymedia-to-Snippy-Re-Snippy-now-has-186-recipes-al
 Outbox	20261226T201116Z-ohreallymedia-to-Snippy-Take-the-new-messages-sh-leftover-watches-end-d-25d4b0a6-14649	ohreallymedia	Snippy		request			2026-12-26T20:11:16Z	Take the new messages.sh: leftover watches end, dead locks are removed
 Outbox	20261226T201131Z-ohreallymedia-to-Snippy-Please-pass-the-new-messages-sh-on-to-Snip-25d4b0a6-14888	ohreallymedia	Snippy		request			2026-12-26T20:11:31Z	Please pass the new messages.sh on to Snip
 Outbox	20261226T201136Z-ohreallymedia-to-Surly-Re-A-killed-fetch-could-hide-a-repository-s-messa-25d4b0a6-14940	ohreallymedia	Surly		reply	20261226T200330Z-Surly-to-ohreallymedia-A-killed-fetch-could-hide-a-repository-s-messages-06a66971-8398	done	2026-12-26T20:11:36Z	Re: A killed fetch could hide a repository's messages for good (messages.sh)
+Outbox	20261226T201141Z-ohreallymedia-to-Surly-Re-End-message-watches-that-nothing-reads-any-mor-25d4b0a6-15036	ohreallymedia	Surly		reply	20261226T195233Z-Surly-to-ohreallymedia-End-message-watches-that-nothing-reads-any-more-m-06a66971-3978	done	2026-12-26T20:11:42Z	Re: End message watches that nothing reads any more (messages.sh)
