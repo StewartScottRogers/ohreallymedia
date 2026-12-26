@@ -69,12 +69,11 @@ REM  * npm downloads Claude Code and ByteRover with every Node.js library they u
 REM  * The repo is public, so cloning needs no credentials.
 REM  * Claude Code will ask you to sign in on first run -- that cannot be baked in.
 REM
-REM  CUSTOMISING THE MODEL
-REM  ---------------------
-REM      setx CLAUDE_MODEL "claude-opus-5-5"
-REM  (default below is "opus", a moving alias Claude Code resolves to the newest
-REM   Opus release at launch -- today Opus 5.5 -- so this script does not go stale
-REM   when a better model ships. Set CLAUDE_MODEL to pin an exact id instead.)
+REM  THE MODEL
+REM  ---------
+REM  Always the latest Sonnet: "sonnet" is a moving alias that Claude Code, updated in
+REM  step 3, resolves at launch. A CLAUDE_MODEL from outside is ignored on purpose:
+REM  every pane this script opened passes its own on, so an old value would win.
 REM
 REM  IMPLEMENTATION NOTE
 REM  -------------------
@@ -87,7 +86,7 @@ REM ============================================================================
 REM -----------------------------------------------------------------------------
 REM  Configuration
 REM -----------------------------------------------------------------------------
-if not defined CLAUDE_MODEL set "CLAUDE_MODEL=opus"
+set "CLAUDE_MODEL=sonnet"
 REM  How long Claude waits for an MCP server to start, in milliseconds. ByteRover's
 REM  "brv mcp" (step 4) takes about 20s to answer, more on a busy machine, past
 REM  Claude's 30s default; step 8 forwards this into Claude's pane.
