@@ -24,20 +24,24 @@ Tick items off as you go. Each phase is independent; finish one before starting 
 - [x] **free-programming-books** (EbookFoundation on GitHub, one of the most-starred repos on the site). Surly is free
       to read online, which is their main rule. Read their CONTRIBUTING page, then open a pull request adding Surly
       under the right subject (networking / HTTP). Claude can draft the PR.
-      (Opened 2026-12-10: https://github.com/EbookFoundation/free-programming-books/pull/13771. Waiting on maintainer review.)
+      (Opened 2026-12-10: https://github.com/EbookFoundation/free-programming-books/pull/13771. Merged 2026-12-17.
+      The maintainer asks for an update once Surly no longer needs the "under construction" flag.)
 - [x] **llms.txt directories.** The site and Surly both ship `llms.txt`, so list both:
       - dlrust/llmstxt-site on GitHub: pull request editing `data.json`
       - llms.txt hub (thedaviddias/llms-txt-hub, the active one): opened 2026-12-10,
-        https://github.com/thedaviddias/llms-txt-hub/pull/3134 (Oh Really Media + Surly). Waiting on maintainer.
+        https://github.com/thedaviddias/llms-txt-hub/pull/3134 (Oh Really Media + Surly). Merged 2026-12-26.
       - dlrust/llmstxt-site: skipped, abandoned since March 2025.
       - Optional later: llmstxt.app and llmstxtdirectory.org web forms.
 - [x] **Awesome lists.** Look for active `awesome-dotnet`, `awesome-curl` / HTTP-tooling and `awesome-llms-txt` lists.
       Add Surly only where it fits the list's scope. One focused PR each.
       Researched 2026-12-10 (merges since 2026-09-10 in brackets):
       - [x] SecretiveShell/Awesome-llms-txt [50]: opened https://github.com/SecretiveShell/Awesome-llms-txt/pull/697
-            (its CI waits for maintainer approval; the check passed locally).
+            Merged 2026-12-18.
       - [x] nyquist/awesome-networking [12]: opened https://github.com/nyquist/awesome-networking/pull/85
+            Declined 2026-12-24: too early-stage. Resubmit once Surly has a release history, users or a track
+            record, and name the client as Surly.Curl, not standard curl.
       - [x] punkpeye/awesome-mcp-servers [50, 99k stars]: opened https://github.com/punkpeye/awesome-mcp-servers/pull/22474
+            Still open on 2026-12-26, with no maintainer response.
             (check-submission passed; Glama listing live; README backlink in Surl 68f40c3). Surl.Mcp server (NuGet Surly.Surl.Mcp, repo
             StewartScottRogers/Surl). Needs first: a glama.ai MCP listing and a backlink to it in the Surl README.
             Glama: not listed yet (checked 2026-12-10). Stewart signs in at glama.ai with GitHub and clicks
