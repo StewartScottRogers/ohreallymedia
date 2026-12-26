@@ -3,7 +3,7 @@
 # The same file is in every repository; what differs is Links.md. Needs only git and its shell.
 #
 #   sh Messages/messages.sh check                          list what waits for this repository
-#   sh Messages/messages.sh watch                          keep checking; print each new message as it arrives
+#   sh Messages/messages.sh watch                          print each new message as it arrives, until its starter goes
 #   sh Messages/messages.sh read <id>                      print one message
 #   sh Messages/messages.sh claim <id>                     take one, so that no other computer works on it
 #   sh Messages/messages.sh send <repo> <type> <subject>   send a message; the body comes from standard input
@@ -52,7 +52,8 @@ common=$(git -C "$here" rev-parse --git-common-dir 2>/dev/null) || die "not in a
 case $common in /* | [A-Za-z]:*) ;; *) common="$here/$common" ;; esac
 store="$common/messages"      # a bare repository that holds only copies of the messages branches
 if [ ! -f "$store/HEAD" ]; then
-    git init -q --bare "$store" && git -C "$store" config gc.auto 200 || die "cannot write $store"
+    # Loose ref files, whatever git here prefers, because drop_dead_lock knows their locks by name.
+    GIT_DEFAULT_REF_FORMAT=files git init -q --bare "$store" && git -C "$store" config gc.auto 200 || die "cannot write $store"
 fi
 # Names this checkout in claims. Random, because the repositories are public.
 [ -s "$store/computer" ] || od -An -N4 -tx1 /dev/urandom | tr -d ' \n' > "$store/computer"
@@ -76,9 +77,19 @@ one_of() { # one_of <value> <allowed...>
     return 1
 }
 
+# A git that is killed can leave the lock of the ref it was writing, and every later fetch of that repository
+# then fails on it. Git holds that lock for moments, and limited stops git after 30 seconds, so one that is over
+# 5 minutes old, which leaves room for a slow machine, belongs to no running git. The other locks a killed fetch
+# can leave here (packed-refs, shallow, maintenance) do not stop a fetch.
+drop_dead_lock() { # drop_dead_lock <repository>
+    dead="$store/refs/repos/$1.lock"
+    [ ! -f "$dead" ] || [ -z "$(find "$dead" -mmin +5 2>/dev/null)" ] || rm -f -- "$dead"
+}
+
 # fetch <repository> <address>: a repository without messages yet is not an error. Not shallow, because
 # git keeps one lock for all shallow fetches, and several run at once here.
 fetch() {
+    drop_dead_lock "$1"
     limited git -C "$store" fetch -q --no-tags --no-write-fetch-head "$2" \
         "+refs/heads/messages:refs/repos/$1" 2>"$work/$1.err" </dev/null && return 0
     grep -q "find remote ref" "$work/$1.err"
@@ -357,7 +368,16 @@ pull() {
     sync "$current"
 }
 
+# Whether the process that started the watch is still there. The watch writes only when a message arrives, so
+# it does not notice that its reader has gone, and writing to find out would be a message of its own to the
+# reader. 1 stands for a starter this shell cannot see (a program that is not one of its own): no check then.
+starter_there() {
+    [ "$MESSAGES_STARTER" -le 1 ] || kill -0 "$MESSAGES_STARTER" 2>/dev/null || [ -d "/proc/$MESSAGES_STARTER" ]
+}
+
 watch() {
+    # Kept through every exec: a later shell may be told another parent once the starter has gone.
+    export MESSAGES_STARTER="${MESSAGES_STARTER:-$PPID}"
     # Runs from a copy, because sync may replace this very file while the shell is still reading it.
     if [ -z "$MESSAGES_HOME" ]; then
         rm -f "$store/watch-$$.sh" "$store/watch-$$.shown" "$store/watch-$$.new"
@@ -368,6 +388,7 @@ watch() {
     trap 'rm -rf "$work" "$store/watch-$$.sh" "$store/watch-$$.shown"' EXIT
     before= ; main_before= ; misses=0
     while :; do
+        starter_there || exit 0
         fetch_all
         main=$(limited git ls-remote "$self_address" "refs/heads/$self_branch" 2>/dev/null </dev/null)
         if [ -s "$work/unreached" ] || [ -z "$main" ]; then
@@ -380,7 +401,8 @@ watch() {
         # The day is in it so that a claim that ran out shows up again.
         after=$(git -C "$store" for-each-ref --format='%(refname) %(objectname)' refs/repos; date +%Y%m%d)
         if [ "$after" != "$before" ]; then
-            scan | show "$store/watch-$$.shown"
+            # A message that cannot be written has no reader, even when the starter is still there.
+            scan | show "$store/watch-$$.shown" || exit 1
             before=$after
         fi
         if [ -n "$main" ] && [ "$main" != "$main_before" ]; then
