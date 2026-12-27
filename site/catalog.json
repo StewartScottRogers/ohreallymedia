@@ -50,6 +50,11 @@
     }
   },
   "stages": {
+    "proposed": {
+      "label": "Proposed",
+      "short": "Planned",
+      "banner": "This book is planned, and nobody is writing it yet. What this page says about it may change."
+    },
     "alpha": {
       "label": "Alpha",
       "short": "In the works",
@@ -59,6 +64,11 @@
       "label": "Beta",
       "short": "Still being tested",
       "banner": "The recipes are here to use, but some are not yet verified on every platform, and anything here may change.",
+      "on_home_card": true
+    },
+    "released": {
+      "label": "Released",
+      "short": "Finished and published",
       "on_home_card": true
     }
   },

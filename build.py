@@ -22,7 +22,7 @@ ROOT = Path(__file__).parent / "site"
 DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
 FACTORIES = DATA["factories"]  # the dark factories on the tour; "pages" is where each publishes its film, board and coverage
-STAGES = DATA.get("stages", {})  # what an unfinished book says about itself; a book picks one with "stage"
+STAGES = DATA.get("stages", {})  # a book picks one with "stage"; one with a "banner" is unfinished, and says so
 for b in BOOKS:
     if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
         sys.exit(f"{b['slug']}: unknown stage {b['stage']!r}; catalog.json defines: {', '.join(STAGES) or 'none'}")
@@ -114,24 +114,30 @@ def img_tag(site_path, alt, up, lazy=False):
 
 
 def stage_of(book):
-    """The stage of an unfinished book ({"label", "short", "banner"}), or None for a published one."""
+    """The book's stage ({"label", "short", "banner"}), which its ribbon shows, or None."""
     return STAGES[book["stage"]] if book.get("stage") else None
+
+
+def warning_of(book):
+    """The stage of an unfinished book, or None. A stage without a "banner", such as released, warns of nothing."""
+    stage = stage_of(book)
+    return stage if stage and stage.get("banner") else None
 
 
 def full_title(book):
     """Title and subtitle, marked with the stage: "Snippy: The Snip Cookbook (alpha)"."""
-    stage = stage_of(book)
+    stage = warning_of(book)
     return f"{book['title']}: {book['subtitle']}" + (f" ({stage['label'].lower()})" if stage else "")
 
 
 def staged_text(book, text):
     """Text that is read away from the page (search results, llms.txt), led by the stage."""
-    stage = stage_of(book)
+    stage = warning_of(book)
     return f"{stage['label']}, {stage['short'].lower()}: {text}" if stage else text
 
 
 def stage_banner(book):
-    stage = stage_of(book)
+    stage = warning_of(book)
     if not stage:
         return ""
     return (f'<aside class="stage-banner" aria-label="{e(stage["label"])} notice"><div class="wrap">'
@@ -569,7 +575,7 @@ lines = [f"# {PUB['name']}", "", f"> {PUB.get('llms_summary') or PUB['descriptio
 for b in BOOKS:
     lines.append(f"- [{full_title(b)}]({absolute_url('books/' + b['slug'] + '.html')}): {staged_text(b, b['summary'])}")
     if stage_of(b):
-        lines.append(f"  - stage: {b['stage']} ({stage_of(b)['banner']})")
+        lines.append(f"  - stage: {b['stage']} ({stage_of(b).get('banner') or stage_of(b)['short']})")
     if b.get("notice"):
         lines.append("  - volatile: true (autonomous AI agents maintain it; counts drift)")
     if b.get("facts_as_of"):
