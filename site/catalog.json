@@ -219,6 +219,74 @@
         "same_as": [],
         "schema": {}
       }
+    },
+    {
+      "slug": "scowly",
+      "title": "ScOWLy",
+      "subtitle": "The ScOWL Cookbook",
+      "stage": "alpha",
+      "tagline": "Teach your database what its data means.",
+      "status": "Alpha",
+      "author": "Stewart Rogers",
+      "cover": "assets/scowly-cover.svg",
+      "cover_alt": "Cover of ScOWLy: the title over a film of its source code growing, and a scowling black owl with violet eyes",
+      "live_cover": {
+        "picture": "https://scowly.ohreallymedia.com/cover-live.svg",
+        "film": "https://scowly.ohreallymedia.com/scowly-history-cover.mp4",
+        "film_panel_percent": [
+          3,
+          2.25,
+          94,
+          31.5
+        ]
+      },
+      "summary": "A cookbook for ScOWL, which puts a map of what your data means on top of the database you already have. The first recipe is written.",
+      "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book has just started, with its first recipe written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is an early version with no release yet.",
+      "facts": [],
+      "notice": "ScOWL, ScOWLy and its website are created, maintained and extended in dark factories, unattended production lines operated by Claude agents, so they change at the speed of AI, and the details on this page may be behind.",
+      "links": [
+        {
+          "label": "Read the book so far",
+          "url": "https://scowly.ohreallymedia.com/",
+          "primary": true
+        },
+        {
+          "label": "Source on GitHub",
+          "url": "https://github.com/StewartScottRogers/ScOWLy"
+        },
+        {
+          "label": "For AI agents (llms.txt)",
+          "url": "https://scowly.ohreallymedia.com/llms.txt"
+        }
+      ],
+      "machine_readable": {
+        "llms_txt": "https://scowly.ohreallymedia.com/llms.txt",
+        "index_json": "https://scowly.ohreallymedia.com/index.json",
+        "schema": "https://scowly.ohreallymedia.com/schema/recipe.schema.json"
+      },
+      "license": "Text: CC BY-ND 4.0. Code: Apache 2.0.",
+      "license_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "seo": {
+        "title": "",
+        "description": "",
+        "image": "assets/social/scowly.png",
+        "image_alt": "ScOWLy: The ScOWL Cookbook, marked Alpha: in the works.",
+        "keywords": [
+          "ontology",
+          "OWL",
+          "RDF",
+          "SPARQL",
+          "SQL Server",
+          "database",
+          "C#",
+          ".NET",
+          "cookbook"
+        ],
+        "date_published": "",
+        "isbn": "",
+        "same_as": [],
+        "schema": {}
+      }
     }
   ],
   "factories": [

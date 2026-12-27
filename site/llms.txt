@@ -18,6 +18,12 @@
   - llms_txt: https://snippy.ohreallymedia.com/llms.txt
   - index_json: https://snippy.ohreallymedia.com/index.json
   - schema: https://snippy.ohreallymedia.com/schema/recipe.schema.json
+- [ScOWLy: The ScOWL Cookbook (alpha)](https://www.ohreallymedia.com/books/scowly.html): Alpha, in the works: A cookbook for ScOWL, which puts a map of what your data means on top of the database you already have. The first recipe is written.
+  - stage: alpha (This book is still being written. The recipes here run and are checked, but not every chapter is written yet, and anything here may change.)
+  - volatile: true (autonomous AI agents maintain it; counts drift)
+  - llms_txt: https://scowly.ohreallymedia.com/llms.txt
+  - index_json: https://scowly.ohreallymedia.com/index.json
+  - schema: https://scowly.ohreallymedia.com/schema/recipe.schema.json
 
 ## Dark factories
 
