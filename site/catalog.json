@@ -159,9 +159,9 @@
       "slug": "snippy",
       "title": "Snippy",
       "subtitle": "The Snip Cookbook",
-      "stage": "alpha",
+      "stage": "beta",
       "tagline": "Finding, searching and shaping files and data, from one command.",
-      "status": "Alpha",
+      "status": "Beta",
       "author": "Stewart Rogers",
       "cover": "assets/snippy-cover.svg",
       "cover_alt": "Cover of Snippy: the title over a film of its source code growing, and a black chihuahua with CHIHUAHUA lettered across it in crayon",
@@ -175,15 +175,15 @@
           31.5
         ]
       },
-      "summary": "239 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
-      "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover nine of the ten commands so far, and the chapter on searching inside files is still to come. Alpha describes the book: Snip is a separate program, available as a preview release.",
+      "summary": "260 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
+      "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release.",
       "facts": [
         {
-          "value": "239",
+          "value": "260",
           "label": "recipes"
         },
         {
-          "value": "2,414",
+          "value": "2,628",
           "label": "checked claims"
         }
       ],
@@ -191,7 +191,7 @@
       "notice": "Snip, its NuGet packages, Snippy and its website are created, maintained and extended in dark factories, unattended production lines operated by Claude agents, so they change at the speed of AI, and the details on this page may be behind.",
       "links": [
         {
-          "label": "Read the book so far",
+          "label": "Read the book",
           "url": "https://snippy.ohreallymedia.com/",
           "primary": true
         },
@@ -215,7 +215,7 @@
         "title": "",
         "description": "",
         "image": "assets/social/snippy.png",
-        "image_alt": "Snippy: The Snip Cookbook, marked Alpha: in the works.",
+        "image_alt": "Snippy: The Snip Cookbook, marked Beta: still being tested.",
         "keywords": [
           "command line",
           "files",

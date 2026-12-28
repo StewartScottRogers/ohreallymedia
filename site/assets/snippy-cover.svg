@@ -114,5 +114,5 @@
     <text x="96" y="1364" font-size="30" fill="#6B5E4D">Recipes that run, verified against the programs they describe</text>
   </g>
   <text x="96" y="1310" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#2E8B8B">Oh Really Media</text>
-  <g id="stage-ribbon"><rect x="0" y="1392" width="1200" height="208" fill="#E8752A"/><text x="609" y="1528" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="90" font-weight="800" letter-spacing="18" fill="#1C1A17" text-anchor="middle">ALPHA</text></g>
+  <g id="stage-ribbon"><rect x="0" y="1392" width="1200" height="208" fill="#E8752A"/><text x="609" y="1528" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="90" font-weight="800" letter-spacing="18" fill="#1C1A17" text-anchor="middle">BETA</text></g>
 </svg>

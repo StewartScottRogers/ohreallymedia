@@ -84,26 +84,29 @@ def on_home_card(b):
     return not b.get("stage") or STAGES[b["stage"]].get("on_home_card", False)
 
 
-def home_card_cover(b):
-    """A cover 360px high, with the same ribbon as on the site while the book is in a stage."""
+def home_card_cover(b, overlap):
+    """A cover 360px high (270 wide) that lies over the one before it, with the same ribbon as on the site while the book is in a stage."""
     ribbon = ""
     if b.get("stage"):
         ribbon = (f'<div style="position:absolute;left:0;right:0;bottom:0;height:13%;display:flex;align-items:center;'
                   f'justify-content:center;background:{C["accent"]};color:{C["bar-bg"]};font-weight:800;font-size:24px;'
                   f'letter-spacing:.2em;text-transform:uppercase">{e(STAGES[b["stage"]]["label"])}</div>')
-    return (f'<div style="position:relative;height:360px;box-shadow:0 18px 40px rgba(0,0,0,.28);margin-left:-40px">'
+    return (f'<div style="position:relative;height:360px;box-shadow:0 18px 40px rgba(0,0,0,.28);margin-left:-{overlap}px">'
             f'<img src="{(SITE / b["cover"]).as_uri()}" style="display:block;height:360px">{ribbon}</div>')
 
 
 def home_card():
-    covers = "".join(home_card_cover(b) for b in [b for b in BOOKS if on_home_card(b)][:3])
+    books = [b for b in BOOKS if on_home_card(b)][:3]
+    # Together at most 500px wide, so that they stay clear of the text on the left.
+    overlap = 40 if len(books) < 3 else 155
+    covers = "".join(home_card_cover(b, overlap) for b in books)
     return card_page(f"""
 <div style="position:absolute;left:72px;top:72px;width:640px">
   {brand()}
   <h1 style="font-size:68px;line-height:1.02;margin-top:56px">{e(PUB['tagline'])}</h1>
-  <p class="muted" style="font-weight:500;font-size:26px;line-height:1.35;margin-top:28px">Executable, checked examples. Machine-readable by design.</p>
+  <p class="muted" style="font-weight:500;font-size:26px;line-height:1.35;margin-top:28px;width:490px">Executable, checked examples. Machine-readable by design.</p>
 </div>
-<div style="position:absolute;right:96px;top:110px;display:flex;padding-left:40px">{covers}</div>""")
+<div style="position:absolute;right:96px;top:110px;display:flex;padding-left:{overlap}px">{covers}</div>""")
 
 
 def stage_strip(b):
