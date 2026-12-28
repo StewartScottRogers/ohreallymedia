@@ -250,9 +250,18 @@
           31.5
         ]
       },
-      "summary": "A cookbook for ScOWL, which puts a map of what your data means on top of the database you already have. The first recipe is written.",
-      "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book has just started, with its first recipe written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is an early version with no release yet.",
-      "facts": [],
+      "summary": "33 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
+      "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
+      "facts": [
+        {
+          "value": "33",
+          "label": "recipes"
+        },
+        {
+          "value": "378",
+          "label": "checked claims"
+        }
+      ],
       "notice": "ScOWL, ScOWLy and its website are created, maintained and extended in dark factories, unattended production lines operated by Claude agents, so they change at the speed of AI, and the details on this page may be behind.",
       "links": [
         {
@@ -296,7 +305,8 @@
         "isbn": "",
         "same_as": [],
         "schema": {}
-      }
+      },
+      "facts_as_of": "2026-12-28"
     }
   ],
   "factories": [
