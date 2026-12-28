@@ -52,6 +52,17 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 
 A book is in one of four stages, in this order: `proposed` (planned, not being written yet), `alpha` (in the works), `beta` (still being tested) and `released` (finished and published). Add `"stage": "alpha"` to a book and it is marked everywhere: a ribbon on its cover, a banner on its page, and the stage in its page title, search description, share card, structured data and `llms.txt`. The daily count refresh carries on for a book that has `facts`. The wording lives once, in `stages` at the top level of `catalog.json` (`label`, `short`, `banner`, and `on_home_card` to show such books on the home page's share card); add another entry there for another stage. A stage without a `banner`, such as `released`, shows only its ribbon and label, without a warning in titles and texts. No cover file changes, so the same stage can mark any book. An unknown stage stops the build.
 
+**Which stage a book is in** (Stewart's rule, 2026-12-28). A book is in the last stage whose line is true for it:
+
+| Stage | A book is here when |
+|---|---|
+| `proposed` | It is planned, but has no recipes yet |
+| `alpha` | It has recipes, but some planned chapters are missing |
+| `beta` | Every planned chapter has recipes, but some checks or the program itself are not final |
+| `released` | Every recipe is verified on Windows, Linux and macOS, its program is no longer a preview, and Stewart says yes |
+
+No test decides it. When a book reaches a new stage, its repository sends a message here, and the stage changes in the book and in `catalog.json` together.
+
 To take the marking off, delete the book's `stage` line and leave the entry in `stages` for next time. Also update its `status`, and its summary, description and link labels where they mention the stage. Then run `python tools/make_images.py`, then `python build.py`.
 
 ### A cover with a film in it
