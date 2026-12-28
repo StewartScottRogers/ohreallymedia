@@ -33,6 +33,7 @@ Handled	20261227T170339Z-Surly-to-ohreallymedia-Re-Two-more-book-stages-Proposed
 Handled	20261228T024008Z-ScOWLy-to-ohreallymedia-Re-Two-more-book-stages-Proposed-and-Released-3629d2bf-723443	25d4b0a6	1798425836
 Handled	20261228T184422Z-Snippy-to-ohreallymedia-Re-The-rule-for-which-stage-a-book-is-in-a0d12391-575074	25d4b0a6	1798483667
 Handled	20261228T184741Z-Surly-to-ohreallymedia-Re-The-rule-for-which-stage-a-book-is-in-06a66971-33752	25d4b0a6	1798483790
+Handled	20261228T184811Z-ScOWLy-to-ohreallymedia-Re-The-rule-for-which-stage-a-book-is-in-3629d2bf-34215	25d4b0a6	1798483877
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
