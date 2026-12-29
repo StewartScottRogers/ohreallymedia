@@ -175,15 +175,15 @@
           31.5
         ]
       },
-      "summary": "304 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
+      "summary": "309 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
       "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release.",
       "facts": [
         {
-          "value": "304",
+          "value": "309",
           "label": "recipes"
         },
         {
-          "value": "2,916",
+          "value": "2,946",
           "label": "checked claims"
         }
       ],
