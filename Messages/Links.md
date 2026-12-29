@@ -11,5 +11,6 @@
 | descendant | Surl | master | https://github.com/StewartScottRogers/Surl.git |  |
 | descendant | Curl | master | https://github.com/StewartScottRogers/Curl.git |  |
 | descendant | Snip | master | https://github.com/StewartScottRogers/Snip.git |  |
+| descendant | ScOWL | master | https://github.com/StewartScottRogers/ScOWL.git |  |
 | descendant | ScOWL-Nest | master | https://github.com/StewartScottRogers/ScOWL-Nest.git |  |
 | descendant | ScOWL-Wisdom | master | https://github.com/StewartScottRogers/ScOWL-Wisdom.git |  |

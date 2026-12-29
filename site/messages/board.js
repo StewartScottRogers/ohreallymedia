@@ -5,7 +5,7 @@
 
 const OWNER = 'StewartScottRogers';
 const PARENTS = { ohreallymedia: null, Surly: 'ohreallymedia', Snippy: 'ohreallymedia', Surl: 'Surly', Curl: 'Surly', Snip: 'Snippy',
-  ScOWLy: 'ohreallymedia', 'ScOWL-Nest': 'ScOWLy', 'ScOWL-Wisdom': 'ScOWLy' };
+  ScOWLy: 'ohreallymedia', ScOWL: 'ScOWLy', 'ScOWL-Nest': 'ScOWLy', 'ScOWL-Wisdom': 'ScOWLy' };
 const REPOSITORIES = Object.keys(PARENTS);
 const TYPES = ['info', 'release', 'request', 'bug'];
 const COLUMNS = ['waiting', 'claimed', 'answered', 'handled'];

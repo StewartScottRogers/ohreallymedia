@@ -548,7 +548,7 @@ page("factory/index.html", "Factory tour | " + PUB["name"], f"""
      crumbs=[("Factory tour", "factory/index.html")])
 
 # The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs and the factory tour.
-MESSAGE_REPOSITORIES = ("ohreallymedia", "Surly", "Surl", "Curl", "Snippy", "Snip", "ScOWLy", "ScOWL-Nest", "ScOWL-Wisdom")
+MESSAGE_REPOSITORIES = ("ohreallymedia", "Surly", "Surl", "Curl", "Snippy", "Snip", "ScOWLy", "ScOWL", "ScOWL-Nest", "ScOWL-Wisdom")
 MESSAGE_COLUMNS = (("waiting", "Waiting", "Not picked up by everyone yet"), ("claimed", "Claimed", "Being worked on"),
                    ("answered", "Answered", "Dealt with, with an answer"), ("handled", "Handled", "Dealt with, no answer needed"))
 repository_options = "".join(f"<option>{name}</option>" for name in MESSAGE_REPOSITORIES)
