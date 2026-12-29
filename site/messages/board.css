@@ -4,6 +4,8 @@
   border: 1px solid var(--muted); border-radius: var(--radius); padding: 8px 10px; }
 .board-filters button, .more { cursor: pointer; }
 #board-status { font: 14px/1.5 var(--font-heading); color: var(--muted); margin: 12px 0 0; }
+#board-hidden { font: 14px/1.5 var(--font-heading); color: var(--muted); margin: 4px 0 0; }
+#board-hidden[hidden] { display: none; }
 #board-problems { font: 500 15px/1.5 var(--font-heading); border-left: 3px solid var(--accent); padding: 2px 0 2px 12px; }
 #board { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px 18px; align-items: start; margin-top: 24px; }
 #board[hidden], #board-problems[hidden] { display: none; }

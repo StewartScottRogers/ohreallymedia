@@ -106,9 +106,12 @@
 <div class="board-filters">
 <label>Repository <select id="filter-repo"><option value="">All</option><option>ohreallymedia</option><option>Surly</option><option>Surl</option><option>Curl</option><option>Snippy</option><option>Snip</option><option>ScOWLy</option><option>ScOWL</option><option>ScOWL-Nest</option><option>ScOWL-Wisdom</option></select></label>
 <label>Type <select id="filter-type"><option value="">All</option><option>info</option><option>release</option><option>request</option><option>bug</option></select></label>
+<label>Month <select id="filter-month"><option value="">Current</option></select></label>
+<label><input type="checkbox" id="filter-older"> Show older finished</label>
 <button type="button" id="filter-clear">Show everything</button>
 </div>
 <p id="board-status" role="status"></p>
+<p id="board-hidden" hidden></p>
 <p id="board-problems" hidden></p>
 <noscript><p>The board needs JavaScript, because it reads the messages from GitHub.</p></noscript>
 <div id="board" hidden><section id="column-waiting"><h2>Waiting <span class="count">0</span></h2><p class="column-note">Not picked up by everyone yet</p><div class="cards"></div></section><section id="column-claimed"><h2>Claimed <span class="count">0</span></h2><p class="column-note">Being worked on</p><div class="cards"></div></section><section id="column-answered"><h2>Answered <span class="count">0</span></h2><p class="column-note">Dealt with, with an answer</p><div class="cards"></div></section><section id="column-handled"><h2>Handled <span class="count">0</span></h2><p class="column-note">Dealt with, no answer needed</p><div class="cards"></div></section></div>

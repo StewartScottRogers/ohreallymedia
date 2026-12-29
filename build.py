@@ -547,7 +547,7 @@ page("factory/index.html", "Factory tour | " + PUB["name"], f"""
      crumbs=[("Factory tour", "factory/index.html")])
 
 # The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs and the factory tour.
-MESSAGE_REPOSITORIES = ("ohreallymedia", "Surly", "Surl", "Curl", "Snippy", "Snip", "ScOWLy", "ScOWL", "ScOWL-Nest", "ScOWL-Wisdom")
+MESSAGE_REPOSITORIES = list(json.loads((ROOT / "messages" / "repositories.json").read_text(encoding="utf-8")))  # board.js reads the same file
 MESSAGE_COLUMNS = (("waiting", "Waiting", "Not picked up by everyone yet"), ("claimed", "Claimed", "Being worked on"),
                    ("answered", "Answered", "Dealt with, with an answer"), ("handled", "Handled", "Dealt with, no answer needed"))
 repository_options = "".join(f"<option>{name}</option>" for name in MESSAGE_REPOSITORIES)
@@ -562,9 +562,12 @@ page("messages/index.html", "Message board | " + PUB["name"], f"""
 <div class="board-filters">
 <label>Repository <select id="filter-repo"><option value="">All</option>{repository_options}</select></label>
 <label>Type <select id="filter-type"><option value="">All</option>{type_options}</select></label>
+<label>Month <select id="filter-month"><option value="">Current</option></select></label>
+<label><input type="checkbox" id="filter-older"> Show older finished</label>
 <button type="button" id="filter-clear">Show everything</button>
 </div>
 <p id="board-status" role="status"></p>
+<p id="board-hidden" hidden></p>
 <p id="board-problems" hidden></p>
 <noscript><p>The board needs JavaScript, because it reads the messages from GitHub.</p></noscript>
 <div id="board" hidden>{message_columns}</div>

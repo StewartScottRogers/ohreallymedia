@@ -1,17 +1,19 @@
 /* The message board: every message between the Oh Really Media repositories, and how far each has got.
-   Reads the Index file on each repository's messages branch (Messages/messages.sh writes it). Message text comes from
+   Reads the Index file on each repository's messages branch (Messages/messages.sh writes it), and an Archive/YYYY-MM
+   file only when that month is chosen. The repositories and their tree are in repositories.json. Message text comes from
    those repositories, so it is only ever put on the page as text, never as HTML. */
 'use strict';
 
 const OWNER = 'StewartScottRogers';
-const PARENTS = { ohreallymedia: null, Surly: 'ohreallymedia', Snippy: 'ohreallymedia', Surl: 'Surly', Curl: 'Surly', Snip: 'Snippy',
-  ScOWLy: 'ohreallymedia', ScOWL: 'ScOWLy', 'ScOWL-Nest': 'ScOWLy', 'ScOWL-Wisdom': 'ScOWLy' };
-const REPOSITORIES = Object.keys(PARENTS);
+let PARENTS = {};                  // repository -> its parent, from repositories.json
+let REPOSITORIES = [];
+function setRepositories(parents) { PARENTS = parents; REPOSITORIES = Object.keys(parents); }
 const TYPES = ['info', 'release', 'request', 'bug'];
 const COLUMNS = ['waiting', 'claimed', 'answered', 'handled'];
 const CLAIM_SECONDS = 86400;       // as claim_life in messages.sh
 const REFRESH_MINUTES = 5;         // GitHub keeps a copy of each file for about as long
 const SHOWN_AT_FIRST = 20;         // cards in a column before "Show all"
+const FINISHED_DAYS = 2;           // a finished thread this long quiet shows only on request
 const VALID_ID = /^[A-Za-z0-9][A-Za-z0-9.-]*$/;
 
 const rawAddress = (repository, path) => `https://raw.githubusercontent.com/${OWNER}/${repository}/messages/${path}`;
@@ -23,11 +25,12 @@ function isBelow(repository, ancestor) {
 
 /* One repository's Index: the messages it sent, and its marks on those it received. */
 function parseIndex(text, repository) {
-  const parsed = { messages: [], claims: new Map(), handled: new Set() };
+  const parsed = { messages: [], claims: new Map(), handled: new Set(), months: new Set() };
   for (const line of text.split('\n')) {
     const [kind, id, ...rest] = line.split('\t');
     if (!id || !VALID_ID.test(id)) continue;
-    if (kind === 'Claims') parsed.claims.set(id, Number(rest[1]) || 0);
+    if (kind === 'Month') { if (/^\d{4}-\d{2}$/.test(id)) parsed.months.add(id); }
+    else if (kind === 'Claims') parsed.claims.set(id, Number(rest[1]) || 0);
     else if (kind === 'Handled') parsed.handled.add(id);
     else if (kind === 'Outbox') {
       const [from, to, copy, type, replyTo, status, date, subject] = rest;
@@ -82,6 +85,12 @@ function buildThreads(lists, nowSeconds) {
   return [...threads.values()].sort((a, b) => b.newest.localeCompare(a.newest));
 }
 
+const isOldFinished = (thread, nowMilliseconds) => ['answered', 'handled'].includes(thread.column)
+  && nowMilliseconds - Date.parse(thread.newest) > FINISHED_DAYS * 86400000;
+
+/* A message's month, as messages.sh files it: from the date its ID starts with. */
+const monthOf = message => `${message.id.slice(0, 4)}-${message.id.slice(4, 6)}`;
+
 function ageOf(date, nowMilliseconds) {
   const minutes = Math.floor((nowMilliseconds - Date.parse(date)) / 60000);
   if (Number.isNaN(minutes)) return 'date unknown';
@@ -95,14 +104,18 @@ function ageOf(date, nowMilliseconds) {
 const withoutHeader = text => text.replace(/\r/g, '').replace(/^---\n[\s\S]*?\n---\n+/, '');
 
 function startBoard() {
-  const lists = {};
+  let lists = {};
   const problems = {};
   const bodies = new Map();        // id -> text; a sent message never changes
   const open = new Set();          // ids of opened cards, kept open across refreshes
   const showAll = new Set();
   const wanted = new URLSearchParams(location.search);
-  const filter = { repo: REPOSITORIES.includes(wanted.get('repo')) ? wanted.get('repo') : '',
-                   type: TYPES.includes(wanted.get('type')) ? wanted.get('type') : '' };
+  const filter = { repo: '', type: TYPES.includes(wanted.get('type')) ? wanted.get('type') : '',
+                   month: /^\d{4}-\d{2}$/.test(wanted.get('month')) ? wanted.get('month') : '', older: wanted.get('older') === '1' };
+  const archives = new Map();      // "repository/month" -> text
+  const monthSelect = document.getElementById('filter-month');
+  const olderBox = document.getElementById('filter-older');
+  const hiddenBox = document.getElementById('board-hidden');
   const board = document.getElementById('board');
   const status = document.getElementById('board-status');
   const problemBox = document.getElementById('board-problems');
@@ -179,8 +192,16 @@ function startBoard() {
   }
 
   function render() {
-    const threads = buildThreads(lists, Date.now() / 1000).filter(thread =>
-      (!filter.repo || thread.repositories.has(filter.repo)) && (!filter.type || thread.message.type === filter.type));
+    const matching = buildThreads(lists, Date.now() / 1000).filter(thread =>
+      (!filter.repo || thread.repositories.has(filter.repo)) && (!filter.type || thread.message.type === filter.type)
+      && (!filter.month || monthOf(thread.message) === filter.month));
+    const threads = filter.month || filter.older ? matching : matching.filter(thread => !isOldFinished(thread, Date.now()));
+    const hidden = matching.length - threads.length;
+    hiddenBox.hidden = !hidden;
+    hiddenBox.textContent = `${hidden} older finished ${hidden === 1 ? 'thread is' : 'threads are'} not shown.`;
+    const months = new Set([...Object.values(lists).flatMap(list => [...list.months]), ...(filter.month ? [filter.month] : [])]);
+    monthSelect.replaceChildren(new Option('Current', ''), ...[...months].sort().reverse().map(month => new Option(month, month)));
+    monthSelect.value = filter.month;
     for (const column of COLUMNS) {
       const section = document.getElementById(`column-${column}`);
       const inColumn = threads.filter(thread => thread.column === column);
@@ -206,7 +227,16 @@ function startBoard() {
       const response = await fetch(rawAddress(repository, 'Index'), { cache: 'no-cache' });
       if (response.status === 404) throw new Error('it has not published a list of its messages yet.');
       if (!response.ok) throw new Error(`GitHub answered with an error (${response.status}).`);
-      lists[repository] = parseIndex(await response.text(), repository);
+      let text = await response.text();
+      const month = filter.month;
+      if (month && parseIndex(text, repository).months.has(month)) {
+        const key = `${repository}/${month}`;
+        const archive = await fetch(rawAddress(repository, `Archive/${month}`), { cache: 'no-cache' });
+        if (archive.ok) archives.set(key, await archive.text());
+        else if (!archives.has(key)) throw new Error(`GitHub did not return its archive for ${month}.`);
+        text = `${archives.get(key)}\n${text}`;
+      }
+      lists[repository] = parseIndex(text, repository);
       delete problems[repository];
     } catch (error) {
       const why = error instanceof TypeError ? 'GitHub could not be reached.' : error.message;
@@ -222,27 +252,45 @@ function startBoard() {
     status.textContent = `Read at ${new Date().toLocaleTimeString()}. A change takes up to ${REFRESH_MINUTES * 2} minutes to show.`;
   }
 
+  function remember() {
+    const entries = Object.entries({ ...filter, older: filter.older ? '1' : '' }).filter(([, value]) => value);
+    const query = new URLSearchParams(entries).toString();
+    history.replaceState(null, '', query ? `?${query}` : location.pathname);
+  }
   for (const [name, key] of [['filter-repo', 'repo'], ['filter-type', 'type']]) {
     const select = document.getElementById(name);
-    select.value = filter[key];
-    select.addEventListener('change', () => {
-      filter[key] = select.value;
-      const query = new URLSearchParams(Object.entries(filter).filter(([, value]) => value)).toString();
-      history.replaceState(null, '', query ? `?${query}` : location.pathname);
-      render();
-    });
+    select.addEventListener('change', () => { filter[key] = select.value; remember(); render(); });
   }
+  monthSelect.addEventListener('change', () => { filter.month = monthSelect.value; lists = {}; remember(); refresh(); });
+  olderBox.checked = filter.older;
+  olderBox.addEventListener('change', () => { filter.older = olderBox.checked; remember(); render(); });
   document.getElementById('filter-clear').addEventListener('click', () => {
-    for (const name of ['filter-repo', 'filter-type']) {
-      const select = document.getElementById(name);
-      select.value = '';
-      select.dispatchEvent(new Event('change'));
-    }
+    const hadMonth = filter.month;
+    Object.assign(filter, { repo: '', type: '', month: '', older: true });
+    document.getElementById('filter-repo').value = document.getElementById('filter-type').value = '';
+    olderBox.checked = true;
+    remember();
+    if (hadMonth) { lists = {}; refresh(); } else render();
   });
 
-  refresh();
+  async function start() {
+    try {
+      const response = await fetch('repositories.json', { cache: 'no-cache' });
+      if (!response.ok) throw new Error(response.status);
+      setRepositories(await response.json());
+    } catch {
+      status.textContent = 'The list of repositories could not be read. Reload the page to retry.';
+      return;
+    }
+    if (REPOSITORIES.includes(wanted.get('repo'))) filter.repo = wanted.get('repo');
+    document.getElementById('filter-repo').value = filter.repo;
+    document.getElementById('filter-type').value = filter.type;
+    await refresh();
+  }
+
+  start();
   setInterval(() => { if (!document.hidden) refresh(); }, REFRESH_MINUTES * 60000);
 }
 
-if (typeof module !== 'undefined') module.exports = { parseIndex, buildThreads, ageOf, withoutHeader };
+if (typeof module !== 'undefined') module.exports = { setRepositories, parseIndex, buildThreads, isOldFinished, monthOf, ageOf, withoutHeader };
 else startBoard();
