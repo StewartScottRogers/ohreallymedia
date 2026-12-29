@@ -49,6 +49,8 @@
   - stats: https://stewartscottrogers.github.io/Snip/stats.json
   - coverage: https://stewartscottrogers.github.io/Snip/coverage/
 - ScOWL: Answers about your data by what it means, not by its tables
+  - messages: https://raw.githubusercontent.com/StewartScottRogers/ScOWL/messages/Index
+  - board: https://stewartscottrogers.github.io/ScOWL/board/
   - stats: https://stewartscottrogers.github.io/ScOWL/stats.json
   - coverage: https://stewartscottrogers.github.io/ScOWL/coverage/
 

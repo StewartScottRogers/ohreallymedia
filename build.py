@@ -22,7 +22,7 @@ ROOT = Path(__file__).parent / "site"
 DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
 FACTORIES = DATA["factories"]  # the dark factories on the tour; "pages" is where each publishes its film, board and coverage
-FACTORIES_WITH_BOARD = [f for f in FACTORIES if f.get("has_board", True)]  # these also have a messages branch
+FACTORIES_WITH_LANES = [f for f in FACTORIES if f.get("has_lanes", True)]  # these also publish status.json, what is being worked on now
 STAGES = DATA.get("stages", {})  # a book picks one with "stage"; one with a "banner" is unfinished, and says so
 for b in BOOKS:
     if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
@@ -393,7 +393,7 @@ def card(b, up=""):
 grid = '<div class="grid">' + "".join(card(b) for b in BOOKS) + "</div>"
 
 FACTORY_DATA = (f'data-factories="{e(" ".join(f["name"] for f in FACTORIES))}" '
-                f'data-boards="{e(" ".join(f["name"] for f in FACTORIES_WITH_BOARD))}"')
+                f'data-boards="{e(" ".join(f["name"] for f in FACTORIES_WITH_LANES))}"')
 # The way in to the factory tour from other pages; factory.js adds how many tasks are being worked on.
 FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
 <span class="invitation-text"><strong>AI agents build our software. You can watch.</strong>
@@ -489,16 +489,15 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 
 # The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.
 def board_note(f):
-    if f in FACTORIES_WITH_BOARD:
+    if f in FACTORIES_WITH_LANES:
         return f"The live task list is on the {e(f['name'])} board."
-    commits = f'<a href="https://github.com/StewartScottRogers/{e(f["name"])}/commits">commits</a>'
-    return f"This factory is new and has no task board yet. See its latest {commits}."
+    return f'Its tasks are on the <a href="{e(f["pages"])}board/">{e(f["name"])} board</a>.'
 
 
 floor_lines = "".join(f"""<section class="line" id="line-{e(f['name'])}"><h2>{e(f['name'])}</h2><p class="makes">{e(f['makes'])}</p>
 <ul class="lanes"><li class="lane-note">{board_note(f)}</li></ul></section>"""
                       for f in FACTORIES)
-board_buttons = "".join(f'<a class="alt" href="{e(f["pages"])}board/">{e(f["name"])} board</a>' for f in FACTORIES_WITH_BOARD)
+board_buttons = "".join(f'<a class="alt" href="{e(f["pages"])}board/">{e(f["name"])} board</a>' for f in FACTORIES)
 gates = "".join(f"""<a class="gate" id="gate-{e(f['name'])}" href="{e(f['pages'])}coverage/"><h3>{e(f['name'])}</h3>
 <b class="gate-lines">Test coverage</b><span class="gate-detail">Open the latest measurement.</span></a>""" for f in FACTORIES)
 films = "".join(f"""<figure><video controls preload="none" playsinline poster="{e(f['pages'])}poster.jpg" aria-label="Film of every commit to {e(f['name'])}">
@@ -596,8 +595,9 @@ lines += ["", "## Dark factories", "", f"- tour (human): {absolute_url('factory/
 for f in FACTORIES:
     raw = f"https://raw.githubusercontent.com/StewartScottRogers/{f['name']}"
     lines += [f"- {f['name']}: {f['makes']}"]
-    if f in FACTORIES_WITH_BOARD:
-        lines += [f"  - live lanes: {raw}/board/status.json", f"  - messages: {raw}/messages/Index", f"  - board: {f['pages']}board/"]
+    if f in FACTORIES_WITH_LANES:
+        lines += [f"  - live lanes: {raw}/board/status.json"]
+    lines += [f"  - messages: {raw}/messages/Index", f"  - board: {f['pages']}board/"]
     lines += [f"  - stats: {f['pages']}stats.json", f"  - coverage: {f['pages']}coverage/"]
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]
