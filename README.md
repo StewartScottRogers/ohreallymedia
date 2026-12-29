@@ -61,7 +61,7 @@ A book is in one of four stages, in this order: `proposed` (planned, not being w
 | `beta` | Every planned chapter has recipes, but some checks or the program itself are not final |
 | `released` | Every recipe is verified on Windows, Linux and macOS, its program is no longer a preview, and Stewart says yes |
 
-No test decides it. When a book reaches a new stage, its repository sends a message here, and the stage changes in the book and in `catalog.json` together.
+No test decides it. Stewart may decide ahead of the line: Surly was released on 2026-12-29 while its recipes were still checked against preview releases of Surl and Curl, and its description says so. When a book reaches a new stage, its repository sends a message here, and the stage changes in the book and in `catalog.json` together.
 
 To take the marking off, delete the book's `stage` line and leave the entry in `stages` for next time. Also update its `status`, and its summary, description and link labels where they mention the stage. Then run `python tools/make_images.py`, then `python build.py`.
 
