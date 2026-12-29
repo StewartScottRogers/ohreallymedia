@@ -175,19 +175,19 @@
           31.5
         ]
       },
-      "summary": "260 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
+      "summary": "282 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
       "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release.",
       "facts": [
         {
-          "value": "260",
+          "value": "282",
           "label": "recipes"
         },
         {
-          "value": "2,628",
+          "value": "2,731",
           "label": "checked claims"
         }
       ],
-      "facts_as_of": "2026-12-28",
+      "facts_as_of": "2026-12-29",
       "notice": "Snip, its NuGet packages, Snippy and its website are created, maintained and extended in dark factories, unattended production lines operated by Claude agents, so they change at the speed of AI, and the details on this page may be behind.",
       "links": [
         {
@@ -250,15 +250,15 @@
           31.5
         ]
       },
-      "summary": "33 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
+      "summary": "39 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
       "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
       "facts": [
         {
-          "value": "33",
+          "value": "39",
           "label": "recipes"
         },
         {
-          "value": "378",
+          "value": "409",
           "label": "checked claims"
         }
       ],
@@ -306,7 +306,7 @@
         "same_as": [],
         "schema": {}
       },
-      "facts_as_of": "2026-12-28"
+      "facts_as_of": "2026-12-29"
     }
   ],
   "factories": [
