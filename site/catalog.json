@@ -324,6 +324,13 @@
       "name": "Snip",
       "makes": "Ten file and data tools behind one command",
       "pages": "https://stewartscottrogers.github.io/Snip/"
+    },
+    {
+      "name": "ScOWL",
+      "makes": "Answers about your data by what it means, not by its tables",
+      "pages": "https://stewartscottrogers.github.io/ScOWL/",
+      "has_board": false,
+      "account": "work-on-it-with-claude-code"
     }
   ],
   "pages": {

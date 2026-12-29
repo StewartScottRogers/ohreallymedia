@@ -4,7 +4,8 @@
 'use strict';
 
 const FACTORIES = document.currentScript.dataset.factories.split(' ');
-const MESSAGE_SENDERS = ['ohreallymedia', 'Surly', 'Snippy', ...FACTORIES];
+const WITH_BOARD = document.currentScript.dataset.boards.split(' ');   // these also have messages
+const MESSAGE_SENDERS = ['ohreallymedia', 'Surly', 'Snippy', 'ScOWLy', 'ScOWL-Nest', 'ScOWL-Wisdom', ...WITH_BOARD];
 const REFRESH_MINUTES = 5;         // GitHub keeps a copy of each file for about as long
 const QUIET_AFTER_MINUTES = 30;    // a factory that has not reported for this long is not counted as working
 const MESSAGES_SHOWN = 5;
@@ -82,7 +83,7 @@ function renderFloor() {
 }
 
 async function refreshFloor() {
-  Object.assign(floorReports, await readEach(FACTORIES, async factory => {
+  Object.assign(floorReports, await readEach(WITH_BOARD, async factory => {
     const report = await (await read(rawAddress(factory, 'board/status.json'))).json();
     if (report.schema !== 1) throw new Error(`status.json has schema ${report.schema}, which this page does not know`);
     return report;
@@ -90,7 +91,8 @@ async function refreshFloor() {
   renderFloor();
 }
 
-/* Inspection: the coverage page's own summary cards, such as "100%" over "lines covered (10 of 10)" */
+/* Inspection: the coverage page's own summary cards, such as "100%" over "lines covered (10 of 10)",
+   or the row "Total" of a page without cards, which says nothing about its libraries. */
 async function showInspection() {
   const summaries = await readEach(FACTORIES, async factory => {
     const coverage = new DOMParser().parseFromString(await (await read(pagesAddress(factory, 'coverage/'))).text(), 'text/html');
@@ -98,13 +100,18 @@ async function showInspection() {
       ({ value: card.querySelector('.n')?.textContent.trim(), label: card.querySelector('.l')?.textContent.trim() || '' }));
     const lines = cards.find(card => card.label.startsWith('lines covered'))?.label.match(/([\d,]+) of ([\d,]+)/);
     const libraries = cards.find(card => card.label.startsWith('libraries meeting'))?.value?.match(/([\d,]+) \/ ([\d,]+)/);
+    const total = [...coverage.querySelectorAll('tr')].find(row => row.cells[0]?.textContent.trim() === 'Total');
+    const totalLines = total?.cells[1]?.textContent.match(/([\d,]+) of ([\d,]+)/);
+    if (!cards.length && totalLines) return { lines: totalLines };
     if (!lines || !libraries) throw new Error('its coverage page has no summary this page can read');
     return { lines, libraries };
   });
   for (const [factory, { lines, libraries }] of Object.entries(summaries)) {
     const gate = byId(`gate-${factory}`);
     // Counts, not the page's percentage: that rounds, so one missed line in 149,195 would still read as 100%.
-    gate.querySelector('.gate-lines').textContent = `${lines[1]} of ${lines[2]} lines tested`;
+    gate.querySelector('.gate-lines').textContent =
+      `${[lines[1], lines[2]].map(count => Number(count.replaceAll(',', '')).toLocaleString()).join(' of ')} lines tested`;
+    if (!libraries) continue;
     gate.querySelector('.gate-detail').textContent = `${libraries[1]} of ${libraries[2]} libraries pass every check.`;
     gate.classList.toggle('missed', libraries[1] !== libraries[2]);
   }
@@ -138,7 +145,7 @@ async function showStatistics() {
   }
   const all = Object.values(statistics);
   if (all.length !== FACTORIES.length) return;
-  const sum = key => all.reduce((total, factory) => total + factory[key], 0);
+  const sum = key => all.reduce((total, factory) => total + (factory[key] ?? 0), 0);
   const days = daysBetween(Math.min(...all.map(f => f.firstCommit)), Math.max(...all.map(f => f.lastCommit)));
   const totals = [[days, 'days'], [sum('commits'), 'commits'], [sum('tasksDone'), 'tasks done'],
                   [sum('tests'), 'unit tests'], [sum('csharpLines'), 'lines of C#']];
