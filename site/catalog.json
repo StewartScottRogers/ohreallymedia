@@ -329,7 +329,6 @@
       "name": "ScOWL",
       "makes": "Answers about your data by what it means, not by its tables",
       "pages": "https://stewartscottrogers.github.io/ScOWL/",
-      "has_lanes": false,
       "account": "work-on-it-with-claude-code"
     }
   ],
