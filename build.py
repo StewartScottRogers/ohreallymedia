@@ -191,6 +191,8 @@ def organization_schema():
             organization["logo"].update(width=size[0], height=size[1])
     same_as = SEO.get("same_as") or [PUB.get("github")]
     organization["sameAs"] = [url for url in same_as if url]
+    topics = dict.fromkeys(keyword for b in BOOKS for keyword in b.get("seo", {}).get("keywords", []))
+    organization["knowsAbout"] = [*topics, "AI agents", "dark factory"]
     return organization
 
 
@@ -401,8 +403,13 @@ FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
 <span class="invitation-go">Take the factory tour</span></a>
 <script src="factory/factory.js" {FACTORY_DATA} defer></script>"""
 
-# Home
+# Home. The tabs are radio buttons, so they work without JavaScript. The first is always the one that opens:
+# autocomplete="off" stops a reload from restoring another, and pageshow covers coming back with the Back button.
 page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
+<div class="tabs">
+<input type="radio" name="home-tab" id="tab-home" checked autocomplete="off"><label for="tab-home">Home</label>
+<input type="radio" name="home-tab" id="tab-reserved" autocomplete="off"><label for="tab-reserved">Reserved</label>
+<div class="panel" id="panel-home">
 <section class="hero">
 <h1>{e(PUB['tagline'])}</h1>
 <p class="lede">{e(PUB['description'])}</p>
@@ -411,6 +418,10 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 {FACTORY_INVITATION}
 <h2>Catalog</h2>
 {grid}
+</div>
+<div class="panel" id="panel-reserved"><p>Reserved.</p></div>
+</div>
+<script>addEventListener('pageshow', () => {{ document.getElementById('tab-home').checked = true; }});</script>
 """, PUB["description"], main_entity=book_list_schema())
 
 # Catalog
@@ -472,6 +483,7 @@ page("about.html", "About | " + PUB["name"], f"""
 <div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
 <h2>How it is made</h2>
+<p>Dark factories build the software and the books: AI agents write the work, test it and hand it on, and a person sets the direction.</p>
 {FACTORY_INVITATION}
 <p>Source: <a href="{e(PUB['github'])}">{e(PUB['github'])}</a></p>
 {f'<h2>Contact</h2>{chr(10)}<p>Editorial: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a></p>' if PUB.get("email") else ""}

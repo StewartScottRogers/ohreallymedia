@@ -1,6 +1,6 @@
 # Oh Really Media
 
-> Publisher of coding cookbooks. Recipes executable, output verified.
+> Publisher of coding cookbooks. Recipes executable, output verified. Software and books built by AI agent factories.
 
 ## Titles
 
