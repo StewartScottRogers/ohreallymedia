@@ -11,10 +11,10 @@
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
-- [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 312 executable recipes for Snip, one command line for finding, searching and shaping files and data.
+- [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 341 executable recipes for Snip, one command line for finding, searching and shaping files and data.
   - stage: beta (The recipes are here to use, but some are not yet verified on every platform, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)
-  - facts_as_of: 2026-12-29
+  - facts_as_of: 2026-12-30
   - llms_txt: https://snippy.ohreallymedia.com/llms.txt
   - index_json: https://snippy.ohreallymedia.com/index.json
   - schema: https://snippy.ohreallymedia.com/schema/recipe.schema.json
