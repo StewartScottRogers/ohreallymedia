@@ -54,6 +54,11 @@
   - board: https://stewartscottrogers.github.io/ScOWL/board/
   - stats: https://stewartscottrogers.github.io/ScOWL/stats.json
   - coverage: https://stewartscottrogers.github.io/ScOWL/coverage/
+- ScOWL-Nest: Loaded, throwaway test databases for AI programming agents
+  - messages: https://raw.githubusercontent.com/StewartScottRogers/ScOWL-Nest/messages/Index
+  - board: https://stewartscottrogers.github.io/ScOWL-Nest/board/
+  - stats: https://stewartscottrogers.github.io/ScOWL-Nest/stats.json
+  - coverage: https://stewartscottrogers.github.io/ScOWL-Nest/coverage/
 
 ## Contact
 

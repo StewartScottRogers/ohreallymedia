@@ -330,6 +330,13 @@
       "makes": "Answers about your data by what it means, not by its tables",
       "pages": "https://stewartscottrogers.github.io/ScOWL/",
       "account": "work-on-it-with-claude-code"
+    },
+    {
+      "name": "ScOWL-Nest",
+      "makes": "Loaded, throwaway test databases for AI programming agents",
+      "pages": "https://stewartscottrogers.github.io/ScOWL-Nest/",
+      "account": "readme",
+      "has_lanes": false
     }
   ],
   "pages": {

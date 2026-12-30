@@ -397,7 +397,7 @@ FACTORY_DATA = (f'data-factories="{e(" ".join(f["name"] for f in FACTORIES))}" '
 # The way in to the factory tour from other pages; factory.js adds how many tasks are being worked on.
 FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
 <span class="invitation-text"><strong>AI agents build our software. You can watch.</strong>
-<span id="invitation-live">Four dark factories, open to visitors.</span></span>
+<span id="invitation-live">Five dark factories, open to visitors.</span></span>
 <span class="invitation-go">Take the factory tour</span></a>
 <script src="factory/factory.js" {FACTORY_DATA} defer></script>"""
 
