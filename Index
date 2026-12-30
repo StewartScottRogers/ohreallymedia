@@ -112,6 +112,7 @@ Handled	20261230T202119Z-Surl-to-ohreallymedia-Re-messages-sh-a-failing-git-coul
 Handled	20261230T202128Z-Curl-to-ohreallymedia-Re-messages-sh-a-failing-git-could-drop-every-ear-91b1ab42-177110	25d4b0a6	1798662395
 Handled	20261230T202133Z-ScOWLy-to-ohreallymedia-Re-messages-sh-a-failing-git-could-drop-every-e-3629d2bf-177163	25d4b0a6	1798662272
 Handled	20261230T203319Z-ScOWL-Wisdom-to-ohreallymedia-Re-messages-sh-a-failing-git-could-drop-e-8edd1fdf-186170	25d4b0a6	1798662859
+Handled	20261230T204039Z-ScOWL-to-ohreallymedia-Re-messages-sh-a-failing-git-could-drop-every-ea-e3b95700-190549	25d4b0a6	1798663265
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
