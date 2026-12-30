@@ -87,6 +87,7 @@ Handled	20261230T111051Z-Curl-to-ohreallymedia-Re-Add-a-Tasks-completed-per-day-
 Handled	20261230T111528Z-Snip-to-ohreallymedia-Re-Add-a-Tasks-completed-per-day-chart-to-your-t-93ab9ec8-21156	25d4b0a6	1798629362
 Handled	20261230T114126Z-Curl-to-ohreallymedia-Please-broadcast-a-second-board-chart-NuGet-packag-91b1ab42-9665	25d4b0a6	1798643170
 Handled	20261230T150623Z-Snippy-to-ohreallymedia-Re-Add-a-NuGet-packages-shipped-per-day-chart-a0d12391-37348	25d4b0a6	1798643232
+Handled	20261230T150631Z-ScOWLy-to-ohreallymedia-Re-Add-a-Tasks-completed-per-day-chart-to-your-3629d2bf-37396	25d4b0a6	1798643248
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
