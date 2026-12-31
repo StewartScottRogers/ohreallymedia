@@ -463,13 +463,12 @@ SHELF = f"""<section class="carousel" aria-roledescription="carousel" aria-label
 <button type="button" class="next" aria-label="Next book">&rsaquo;</button>
 </div>
 <p class="visually-hidden" aria-live="polite"></p>
-<p class="all-books"><a href="catalog.html">See all books in the catalog &rarr;</a></p>
 </section>
 <script src="shelf.js"></script>"""
 
 HOME = PAGE_OVERRIDES.get("index.html", {})  # "headline" and "lede" are the words at the top of the home page
 first_sample = next((b for b in BOOKS if b.get("sample_recipe")), None)
-sample_link = f'<a href="#recipe-{e(first_sample["slug"])}">Read a sample recipe</a>' if first_sample else ""
+sample_link = f'<a class="alt" href="#recipe-{e(first_sample["slug"])}">Read a sample recipe</a>' if first_sample else ""
 
 # Home. The tabs are radio buttons, so they work without JavaScript. To add a tab, add (id, label, HTML) here.
 # The first is always the one that opens: autocomplete="off" stops a reload from restoring another, and pageshow
@@ -478,7 +477,7 @@ HOME_TABS = [("home", "Home", f"""<section class="shelf">
 <div class="shelf-text">
 <h1>{e(HOME.get('headline') or PUB['tagline'])}</h1>
 <p class="lede">{e(HOME.get('lede') or PUB['description'])}</p>
-<p class="cta">{sample_link}<a class="alt" href="agents.html">For AI agents</a></p>
+<p class="cta"><a href="catalog.html">Browse the catalog</a>{sample_link}<a class="alt" href="agents.html">For AI agents</a></p>
 </div>
 {SHELF}
 </section>
