@@ -250,15 +250,15 @@
           31.5
         ]
       },
-      "summary": "78 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
+      "summary": "84 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
       "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
       "facts": [
         {
-          "value": "78",
+          "value": "84",
           "label": "recipes"
         },
         {
-          "value": "790",
+          "value": "819",
           "label": "checked claims"
         }
       ],
@@ -314,7 +314,7 @@
         "same_as": [],
         "schema": {}
       },
-      "facts_as_of": "2026-12-29"
+      "facts_as_of": "2026-12-31"
     }
   ],
   "factories": [
