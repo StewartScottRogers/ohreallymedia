@@ -64,12 +64,14 @@
 
 - org chart (human): https://www.ohreallymedia.com/org-chart.html
 - Stewart Rogers: Person; Publisher
-  - Chief of staff: AI agent
-    - Editor: AI agent; Reviews the books, read only
-    - Marketing lead: AI agent; Presents the company
-      - Web developer: AI agent; This website only
+  - Chief of Staff: AI agent
+    - Book Quality Editor: AI agent; Reviews the books, read only
+    - Marketing Manager: AI agent; Presents the company
+      - Web Developer: AI agent; This website only
+    - Publishing Business Development Manager: AI agent; Proposes new books
+      - Cookbook Acquisitions Editor: AI agent; Develops ideas for new cookbooks
 - repositories the chief of staff exchanges messages with (not staff): Surly (Surl, Curl); Snippy (Snip); ScOWLy (ScOWL, ScOWL-Nest, ScOWL-Wisdom)
-- note: The Editor on this chart is an AI agent that reviews the books. The editor named at the foot of each page is Stewart Rogers, a person.
+- note: The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.
 
 ## Contact
 

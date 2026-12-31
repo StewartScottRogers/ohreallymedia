@@ -375,31 +375,43 @@
     }
   },
   "organization": {
-    "intro": "Stewart Rogers, the publisher, is a person. The chief of staff, the Editor, the Marketing lead and the web developer are AI agents.",
-    "note": "The Editor on this chart is an AI agent that reviews the books. The editor named at the foot of each page is Stewart Rogers, a person.",
+    "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
+    "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
     "chart": {
       "name": "Stewart Rogers",
       "kind": "person",
       "does": "Publisher",
       "reports": [
         {
-          "name": "Chief of staff",
+          "name": "Chief of Staff",
           "kind": "agent",
           "reports": [
             {
-              "name": "Editor",
+              "name": "Book Quality Editor",
               "kind": "agent",
               "does": "Reviews the books, read only"
             },
             {
-              "name": "Marketing lead",
+              "name": "Marketing Manager",
               "kind": "agent",
               "does": "Presents the company",
               "reports": [
                 {
-                  "name": "Web developer",
+                  "name": "Web Developer",
                   "kind": "agent",
                   "does": "This website only"
+                }
+              ]
+            },
+            {
+              "name": "Publishing Business Development Manager",
+              "kind": "agent",
+              "does": "Proposes new books",
+              "reports": [
+                {
+                  "name": "Cookbook Acquisitions Editor",
+                  "kind": "agent",
+                  "does": "Develops ideas for new cookbooks"
                 }
               ]
             }
@@ -407,7 +419,7 @@
         }
       ]
     },
-    "repositories_note": "The chief of staff exchanges messages with these repositories. They are not staff.",
+    "repositories_note": "The Chief of Staff exchanges messages with these repositories. They are not staff.",
     "repositories": [
       {
         "name": "Surly",
@@ -453,7 +465,7 @@
     },
     "org-chart.html": {
       "title": "Org chart: a person and AI agents | Oh Really Media",
-      "description": "Who is a person and who is an AI agent at Oh Really Media: the publisher, the chief of staff, the Editor, the Marketing lead and the web developer."
+      "description": "Who is a person and who is an AI agent at Oh Really Media: the publisher and the staff that reviews, markets, builds and develops new books."
     },
     "factory/index.html": {
       "title": "Tour a working dark factory | Oh Really Media",

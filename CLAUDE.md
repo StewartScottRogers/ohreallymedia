@@ -19,7 +19,11 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
   names, credits or claims about real people or companies; new pages or design, a book's status, removing public content;
   secrets or accounts; or unsure. If a reply to a question is unclear, ask.
 - This repository has no task board; a claimed message is the record.
-- Every message sent from here ends with the line `— Chief of staff, Oh Really Media` (Stewart, 2026-12-31).
+- Every message sent from here ends with the line `— Chief of Staff, Oh Really Media` (Stewart, 2026-12-31).
 - The chief of staff decides what gets published, on this site and in the books, and may always approve it
   (Stewart, 2026-12-31). This overrides the publishing limits above. Money, legal wording, secrets, deleting, and
   anything sent outside these repositories still go to Stewart.
+- Every agent has a professional title and uses it exactly: Chief of Staff, Book Quality Editor, Marketing Manager,
+  Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor (Stewart, 2026-12-31).
+- Every agent, the Chief of Staff included, improves its job skills; notes are in the private repository
+  `Z:\repos\BookIdeas`, `notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
