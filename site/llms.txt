@@ -63,15 +63,24 @@
 ## Organization
 
 - org chart (human): https://www.ohreallymedia.com/org-chart.html
-- Stewart Rogers: Person; Publisher
-  - Chief of Staff: AI agent
-    - Book Quality Editor: AI agent; Reviews the books, read only
-    - Marketing Manager: AI agent; Presents the company
-      - Web Developer: AI agent; This website only
-    - Publishing Business Development Manager: AI agent; Proposes new books
-      - Cookbook Acquisitions Editor: AI agent; Develops ideas for new cookbooks
-    - Delivery Manager: AI agent; Finds what is stuck and gets it moving
-- main agents of the repositories: Surly Cookbook Author; Snippy Cookbook Author; ScOWLy Cookbook Author; Surl Software Engineer; Curl Software Engineer; Snip Software Engineer; ScOWL Software Engineer; ScOWL-Nest Software Engineer; ScOWL-Wisdom Software Engineer
+- Stewart Rogers: Person; Publisher; decides: Money, legal wording, secrets and accounts, deleting, releases, safety gates, new products and their names, and what the Chief of Staff may decide.
+  - Chief of Staff: AI agent, main agent; Runs the company for Stewart. The main agent of this website's repository.; decides: Everything that is not Stewart's: publishing, pages and design, merging, agents, titles and process.
+    - Book Quality Editor: AI agent, sub-agent; Reviews the books, one at a time.; decides: Nothing: it is read only and reports what it found.
+    - Marketing Manager: AI agent, sub-agent; Presents the company: messaging, page wording, search text.; decides: The Web Developer's tasks. It proposes wording and outreach, and publishes nothing.
+      - Web Developer: AI agent, sub-agent; Edits, builds and tests this website.; decides: Nothing: it never commits or publishes.
+    - Publishing Business Development Manager: AI agent, sub-agent; Proposes concepts for new books.; decides: The Cookbook Acquisitions Editor's direction. It starts no book.
+      - Cookbook Acquisitions Editor: AI agent, sub-agent; Creates, sorts and records ideas for new cookbooks.; decides: Which ideas to recommend. It starts no book.
+    - Delivery Manager: AI agent, sub-agent; Finds what is stuck across the repositories and chases it.; decides: Which blockers to chase, with its own messages. It approves nothing.
+    - Surly Cookbook Author: AI agent, main agent; Writes Surly, the cookbook for Curl and Surl.; decides: Routine work on the book. Takes routine approvals from the Chief of Staff.
+    - Snippy Cookbook Author: AI agent, main agent; Writes Snippy, the cookbook for Snip.; decides: Routine work on the book. Takes routine approvals from the Chief of Staff.
+    - ScOWLy Cookbook Author: AI agent, main agent; Writes ScOWLy, the cookbook for ScOWL.; decides: Routine work on the book. Takes routine approvals from the Chief of Staff.
+  - Curl Software Engineer: AI agent, main agent; Builds Curl, the curl command-line client rewritten in C#.; decides: Routine work on the software. Approvals come from Stewart.
+  - Surl Software Engineer: AI agent, main agent; Builds Surl, the server that answers Curl.; decides: Routine work on the software. Approvals come from Stewart.
+  - Snip Software Engineer: AI agent, main agent; Builds Snip, ten file and data tools behind one command.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+  - ScOWL Software Engineer: AI agent, main agent; Builds ScOWL, answers about your data by what it means.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+  - ScOWL-Nest Software Engineer: AI agent, main agent; Builds ScOWL-Nest, throwaway test databases for AI programming agents.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+  - ScOWL-Wisdom Software Engineer: AI agent, main agent; Builds ScOWL-Wisdom, the ontologies for ScOWL.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+- main agents of the repositories: Surly Cookbook Author; Curl Software Engineer; Surl Software Engineer; Snippy Cookbook Author; Snip Software Engineer; ScOWLy Cookbook Author; ScOWL Software Engineer; ScOWL-Nest Software Engineer; ScOWL-Wisdom Software Engineer
 - note: The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.
 
 ## Contact

@@ -154,28 +154,39 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .sample-recipe .cols > div { min-width: 0; }
 .sample-recipe .cols p { margin: 0 0 18px; }
 
-/* Org chart: nested lists. Narrow, an indented tree; wide, each box stands over the boxes that report to it. */
+/* Org chart: nested lists. Each box is indented under the box it reports to; wide, what it decides and where its work is
+   stand in two columns that line up down the page. */
+.org-key { list-style: none; margin: 18px 0 0; padding: 0; font: 15px/1.5 var(--font-heading); color: var(--muted); }
+.org-key li { margin: 0 0 6px; }
+.org-key .tag, .org .tag, .org-repositories .tag { margin: 0 4px 0 0; }
+.tag.person { border-color: var(--ink); color: var(--ink); }
+.tag.main { background: var(--accent); color: var(--bar-bg); }
+.org-decisions { margin-bottom: 8px; }
+.org-decisions .card ul { margin: 0; padding-left: 20px; }
+.org-decisions .card:first-child { border-top-color: var(--ink); }
 .org, .org ul { list-style: none; margin: 0; padding: 0; }
 .org { margin-bottom: 28px; }
 .org ul { padding-left: 28px; }
-.org li { position: relative; padding-top: 16px; }
-.org .box { display: inline-block; background: var(--paper); border-top: 4px solid var(--accent); padding: 12px 16px; font: 15px/1.35 var(--font-heading); }
-.org .box strong { font-size: 18px; margin-right: 6px; }
-.org .box .tag { margin: 0; }
-.org .box.person .tag { border-color: var(--ink); color: var(--ink); }
-.org .does { display: block; color: var(--muted); margin-top: 6px; }
-.org ul > li::before { content: ""; position: absolute; left: -16px; top: 0; width: 16px; height: 44px;
+.org li { position: relative; padding-top: 10px; }
+.org .box { background: var(--paper); border-left: 4px solid var(--rule); padding: 10px 14px; font: 15px/1.4 var(--font-heading); overflow-wrap: break-word; }
+.org .box.main { border-left-color: var(--accent); }
+.org .box.person { border-left-color: var(--ink); }
+.org .box strong { font-size: 17px; margin-right: 6px; }
+.org .who, .org .cell { display: block; }
+.org .cell { margin-top: 6px; }
+.org .cell a { white-space: nowrap; }
+.org .does { display: block; color: var(--muted); margin-top: 4px; }
+.org .label { font: 700 11px/1.4 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+.org ul > li::before { content: ""; position: absolute; left: -16px; top: 0; width: 16px; height: 32px;
                        border-left: 2px solid var(--muted); border-bottom: 2px solid var(--muted); }
 .org ul > li:not(:last-child)::after { content: ""; position: absolute; left: -16px; top: 0; bottom: 0; border-left: 2px solid var(--muted); }
-@media (min-width: 760px) {
-  .org, .org ul { display: flex; justify-content: center; }
-  .org ul { padding: 24px 0 0; position: relative; }
-  .org li { display: flex; flex-direction: column; align-items: center; padding: 0 12px; text-align: center; }
-  .org ul > li { padding-top: 24px; }
-  .org ul::before { content: ""; position: absolute; left: 50%; top: 0; height: 24px; border-left: 2px solid var(--muted); }
-  .org ul > li::before { left: 50%; top: 0; width: 0; height: 24px; border-bottom: 0; }
-  .org ul > li:not(:last-child)::after, .org ul > li:not(:first-child)::after { content: ""; position: absolute; top: 0; left: 0; right: 0; bottom: auto; border-left: 0; border-top: 2px solid var(--muted); }
-  .org ul > li:first-child::after { left: 50%; }
-  .org ul > li:last-child::after { right: 50%; }
-  .org ul > li:only-child::after { content: none; }
+.org-repositories { margin-bottom: 28px; align-items: start; }
+.org-repositories .card:target { outline: 3px solid var(--accent); outline-offset: 2px; }
+.org-repositories summary { cursor: pointer; font: 15px/1.5 var(--font-heading); }
+.org-repositories h4 { font: 700 15px/1.3 var(--font-heading); margin: 14px 0 4px; }
+.org-repositories details ul { margin: 0; padding-left: 20px; }
+@media (min-width: 900px) {
+  .org .box { display: grid; grid-template-columns: minmax(0, 1fr) 290px 190px; gap: 0 22px; align-items: start; }
+  .org .cell { margin-top: 0; }
+  .org .label { display: block; }
 }

@@ -605,21 +605,74 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 <div class="cols">{"".join(machine_readable_block(b) for b in BOOKS)}</div>
 """, "Machine-readable entry points for " + PUB["name"], "agents.html", crumbs=[("For AI agents", "agents.html")])
 
-# The org chart: nested lists, so it reads in order without CSS or JavaScript. Every box says whether it is a person or an AI agent.
+# The org chart: nested lists, so it reads in order without CSS or JavaScript. Every box says whether it is a person, a main
+# agent or a sub-agent, what it decides and where its work is. A repository's main agent is put under the box it reports to.
 ORGANIZATION_KINDS = {"person": "Person", "agent": "AI agent"}
+ORGANIZATION_ROLES = {"person": "Person", "main": "Main agent", "sub": "Sub-agent"}
 
 
-def org_links(node):
-    links = " · ".join(f'<a href="{e(link["url"])}">{e(link["label"])}</a>' for link in node.get("links", []))
-    return f'<span class="does">{links}</span>' if links else ""
+def org_anchor(repository):
+    return "repository-" + repository["name"].lower()
+
+
+def org_sub_agents(repository):
+    return sum(len(group["titles"]) for group in repository.get("groups", []))
+
+
+def org_chart():
+    """The chart in catalog.json, with each repository's main agent added under the box named in its reports_to."""
+    def with_repositories(node):
+        mains = [{"name": r["main"]["title"], "kind": "agent", "role": "main", "does": r["main"].get("does"),
+                  "decides": r["main"].get("decides"), "links": r["main"].get("links", []), "repository": r}
+                 for r in ORGANIZATION["repositories"] if r["main"]["reports_to"] == node["name"]]
+        return {**node, "reports": [with_repositories(report) for report in node.get("reports", [])] + mains}
+    chart = with_repositories(ORGANIZATION["chart"])
+    def names(node):
+        return [node["name"]] + [name for report in node.get("reports", []) for name in names(report)]
+    for repository in ORGANIZATION["repositories"]:
+        if repository["main"]["title"] not in names(chart):
+            raise SystemExit(f'organization: {repository["main"]["title"]} reports to {repository["main"]["reports_to"]!r}, '
+                             'which is not a box of the chart')
+    return chart
+
+
+def org_lines(node, depth=0):
+    """One line for each box of the org chart, indented under the box it reports to (llms.txt)."""
+    line = (f"{'  ' * depth}- {node['name']}: {ORGANIZATION_KINDS[node['kind']]}"
+            + (f", {ORGANIZATION_ROLES[node['role']].lower()}" if node.get("role") else "")
+            + (f"; {node['does']}" if node.get("does") else "") + (f"; decides: {node['decides']}" if node.get("decides") else ""))
+    return [line] + [below for report in node.get("reports", []) for below in org_lines(report, depth + 1)]
+
+
+def org_role(node):
+    return node.get("role") or node["kind"]
+
+
+def org_tag(role):
+    return f'<span class="tag {e(role)}">{e(ORGANIZATION_ROLES[role])}</span>'
+
+
+def org_links(links):
+    return " · ".join(f'<a href="{e(link["url"])}">{e(link["label"])}</a>' for link in links)
 
 
 def org_box(node):
     does = f'<span class="does">{e(node["does"])}</span>' if node.get("does") else ""
+    decides = f'<span class="cell"><span class="label">Decides</span> {e(node["decides"])}</span>' if node.get("decides") else ""
+    links = org_links(node.get("links", []))
+    repository = node.get("repository")
+    if repository and org_sub_agents(repository):
+        links += f' · <a href="#{e(org_anchor(repository))}">{org_sub_agents(repository)} sub-agent{"" if org_sub_agents(repository) == 1 else "s"}</a>'
+    work = f'<span class="cell"><span class="label">Work</span> {links}</span>' if links else ""
     reports = "".join(org_box(report) for report in node.get("reports", []))
-    return (f'<li><div class="box {e(node["kind"])}"><strong>{e(node["name"])}</strong> '
-            f'<span class="tag">{e(ORGANIZATION_KINDS[node["kind"]])}</span>{does}{org_links(node)}</div>'
+    return (f'<li><div class="box {e(org_role(node))}"><span class="who"><strong>{e(node["name"])}</strong> '
+            f'{org_tag(org_role(node))}{does}</span>{decides}{work}</div>'
             + (f"<ul>{reports}</ul>" if reports else "") + "</li>")
+
+
+def org_decision(decision):
+    return (f'<div class="card"><h3>{e(decision["heading"])}</h3>'
+            f'<ul>{"".join(f"<li>{e(item)}</li>" for item in decision["items"])}</ul></div>')
 
 
 def org_repository(repository):
@@ -627,23 +680,39 @@ def org_repository(repository):
     if repository.get("book"):
         name = f'<a href="books/{e(repository["book"])}.html">{name}</a>'
     main = repository["main"]
-    groups = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{e(title)}</li>" for title in group["titles"])}</ul>'
-                     for group in repository.get("groups", []))
-    return (f'<div class="card"><h3>{name}</h3><p><span class="tag">Main agent</span> <strong>{e(main["title"])}</strong><br>'
-            f'{e(main["note"])}<br>{org_links(main)}</p>'
-            + (f'<details><summary>Sub-agents ({sum(len(g["titles"]) for g in repository["groups"])})</summary>{groups}</details>'
+    groups = repository.get("groups", [])
+    listed = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{e(title)}</li>" for title in group["titles"])}</ul>'
+                     for group in groups)
+    counts = " · ".join(f'{e(group["label"])} {len(group["titles"])}' for group in groups)
+    return (f'<div class="card" id="{e(org_anchor(repository))}"><h3>{name}</h3>'
+            f'<p>{org_tag("main")} <strong>{e(main["title"])}</strong><br>Reports to {"" if main["reports_to"] == ORGANIZATION["chart"]["name"] else "the "}{e(main["reports_to"])}.<br>'
+            f'{org_links(main.get("links", []))}</p>'
+            + (f'<details><summary>{org_tag("sub")} {org_sub_agents(repository)}: {counts}</summary>{listed}</details>'
                if groups else "<p>No sub-agents.</p>") + "</div>")
 
 
+def org_family(family):
+    members = [repository for repository in ORGANIZATION["repositories"] if repository["family"] == family]
+    return (f'<h3>{e(family)} and its software</h3>'
+            f'<div class="cols org-repositories">{"".join(org_repository(repository) for repository in members)}</div>')
+
+
 if ORGANIZATION:
+    ORGANIZATION_CHART = org_chart()
+    key = "".join(f'<li>{org_tag(entry["kind"])} {e(entry["means"])}</li>' for entry in ORGANIZATION["key"])
+    families = list(dict.fromkeys(repository["family"] for repository in ORGANIZATION["repositories"]))
     page("org-chart.html", "Org chart | " + PUB["name"], f"""
 <section class="hero"><h1>Org chart</h1>
-<p class="lede">{e(ORGANIZATION['intro'])}</p></section>
-<ul class="org">{org_box(ORGANIZATION['chart'])}</ul>
+<p class="lede">{e(ORGANIZATION['intro'])}</p>
+<ul class="org-key">{key}</ul></section>
+<h2>Who decides what</h2>
+<div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
+<h2>Who reports to whom</h2>
+<ul class="org">{org_box(ORGANIZATION_CHART)}</ul>
 <p>{e(ORGANIZATION['note'])}</p>
-<h2>Repositories</h2>
+<h2>Repositories and their sub-agents</h2>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
-{"".join(org_repository(repository) for repository in ORGANIZATION['repositories'])}
+{"".join(org_family(family) for family in families)}
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
 # Cookbook ideas: the few that were reviewed, then the whole idea bank. tools/copy_ideas.py writes ideas.json; ideas.js
@@ -835,15 +904,9 @@ for f in FACTORIES:
     lines += [f"  - stats: {f['pages']}stats.json", f"  - coverage: {f['pages']}coverage/"]
 
 
-def org_lines(node, depth=0):
-    """One line for each box of the org chart, indented under the box it reports to."""
-    line = f"{'  ' * depth}- {node['name']}: {ORGANIZATION_KINDS[node['kind']]}" + (f"; {node['does']}" if node.get("does") else "")
-    return [line] + [below for report in node.get("reports", []) for below in org_lines(report, depth + 1)]
-
-
 if ORGANIZATION:
     repositories = "; ".join(r["main"]["title"] for r in ORGANIZATION["repositories"])
-    lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION["chart"]),
+    lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION_CHART),
               f"- main agents of the repositories: {repositories}",
               f"- note: {ORGANIZATION['note']}"]
 if PUB.get("email"):

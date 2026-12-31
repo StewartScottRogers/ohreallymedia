@@ -399,53 +399,130 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
+    "key": [
+      {
+        "tag": "Person",
+        "kind": "person",
+        "means": "Stewart Rogers, the publisher."
+      },
+      {
+        "tag": "Main agent",
+        "kind": "main",
+        "means": "An AI agent: the session that runs one repository."
+      },
+      {
+        "tag": "Sub-agent",
+        "kind": "sub",
+        "means": "An AI agent that a main agent starts for one task. It runs only when needed."
+      }
+    ],
+    "decisions": [
+      {
+        "heading": "Only Stewart decides",
+        "kind": "person",
+        "items": [
+          "Money",
+          "Licences and legal wording",
+          "Secrets, accounts and sign-ins",
+          "Deleting or removing public content",
+          "Releasing packages, or sending anything else outside these repositories",
+          "Loosening a safety check or a test gate",
+          "A new project, product or book, and its name",
+          "What the Chief of Staff may decide"
+        ]
+      },
+      {
+        "heading": "The Chief of Staff decides the rest",
+        "kind": "main",
+        "items": [
+          "Publishing",
+          "Pages and design",
+          "Claims, once checked",
+          "Merging",
+          "Agents, titles and process",
+          "Routine approvals in a repository whose rules delegate them"
+        ]
+      }
+    ],
     "chart": {
       "name": "Stewart Rogers",
       "kind": "person",
       "does": "Publisher",
+      "decides": "Money, legal wording, secrets and accounts, deleting, releases, safety gates, new products and their names, and what the Chief of Staff may decide.",
       "reports": [
         {
           "name": "Chief of Staff",
           "kind": "agent",
+          "role": "main",
+          "does": "Runs the company for Stewart. The main agent of this website's repository.",
+          "decides": "Everything that is not Stewart's: publishing, pages and design, merging, agents, titles and process.",
+          "links": [
+            {
+              "label": "Messages",
+              "url": "messages/"
+            },
+            {
+              "label": "Factory tour",
+              "url": "factory/"
+            },
+            {
+              "label": "Published changes",
+              "url": "https://github.com/StewartScottRogers/ohreallymedia/commits/main"
+            }
+          ],
           "reports": [
             {
               "name": "Book Quality Editor",
               "kind": "agent",
-              "does": "Reviews the books, read only"
+              "role": "sub",
+              "does": "Reviews the books, one at a time.",
+              "decides": "Nothing: it is read only and reports what it found."
             },
             {
               "name": "Marketing Manager",
               "kind": "agent",
-              "does": "Presents the company",
-              "reports": [
-                {
-                  "name": "Web Developer",
-                  "kind": "agent",
-                  "does": "This website only",
-                  "links": [
-                    {
-                      "label": "Changes to this website",
-                      "url": "https://github.com/StewartScottRogers/ohreallymedia/commits/main"
-                    }
-                  ]
-                }
-              ],
+              "role": "sub",
+              "does": "Presents the company: messaging, page wording, search text.",
+              "decides": "The Web Developer's tasks. It proposes wording and outreach, and publishes nothing.",
               "links": [
                 {
                   "label": "Home page",
                   "url": "index.html"
+                },
+                {
+                  "label": "About",
+                  "url": "about.html"
+                }
+              ],
+              "reports": [
+                {
+                  "name": "Web Developer",
+                  "kind": "agent",
+                  "role": "sub",
+                  "does": "Edits, builds and tests this website.",
+                  "decides": "Nothing: it never commits or publishes.",
+                  "links": [
+                    {
+                      "label": "Website changes",
+                      "url": "https://github.com/StewartScottRogers/ohreallymedia/commits/main"
+                    }
+                  ]
                 }
               ]
             },
             {
               "name": "Publishing Business Development Manager",
               "kind": "agent",
-              "does": "Proposes new books",
+              "role": "sub",
+              "does": "Proposes concepts for new books.",
+              "decides": "The Cookbook Acquisitions Editor's direction. It starts no book.",
               "reports": [
                 {
                   "name": "Cookbook Acquisitions Editor",
                   "kind": "agent",
-                  "does": "Develops ideas for new cookbooks",
+                  "role": "sub",
+                  "does": "Creates, sorts and records ideas for new cookbooks.",
+                  "decides": "Which ideas to recommend. It starts no book.",
                   "links": [
                     {
                       "label": "Cookbook ideas",
@@ -458,26 +535,31 @@
             {
               "name": "Delivery Manager",
               "kind": "agent",
-              "does": "Finds what is stuck and gets it moving"
-            }
-          ],
-          "links": [
-            {
-              "label": "Messages between repositories",
-              "url": "messages/"
+              "role": "sub",
+              "does": "Finds what is stuck across the repositories and chases it.",
+              "decides": "Which blockers to chase, with its own messages. It approves nothing.",
+              "links": [
+                {
+                  "label": "Messages",
+                  "url": "messages/"
+                }
+              ]
             }
           ]
         }
       ]
     },
-    "repositories_note": "Each repository has a main agent, the session that runs it, and may start sub-agents for single tasks. Sub-agents run only when needed. All are AI agents.",
+    "repositories_note": "Each repository has one main agent. Its sub-agents are listed here, in the groups its own rules use. A Troubleshooter is started only when a repository is stuck, and is shown where the repository has one.",
     "repositories": [
       {
         "name": "Surly",
         "book": "surly",
+        "family": "Surly",
         "main": {
           "title": "Surly Cookbook Author",
-          "note": "Reports to the Chief of Staff.",
+          "reports_to": "Chief of Staff",
+          "does": "Writes Surly, the cookbook for Curl and Surl.",
+          "decides": "Routine work on the book. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Read the book",
@@ -505,53 +587,31 @@
             "titles": [
               "Surly Fitness Reviewer"
             ]
-          }
-        ]
-      },
-      {
-        "name": "Snippy",
-        "book": "snippy",
-        "main": {
-          "title": "Snippy Cookbook Author",
-          "note": "Reports to the Chief of Staff.",
-          "links": [
-            {
-              "label": "Read the book",
-              "url": "https://snippy.ohreallymedia.com/"
-            },
-            {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/Snippy"
-            }
-          ]
-        },
-        "groups": [
+          },
           {
-            "label": "Factory lanes",
+            "label": "When stuck",
             "titles": [
-              "Snippy Lane Author",
-              "Snippy Lane Reviewer",
-              "Snippy Lane Verifier",
-              "Snippy Lane Planner",
-              "Snippy Factory Mechanic"
+              "Surly Troubleshooter"
             ]
           }
         ]
       },
       {
-        "name": "ScOWLy",
-        "book": "scowly",
+        "name": "Curl",
+        "family": "Surly",
         "main": {
-          "title": "ScOWLy Cookbook Author",
-          "note": "Reports to the Chief of Staff.",
+          "title": "Curl Software Engineer",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds Curl, the curl command-line client rewritten in C#.",
+          "decides": "Routine work on the software. Approvals come from Stewart.",
           "links": [
             {
-              "label": "Read the book",
-              "url": "https://scowly.ohreallymedia.com/"
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Curl"
             },
             {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/ScOWLy"
+              "label": "Task board",
+              "url": "https://stewartscottrogers.github.io/Curl/board/"
             }
           ]
         },
@@ -559,27 +619,52 @@
           {
             "label": "Helpers",
             "titles": [
-              "ScOWLy Writer",
-              "ScOWLy Reviewer"
+              "Curl Protocol Architect",
+              "Curl Protocol Implementer",
+              "Curl Test Writer",
+              "Curl Build Fixer",
+              "Curl Code Reviewer",
+              "Curl Conformance Auditor",
+              "Curl Coverage Auditor",
+              "Curl Documentation Aligner",
+              "Curl Task Planner",
+              "Curl GitHub Operator",
+              "Curl Showcase Publisher"
             ]
           },
           {
-            "label": "Factory lanes",
+            "label": "Audit office",
             "titles": [
-              "ScOWLy Lane Author",
-              "ScOWLy Lane Reviewer",
-              "ScOWLy Lane Verifier",
-              "ScOWLy Lane Planner",
-              "ScOWLy Factory Mechanic"
+              "Curl Conformance Audit Officer",
+              "Curl Process Audit Officer",
+              "Curl Quality Audit Officer",
+              "Curl Security Audit Officer",
+              "Curl Truthfulness Audit Officer",
+              "Curl Audit Seeder"
+            ]
+          },
+          {
+            "label": "Gap office",
+            "titles": [
+              "Curl Behaviour Gap Analyst",
+              "Curl Environment Gap Analyst",
+              "Curl Exit Codes Gap Analyst",
+              "Curl Features Gap Analyst",
+              "Curl Options Gap Analyst",
+              "Curl Protocols Gap Analyst",
+              "Curl Write-Out Gap Analyst"
             ]
           }
         ]
       },
       {
         "name": "Surl",
+        "family": "Surly",
         "main": {
           "title": "Surl Software Engineer",
-          "note": "Reports to Stewart Rogers.",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds Surl, the server that answers Curl.",
+          "decides": "Routine work on the software. Approvals come from Stewart.",
           "links": [
             {
               "label": "Source",
@@ -630,58 +715,46 @@
         ]
       },
       {
-        "name": "Curl",
+        "name": "Snippy",
+        "book": "snippy",
+        "family": "Snippy",
         "main": {
-          "title": "Curl Software Engineer",
-          "note": "Reports to Stewart Rogers.",
+          "title": "Snippy Cookbook Author",
+          "reports_to": "Chief of Staff",
+          "does": "Writes Snippy, the cookbook for Snip.",
+          "decides": "Routine work on the book. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/Curl"
+              "label": "Read the book",
+              "url": "https://snippy.ohreallymedia.com/"
             },
             {
-              "label": "Task board",
-              "url": "https://stewartscottrogers.github.io/Curl/board/"
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Snippy"
             }
           ]
         },
         "groups": [
           {
-            "label": "Helpers",
+            "label": "Factory lanes",
             "titles": [
-              "Curl Documentation Aligner",
-              "Curl Conformance Audit Officer",
-              "Curl Process Audit Officer",
-              "Curl Quality Audit Officer",
-              "Curl Security Audit Officer",
-              "Curl Audit Seeder",
-              "Curl Truthfulness Audit Officer",
-              "Curl Build Fixer",
-              "Curl Code Reviewer",
-              "Curl Conformance Auditor",
-              "Curl Coverage Auditor",
-              "Curl Behaviour Gap Analyst",
-              "Curl Environment Gap Analyst",
-              "Curl Exit Codes Gap Analyst",
-              "Curl Features Gap Analyst",
-              "Curl Options Gap Analyst",
-              "Curl Protocols Gap Analyst",
-              "Curl Write-Out Gap Analyst",
-              "Curl GitHub Operator",
-              "Curl Protocol Architect",
-              "Curl Protocol Implementer",
-              "Curl Showcase Publisher",
-              "Curl Task Planner",
-              "Curl Test Writer"
+              "Snippy Lane Author",
+              "Snippy Lane Reviewer",
+              "Snippy Lane Verifier",
+              "Snippy Lane Planner",
+              "Snippy Factory Mechanic"
             ]
           }
         ]
       },
       {
         "name": "Snip",
+        "family": "Snippy",
         "main": {
           "title": "Snip Software Engineer",
-          "note": "Reports to Stewart Rogers.",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds Snip, ten file and data tools behind one command.",
+          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Source",
@@ -735,10 +808,59 @@
         ]
       },
       {
+        "name": "ScOWLy",
+        "book": "scowly",
+        "family": "ScOWLy",
+        "main": {
+          "title": "ScOWLy Cookbook Author",
+          "reports_to": "Chief of Staff",
+          "does": "Writes ScOWLy, the cookbook for ScOWL.",
+          "decides": "Routine work on the book. Takes routine approvals from the Chief of Staff.",
+          "links": [
+            {
+              "label": "Read the book",
+              "url": "https://scowly.ohreallymedia.com/"
+            },
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/ScOWLy"
+            }
+          ]
+        },
+        "groups": [
+          {
+            "label": "Helpers",
+            "titles": [
+              "ScOWLy Writer",
+              "ScOWLy Reviewer"
+            ]
+          },
+          {
+            "label": "Factory lanes",
+            "titles": [
+              "ScOWLy Lane Author",
+              "ScOWLy Lane Reviewer",
+              "ScOWLy Lane Verifier",
+              "ScOWLy Lane Planner",
+              "ScOWLy Factory Mechanic"
+            ]
+          },
+          {
+            "label": "When stuck",
+            "titles": [
+              "ScOWLy Troubleshooter"
+            ]
+          }
+        ]
+      },
+      {
         "name": "ScOWL",
+        "family": "ScOWLy",
         "main": {
           "title": "ScOWL Software Engineer",
-          "note": "Reports to Stewart Rogers.",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds ScOWL, answers about your data by what it means.",
+          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Source",
@@ -754,9 +876,12 @@
       },
       {
         "name": "ScOWL-Nest",
+        "family": "ScOWLy",
         "main": {
           "title": "ScOWL-Nest Software Engineer",
-          "note": "Reports to Stewart Rogers.",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds ScOWL-Nest, throwaway test databases for AI programming agents.",
+          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Source",
@@ -772,9 +897,12 @@
       },
       {
         "name": "ScOWL-Wisdom",
+        "family": "ScOWLy",
         "main": {
           "title": "ScOWL-Wisdom Software Engineer",
-          "note": "Reports to Stewart Rogers.",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds ScOWL-Wisdom, the ontologies for ScOWL.",
+          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Source",
@@ -782,7 +910,14 @@
             }
           ]
         },
-        "groups": []
+        "groups": [
+          {
+            "label": "When stuck",
+            "titles": [
+              "ScOWL-Wisdom Troubleshooter"
+            ]
+          }
+        ]
       }
     ]
   },
