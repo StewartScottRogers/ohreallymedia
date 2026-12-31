@@ -12,7 +12,7 @@ nav.bar a { color: var(--bar-ink); text-decoration: none; font: 600 15px/1 var(-
 nav.bar a.brand { font: 800 20px/1 var(--font-heading); letter-spacing: -0.02em; margin-right: auto; }
 nav.bar a:hover, nav.bar a[aria-current] { color: var(--accent); }
 /* Too narrow for one row: the name gets its own row, and the links wrap under it from the left. */
-@media (max-width: 680px) { nav.bar .wrap { gap: 12px 20px; } nav.bar a.brand { flex-basis: 100%; } }
+@media (max-width: 780px) { nav.bar .wrap { gap: 12px 20px; } nav.bar a.brand { flex-basis: 100%; } }
 
 /* Headings and hero */
 h1 { font: 800 clamp(40px, 7vw, 76px)/1 var(--font-heading); letter-spacing: -0.04em; margin: 0 0 14px; }
@@ -56,6 +56,8 @@ h3 { font: 700 20px/1.2 var(--font-heading); margin: 0 0 8px; }
 /* Panels */
 .card { background: var(--paper); border-top: 4px solid var(--accent); padding: 20px 22px; overflow-wrap: break-word; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.cols.ideas { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }  /* two across, not three and one */
+.cols.ideas .card p:last-child { margin-bottom: 0; }
 pre { background: var(--paper); border: 1px solid var(--rule); padding: 12px 14px; overflow: auto; font: 14px/1.5 var(--font-mono); }
 .crumbs { font: 14px/1.4 var(--font-heading); color: var(--muted); margin: 20px 0 0; }
 .crumbs a { color: var(--muted); }

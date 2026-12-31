@@ -337,7 +337,8 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 
     up = ROOT_PATH if root_relative else "../" * path.count("/")
     home = up or "./"
-    nav = [("catalog.html", "Catalog"), ("factory/index.html", "Factory tour"), ("agents.html", "For AI agents"),
+    nav = [("catalog.html", "Catalog"), *([("ideas.html", "Book ideas")] if DATA.get("cookbook_ideas") else []),
+           ("factory/index.html", "Factory tour"), ("agents.html", "For AI agents"),
            *([("org-chart.html", "Org chart")] if ORGANIZATION else []), ("about.html", "About")]
     links = "".join(
         f'<a href="{up}{href.removesuffix('index.html')}"{" aria-current=page" if href == current else ""}>{text}</a>' for href, text in nav)
@@ -651,8 +652,8 @@ if DATA.get("cookbook_ideas"):
     page("ideas.html", "Cookbook ideas | " + PUB["name"], f"""
 <section class="hero"><h1>Cookbook ideas</h1>
 <p class="lede">{e(ideas_intro)}</p></section>
-{"".join(f'<div class="card"><h3>{e(i["book"])}</h3><p><span class="tag">{e(i["stage"])}</span></p><p>{e(i["software"])}</p></div>' for i in DATA["cookbook_ideas"])}
-""", ideas_intro, "ideas.html", crumbs=[("Org chart", "org-chart.html"), ("Cookbook ideas", "ideas.html")])
+<div class="cols ideas">{"".join(f'<div class="card"><h3>{e(i["book"])}</h3><p><span class="tag">{e(i["stage"])}</span></p><p>{e(i["software"])}</p></div>' for i in DATA["cookbook_ideas"])}</div>
+""", ideas_intro, "ideas.html", crumbs=[("Cookbook ideas", "ideas.html")])
 
 # The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.
 def board_note(f):
