@@ -625,7 +625,7 @@ def org_chart():
         mains = [{"name": r["main"]["title"], "kind": "agent", "role": "main", "does": r["main"].get("does"),
                   "decides": r["main"].get("decides"), "links": r["main"].get("links", []), "repository": r}
                  for r in ORGANIZATION["repositories"] if r["main"]["reports_to"] == node["name"]]
-        return {**node, "reports": [with_repositories(report) for report in node.get("reports", [])] + mains}
+        return {**node, "reports": [with_repositories(report) for report in node.get("reports", []) + mains]}
     chart = with_repositories(ORGANIZATION["chart"])
     def names(node):
         return [node["name"]] + [name for report in node.get("reports", []) for name in names(report)]
@@ -708,6 +708,7 @@ if ORGANIZATION:
 <h2>Who decides what</h2>
 <div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
 <h2>Who reports to whom</h2>
+<p>{e(ORGANIZATION['reporting_rule'])}</p>
 <ul class="org">{org_box(ORGANIZATION_CHART)}</ul>
 <p>{e(ORGANIZATION['note'])}</p>
 <h2>Repositories and their sub-agents</h2>
@@ -908,6 +909,7 @@ if ORGANIZATION:
     repositories = "; ".join(r["main"]["title"] for r in ORGANIZATION["repositories"])
     lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION_CHART),
               f"- main agents of the repositories: {repositories}",
+              f"- reporting rule: {ORGANIZATION['reporting_rule']}",
               f"- note: {ORGANIZATION['note']}"]
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]

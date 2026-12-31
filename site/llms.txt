@@ -72,15 +72,16 @@
       - Cookbook Acquisitions Editor: AI agent, sub-agent; Creates, sorts and records ideas for new cookbooks.; decides: Which ideas to recommend. It starts no book.
     - Delivery Manager: AI agent, sub-agent; Finds what is stuck across the repositories and chases it.; decides: Which blockers to chase, with its own messages. It approves nothing.
     - Surly Cookbook Author: AI agent, main agent; Writes Surly, the cookbook for Curl and Surl.; decides: Routine work on the book. Takes routine approvals from the Chief of Staff.
+      - Curl Software Engineer: AI agent, main agent; Builds Curl, the curl command-line client rewritten in C#.; decides: Routine work on the software. Approvals come from Stewart.
+      - Surl Software Engineer: AI agent, main agent; Builds Surl, the server that answers Curl.; decides: Routine work on the software. Approvals come from Stewart.
     - Snippy Cookbook Author: AI agent, main agent; Writes Snippy, the cookbook for Snip.; decides: Routine work on the book. Takes routine approvals from the Chief of Staff.
+      - Snip Software Engineer: AI agent, main agent; Builds Snip, ten file and data tools behind one command.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
     - ScOWLy Cookbook Author: AI agent, main agent; Writes ScOWLy, the cookbook for ScOWL.; decides: Routine work on the book. Takes routine approvals from the Chief of Staff.
-  - Curl Software Engineer: AI agent, main agent; Builds Curl, the curl command-line client rewritten in C#.; decides: Routine work on the software. Approvals come from Stewart.
-  - Surl Software Engineer: AI agent, main agent; Builds Surl, the server that answers Curl.; decides: Routine work on the software. Approvals come from Stewart.
-  - Snip Software Engineer: AI agent, main agent; Builds Snip, ten file and data tools behind one command.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
-  - ScOWL Software Engineer: AI agent, main agent; Builds ScOWL, answers about your data by what it means.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
-  - ScOWL-Nest Software Engineer: AI agent, main agent; Builds ScOWL-Nest, throwaway test databases for AI programming agents.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
-  - ScOWL-Wisdom Software Engineer: AI agent, main agent; Builds ScOWL-Wisdom, the ontologies for ScOWL.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+      - ScOWL Software Engineer: AI agent, main agent; Builds ScOWL, answers about your data by what it means.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+      - ScOWL-Nest Software Engineer: AI agent, main agent; Builds ScOWL-Nest, throwaway test databases for AI programming agents.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
+      - ScOWL-Wisdom Software Engineer: AI agent, main agent; Builds ScOWL-Wisdom, the ontologies for ScOWL.; decides: Routine work on the software. Takes routine approvals from the Chief of Staff.
 - main agents of the repositories: Surly Cookbook Author; Curl Software Engineer; Surl Software Engineer; Snippy Cookbook Author; Snip Software Engineer; ScOWLy Cookbook Author; ScOWL Software Engineer; ScOWL-Nest Software Engineer; ScOWL-Wisdom Software Engineer
+- reporting rule: Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31).
 - note: The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.
 
 ## Contact

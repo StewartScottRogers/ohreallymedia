@@ -399,6 +399,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
+    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31).",
     "key": [
       {
         "tag": "Person",
@@ -601,7 +602,7 @@
         "family": "Surly",
         "main": {
           "title": "Curl Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Surly Cookbook Author",
           "does": "Builds Curl, the curl command-line client rewritten in C#.",
           "decides": "Routine work on the software. Approvals come from Stewart.",
           "links": [
@@ -662,7 +663,7 @@
         "family": "Surly",
         "main": {
           "title": "Surl Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Surly Cookbook Author",
           "does": "Builds Surl, the server that answers Curl.",
           "decides": "Routine work on the software. Approvals come from Stewart.",
           "links": [
@@ -752,7 +753,7 @@
         "family": "Snippy",
         "main": {
           "title": "Snip Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Snippy Cookbook Author",
           "does": "Builds Snip, ten file and data tools behind one command.",
           "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
@@ -858,7 +859,7 @@
         "family": "ScOWLy",
         "main": {
           "title": "ScOWL Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "ScOWLy Cookbook Author",
           "does": "Builds ScOWL, answers about your data by what it means.",
           "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
@@ -879,7 +880,7 @@
         "family": "ScOWLy",
         "main": {
           "title": "ScOWL-Nest Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "ScOWLy Cookbook Author",
           "does": "Builds ScOWL-Nest, throwaway test databases for AI programming agents.",
           "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
@@ -900,7 +901,7 @@
         "family": "ScOWLy",
         "main": {
           "title": "ScOWL-Wisdom Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "ScOWLy Cookbook Author",
           "does": "Builds ScOWL-Wisdom, the ontologies for ScOWL.",
           "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
