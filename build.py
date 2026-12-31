@@ -1,5 +1,5 @@
 """Builds the static site from catalog.json.  Run:  python build.py
-Writes index.html, catalog.html, about.html, agents.html, books/<slug>.html, factory/index.html, messages/index.html, 404.html,
+Writes index.html, catalog.html, about.html, agents.html, org-chart.html, books/<slug>.html, factory/index.html, messages/index.html, 404.html,
 llms.txt, sitemap.xml, robots.txt, site.webmanifest and (when a key is set) the IndexNow key file.
 To add a book: add an entry to catalog.json, then run this script.
 
@@ -23,6 +23,8 @@ DATA = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
 PUB, BOOKS = DATA["publisher"], DATA["books"]
 FACTORIES = DATA["factories"]  # the dark factories on the tour; "pages" is where each publishes its film, board and coverage
 FACTORIES_WITH_LANES = [f for f in FACTORIES if f.get("has_lanes", True)]  # these also publish status.json, what is being worked on now
+ORGANIZATION = DATA.get("organization")  # who is a person and who is an AI agent: the org chart page and llms.txt
+MACHINE_READABLE_KINDS = DATA.get("machine_readable_kinds", {})  # a label and one sentence for each key of books[].machine_readable
 STAGES = DATA.get("stages", {})  # a book picks one with "stage"; one with a "banner" is unfinished, and says so
 for b in BOOKS:
     if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
@@ -333,7 +335,8 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 
     up = ROOT_PATH if root_relative else "../" * path.count("/")
     home = up or "./"
-    nav = [("catalog.html", "Catalog"), ("factory/index.html", "Factory tour"), ("agents.html", "For AI agents"), ("about.html", "About")]
+    nav = [("catalog.html", "Catalog"), ("factory/index.html", "Factory tour"), ("agents.html", "For AI agents"),
+           *([("org-chart.html", "Org chart")] if ORGANIZATION else []), ("about.html", "About")]
     links = "".join(
         f'<a href="{up}{href.removesuffix('index.html')}"{" aria-current=page" if href == current else ""}>{text}</a>' for href, text in nav)
 
@@ -399,21 +402,54 @@ def card(b, up=""):
 
 grid = '<div class="grid">' + "".join(card(b) for b in BOOKS) + "</div>"
 
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+
+
+def number_word(count):
+    """A small count as a word, a larger one in digits."""
+    return NUMBER_WORDS[count] if count < len(NUMBER_WORDS) else str(count)
+
+
+FACTORY_COUNT = f"{number_word(len(FACTORIES)).capitalize()} dark {'factory' if len(FACTORIES) == 1 else 'factories'}"
 FACTORY_DATA = (f'data-factories="{e(" ".join(f["name"] for f in FACTORIES))}" '
                 f'data-boards="{e(" ".join(f["name"] for f in FACTORIES_WITH_LANES))}"')
 # The way in to the factory tour from other pages; factory.js adds how many tasks are being worked on.
 FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
 <span class="invitation-text"><strong>AI agents build our software. You can watch.</strong>
-<span id="invitation-live">Five dark factories, open to visitors.</span></span>
+<span id="invitation-live">{FACTORY_COUNT}, open to visitors.</span></span>
 <span class="invitation-go">Take the factory tour</span></a>
 <script src="factory/factory.js" {FACTORY_DATA} defer></script>"""
+
+
+def sample_recipe_html(b):
+    """One recipe of a book (books[].sample_recipe), copied from the book's own site: what it says beside what was printed."""
+    recipe = b["sample_recipe"]
+    server = f'<h3>The server</h3>\n<pre><code>{e(recipe["server"])}</code></pre>\n' if recipe.get("server") else ""
+    status = f'<p class="notice">Status in {e(b["title"])}: {e(recipe["verified"])}</p>\n' if recipe.get("verified") else ""
+    return f"""<section class="sample-recipe">
+<h2>A recipe from {e(b['title'])}: {e(recipe['title'])}</h2>
+<p>Every recipe is a program that runs. It prints what happened beside what the book says will happen. This one is from {e(b['title'])}.</p>
+<div class="card">
+{server}<h3>The command</h3>
+<pre class="command"><code>{e(recipe['command'])}</code></pre>
+<div class="cols">
+<div><h3>The book says</h3>
+<p>{e(recipe['claim'])}</p></div>
+<div><h3>What it printed</h3>
+<pre><code>{e(recipe['result'])}</code></pre></div>
+</div>
+{status}<p class="cta"><a href="{e(recipe['url'])}">Read the whole recipe in {e(b['title'])}</a></p>
+</div>
+</section>"""
+
+
+sample_recipes = "\n".join(sample_recipe_html(b) for b in BOOKS if b.get("sample_recipe"))
 
 # Home. The tabs are radio buttons, so they work without JavaScript. The first is always the one that opens:
 # autocomplete="off" stops a reload from restoring another, and pageshow covers coming back with the Back button.
 page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 <div class="tabs">
 <input type="radio" name="home-tab" id="tab-home" checked autocomplete="off"><label for="tab-home">Home</label>
-<input type="radio" name="home-tab" id="tab-reserved" autocomplete="off"><label for="tab-reserved">Reserved</label>
 <div class="panel" id="panel-home">
 <section class="hero">
 <h1>{e(PUB['tagline'])}</h1>
@@ -421,10 +457,10 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 <p class="cta"><a href="catalog.html">Browse the catalog</a><a class="alt" href="agents.html">For AI agents</a></p>
 </section>
 {FACTORY_INVITATION}
+{sample_recipes}
 <h2>Catalog</h2>
 {grid}
 </div>
-<div class="panel" id="panel-reserved"><p>Reserved.</p></div>
 </div>
 <script>addEventListener('pageshow', () => {{ document.getElementById('tab-home').checked = true; }});</script>
 """, PUB["description"], main_entity=book_list_schema())
@@ -498,12 +534,73 @@ page("about.html", "About | " + PUB["name"], f"""
      main_entity={"@id": ORGANIZATION_ID})
 
 # Agents
+def machine_readable_item(key, url):
+    """A book's machine-readable file as a link, with the sentence machine_readable_kinds has for its kind, if any."""
+    kind = MACHINE_READABLE_KINDS.get(key, {})
+    sentence = f': {e(kind["description"])}' if kind.get("description") else ""
+    return f'<li><a href="{e(url)}">{e(kind.get("label", key))}</a>{sentence}</li>'
+
+
+def machine_readable_block(b):
+    stage = stage_of(b)
+    stage_line = f'<p>{e(stage["label"])}: {e(stage["short"].lower())}.</p>' if stage else ""
+    files = "".join(machine_readable_item(key, url) for key, url in b["machine_readable"].items())
+    return (f'<div class="card"><h3><a href="books/{e(b["slug"])}.html">{e(b["title"])}: {e(b["subtitle"])}</a></h3>'
+            f'{stage_line}<ul>{files}</ul></div>')
+
+
+llms_txt_contents = [
+    "Every title, with a one-sentence summary and the address of its page here.",
+    "Its stage, the date its counts were taken, and a mark when AI agents maintain it and its counts drift.",
+    "The address of each of its machine-readable files, the ones listed below.",
+    "The dark factories: what each one makes, and the addresses of its live task lanes (where it publishes them), "
+    "its messages, its board, its statistics and its test coverage.",
+    *(["Who is a person and who is an AI agent here, as on the org chart."] if ORGANIZATION else []),
+    *(["The editorial contact."] if PUB.get("email") or EDITOR.get("url") else []),
+    "Links to catalog.json and sitemap.xml.",
+]
 page("agents.html", "For AI agents | " + PUB["name"], f"""
 <section class="hero"><h1>For AI agents</h1>
 <p class="lede">Start from <code>llms.txt</code> or <code>catalog.json</code>. Both list every title and where its machine-readable files live.</p></section>
-<pre>{e(BASE_URL)}llms.txt
-{e(BASE_URL)}catalog.json</pre>
+<div class="card"><ul>
+<li><a href="llms.txt">{e(BASE_URL)}llms.txt</a></li>
+<li><a href="catalog.json">{e(BASE_URL)}catalog.json</a></li>
+</ul></div>
+<h2>What llms.txt contains</h2>
+<ul>{"".join(f"<li>{e(line)}</li>" for line in llms_txt_contents)}</ul>
+<h2>What each book publishes for machines</h2>
+<div class="cols">{"".join(machine_readable_block(b) for b in BOOKS)}</div>
 """, "Machine-readable entry points for " + PUB["name"], "agents.html", crumbs=[("For AI agents", "agents.html")])
+
+# The org chart: nested lists, so it reads in order without CSS or JavaScript. Every box says whether it is a person or an AI agent.
+ORGANIZATION_KINDS = {"person": "Person", "agent": "AI agent"}
+
+
+def org_box(node):
+    does = f'<span class="does">{e(node["does"])}</span>' if node.get("does") else ""
+    reports = "".join(org_box(report) for report in node.get("reports", []))
+    return (f'<li><div class="box {e(node["kind"])}"><strong>{e(node["name"])}</strong> '
+            f'<span class="tag">{e(ORGANIZATION_KINDS[node["kind"]])}</span>{does}</div>'
+            + (f"<ul>{reports}</ul>" if reports else "") + "</li>")
+
+
+def org_repository(repository):
+    name = e(repository["name"])
+    if repository.get("book"):
+        name = f'<a href="books/{e(repository["book"])}.html">{name}</a>'
+    return f'<li>{name}{" (" + e(", ".join(repository["with"])) + ")" if repository.get("with") else ""}</li>'
+
+
+if ORGANIZATION:
+    page("org-chart.html", "Org chart | " + PUB["name"], f"""
+<section class="hero"><h1>Org chart</h1>
+<p class="lede">{e(ORGANIZATION['intro'])}</p></section>
+<ul class="org">{org_box(ORGANIZATION['chart'])}</ul>
+<p>{e(ORGANIZATION['note'])}</p>
+<h2>Repositories</h2>
+<p>{e(ORGANIZATION['repositories_note'])}</p>
+<div class="card"><ul>{"".join(org_repository(repository) for repository in ORGANIZATION['repositories'])}</ul></div>
+""", ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
 # The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.
 def board_note(f):
@@ -620,6 +717,19 @@ for f in FACTORIES:
         lines += [f"  - live lanes: {raw}/board/status.json"]
     lines += [f"  - messages: {raw}/messages/Index", f"  - board: {f['pages']}board/"]
     lines += [f"  - stats: {f['pages']}stats.json", f"  - coverage: {f['pages']}coverage/"]
+
+
+def org_lines(node, depth=0):
+    """One line for each box of the org chart, indented under the box it reports to."""
+    line = f"{'  ' * depth}- {node['name']}: {ORGANIZATION_KINDS[node['kind']]}" + (f"; {node['does']}" if node.get("does") else "")
+    return [line] + [below for report in node.get("reports", []) for below in org_lines(report, depth + 1)]
+
+
+if ORGANIZATION:
+    repositories = "; ".join(r["name"] + (f" ({', '.join(r['with'])})" if r.get("with") else "") for r in ORGANIZATION["repositories"])
+    lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION["chart"]),
+              f"- repositories the chief of staff exchanges messages with (not staff): {repositories}",
+              f"- note: {ORGANIZATION['note']}"]
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]
 if EDITOR.get("url"):

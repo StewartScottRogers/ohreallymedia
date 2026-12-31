@@ -46,6 +46,9 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 | `pages.<file>` | `title`, `description`, `image`, `image_alt`, `noindex`, `schema` | Overrides for one page. `schema` merges extra JSON-LD into the page entity. |
 | `books[].seo` | `same_as` | Extra pages about the book (Open Library, Goodreads) added to its `sameAs` in the structured data, without showing as buttons. |
 | `books[]` | `notice`, `facts_as_of` | A short note shown under a book's facts and in `llms.txt`, and the date its counts were taken. Both optional. |
+| | `sample_recipe` | One recipe shown on the home page: `title`, `url`, `server`, `command`, `claim`, `result`, `verified` and `source`, copied character for character from the book's own site (`source`). Optional. |
+| `machine_readable_kinds.<key>` | `label`, `description` | The link text and one sentence for each kind of file in `books[].machine_readable`, shown on the "For AI agents" page. A kind without an entry shows only its link. |
+| `organization` | `intro`, `note`, `chart`, `repositories_note`, `repositories` | The org chart page (`org-chart.html`) and the Organization section of `llms.txt`. Each box of `chart` has `name`, `kind` (`person` or `agent`), `does` and `reports`. |
 | `books[].seo` | the same keys, plus `keywords`, `isbn`, `date_published` | Book page overrides. `schema` merges into the Book entity. Blank values are skipped. |
 
 ### A book that isn't finished

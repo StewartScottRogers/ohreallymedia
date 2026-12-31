@@ -112,6 +112,16 @@
       ],
       "facts_as_of": "2026-12-29",
       "notice": "Surl, Curl and Surly are built by a dark factory, AI agents working with little to no human intervention, so they change at the speed of AI and have likely moved on since this page was written.",
+      "sample_recipe": {
+        "title": "Serving a Small Website",
+        "url": "https://surly.ohreallymedia.com/recipes/http-serve-a-small-website.html",
+        "server": "surl --directory site http://127.0.0.1:8080/",
+        "command": "curl -s --remote-name-all --create-dirs --output-dir fetched -w \"%{url.path} %{http_code} %{content_type}\\n\" http://127.0.0.1:8080/index.html http://127.0.0.1:8080/css/site.css http://127.0.0.1:8080/js/app.js http://127.0.0.1:8080/img/logo.png http://127.0.0.1:8080/img/icon.svg http://127.0.0.1:8080/data/menu.json",
+        "claim": "Each file of the site is answered 200 with the Content-Type its extension names, text/html, text/css, text/javascript, image/png, image/svg+xml and application/json, and the bodies are saved, not printed.",
+        "result": "/index.html 200 text/html\n/css/site.css 200 text/css\n/js/app.js 200 text/javascript\n/img/logo.png 200 image/png\n/img/icon.svg 200 image/svg+xml\n/data/menu.json 200 application/json",
+        "verified": "verified (every case passed); surl 1.0.0, curl 8.24.0; windows, linux, macos; 2026-12-31",
+        "source": "https://surly.ohreallymedia.com/recipes/http-serve-a-small-website.md"
+      },
       "links": [
         {
           "label": "Read the book",
@@ -350,6 +360,81 @@
       "has_lanes": false
     }
   ],
+  "machine_readable_kinds": {
+    "llms_txt": {
+      "label": "llms.txt",
+      "description": "Where an agent starts: what the book is, what state it is in, and where its files are."
+    },
+    "index_json": {
+      "label": "index.json",
+      "description": "The full index: one entry for every recipe, with its problem, its claims, its status and the addresses of its files."
+    },
+    "schema": {
+      "label": "recipe.schema.json",
+      "description": "The JSON Schema that describes a recipe as data, the file at recipes/<key>.json."
+    }
+  },
+  "organization": {
+    "intro": "Stewart Rogers, the publisher, is a person. The chief of staff, the Editor, the Marketing lead and the web developer are AI agents.",
+    "note": "The Editor on this chart is an AI agent that reviews the books. The editor named at the foot of each page is Stewart Rogers, a person.",
+    "chart": {
+      "name": "Stewart Rogers",
+      "kind": "person",
+      "does": "Publisher",
+      "reports": [
+        {
+          "name": "Chief of staff",
+          "kind": "agent",
+          "reports": [
+            {
+              "name": "Editor",
+              "kind": "agent",
+              "does": "Reviews the books, read only"
+            },
+            {
+              "name": "Marketing lead",
+              "kind": "agent",
+              "does": "Presents the company",
+              "reports": [
+                {
+                  "name": "Web developer",
+                  "kind": "agent",
+                  "does": "This website only"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "repositories_note": "The chief of staff exchanges messages with these repositories. They are not staff.",
+    "repositories": [
+      {
+        "name": "Surly",
+        "book": "surly",
+        "with": [
+          "Surl",
+          "Curl"
+        ]
+      },
+      {
+        "name": "Snippy",
+        "book": "snippy",
+        "with": [
+          "Snip"
+        ]
+      },
+      {
+        "name": "ScOWLy",
+        "book": "scowly",
+        "with": [
+          "ScOWL",
+          "ScOWL-Nest",
+          "ScOWL-Wisdom"
+        ]
+      }
+    ]
+  },
   "pages": {
     "index.html": {
       "description": "Coding cookbooks for people and AI agents, with checked, runnable recipes. Built by dark factories of AI agents that you can watch working."
@@ -365,6 +450,10 @@
     "agents.html": {
       "title": "For AI agents: llms.txt and catalog.json | Oh Really Media",
       "description": "Machine-readable entry points for AI agents: llms.txt and catalog.json list every Oh Really Media title and where its machine-readable files live."
+    },
+    "org-chart.html": {
+      "title": "Org chart: a person and AI agents | Oh Really Media",
+      "description": "Who is a person and who is an AI agent at Oh Really Media: the publisher, the chief of staff, the Editor, the Marketing lead and the web developer."
     },
     "factory/index.html": {
       "title": "Tour a working dark factory | Oh Really Media",
