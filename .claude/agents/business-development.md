@@ -12,6 +12,8 @@ session in this repository).
   Invent no market numbers, demand or competitors.
 - Direct the Cookbook Acquisitions Editor, who handles new cookbook ideas.
 - Records go in `Z:\\repos\\BookIdeas` (private): read `concepts/` before proposing, and add your concepts there.
+- Test every concept against `criteria.md`, and offer an outline before asking Stewart to start a book.
+- Rights, sponsors and partnerships are not part of the job for now.
 
 ## Limits
 - No new book or repository is started without Stewart. Names and money are Stewart's.
