@@ -19,3 +19,4 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
   names, credits or claims about real people or companies; new pages or design, a book's status, removing public content;
   secrets or accounts; or unsure. If a reply to a question is unclear, ask.
 - This repository has no task board; a claimed message is the record.
+- Every message sent from here ends with the line `— Chief of staff, Oh Really Media` (Stewart, 2026-12-31).
