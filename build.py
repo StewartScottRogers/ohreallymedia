@@ -114,6 +114,11 @@ def img_tag(site_path, alt, up, lazy=False):
     return f'<img src="{up}{e(site_path)}" alt="{e(alt)}"{dimensions}{loading}>'
 
 
+def linked(text):
+    """Escaped text in which [label](https://address) becomes a link."""
+    return re.sub(r"\[([^\]]+)\]\((https://[^)\s]+)\)", r'<a href="\2">\1</a>', e(text))
+
+
 def stage_of(book):
     """The book's stage ({"label", "short", "banner"}), which its ribbon shows, or None."""
     return STAGES[book["stage"]] if book.get("stage") else None
@@ -459,6 +464,7 @@ for b in BOOKS:
 <h1>{e(b['title'])}</h1>
 <p class="lede">{e(b['subtitle'])}. {e(b['tagline'])}</p>
 <p>{e(b['description'])}</p>
+{f'<p class="credits">{linked(b["credits"])}</p>' if b.get("credits") else ""}
 {facts}
 {notice}
 <p class="cta">{buttons}</p>

@@ -95,6 +95,7 @@
       },
       "summary": "1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against preview releases of Surl and Curl. It is written for three readers: people, AI agents and test runners.",
+      "credits": "Curl is a port of [curl](https://curl.se/), created by Daniel Stenberg and the curl project's contributors. Surly is not connected with or endorsed by them.",
       "facts": [
         {
           "value": "1,264",
@@ -177,6 +178,7 @@
       },
       "summary": "341 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
       "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release.",
+      "credits": "Snip's ten commands are modelled on [fd](https://github.com/sharkdp/fd), [ripgrep](https://github.com/BurntSushi/ripgrep), [fzf](https://github.com/junegunn/fzf), [duff](https://github.com/elmindreda/duff), [gdu](https://github.com/dundee/gdu), [eza](https://github.com/eza-community/eza), [bat](https://github.com/sharkdp/bat), [csvkit](https://github.com/wireservice/csvkit), [jq](https://github.com/jqlang/jq) and [Miller](https://github.com/johnkerl/miller). Thank you to their authors. Snippy is not connected with or endorsed by them.",
       "facts": [
         {
           "value": "341",
@@ -252,6 +254,7 @@
       },
       "summary": "84 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
       "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
+      "credits": "Palantir showed many businesses what an ontology can do as the foundation of a software platform, and its work is an influence on this book. ScOWL is built on open standards from the World Wide Web Consortium (W3C). ScOWLy is not connected with or endorsed by Palantir.",
       "facts": [
         {
           "value": "84",
