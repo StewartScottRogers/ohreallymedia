@@ -33,6 +33,9 @@ by broadcast with the rest), whichever computer each is on.
 - Every message from the Chief of Staff ends `— Chief of Staff, Oh Really Media`. The Delivery Manager sends its own
   chasing messages, signed `— Delivery Manager, Oh Really Media`; only the Chief of Staff approves anything.
 - If a reply to a question is unclear, ask.
+- Reporting (Stewart, 2026-12-31): Surl and Curl Software Engineers report to the Surly Cookbook Author; Snip to the
+  Snippy Cookbook Author; ScOWL, ScOWL-Nest and ScOWL-Wisdom to the ScOWLy Cookbook Author; the authors to the Chief of
+  Staff. No engineer reports to Stewart.
 - Every agent has a professional title and uses it exactly: Chief of Staff, Book Quality Editor, Marketing Manager,
   Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor, Delivery Manager (Stewart, 2026-12-31).
 - Every agent, the Chief of Staff included, improves its job skills; notes are in the private repository
