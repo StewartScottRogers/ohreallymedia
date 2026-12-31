@@ -588,7 +588,12 @@ def org_repository(repository):
     name = e(repository["name"])
     if repository.get("book"):
         name = f'<a href="books/{e(repository["book"])}.html">{name}</a>'
-    return f'<li>{name}{" (" + e(", ".join(repository["with"])) + ")" if repository.get("with") else ""}</li>'
+    main = repository["main"]
+    groups = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{e(title)}</li>" for title in group["titles"])}</ul>'
+                     for group in repository.get("groups", []))
+    return (f'<div class="card"><h3>{name}</h3><p><span class="tag">Main agent</span> <strong>{e(main["title"])}</strong><br>'
+            f'{e(main["note"])}</p>'
+            + (f'<p><span class="tag">Sub-agents</span></p>{groups}' if groups else "<p>No sub-agents.</p>") + "</div>")
 
 
 if ORGANIZATION:
@@ -599,7 +604,7 @@ if ORGANIZATION:
 <p>{e(ORGANIZATION['note'])}</p>
 <h2>Repositories</h2>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
-<div class="card"><ul>{"".join(org_repository(repository) for repository in ORGANIZATION['repositories'])}</ul></div>
+{"".join(org_repository(repository) for repository in ORGANIZATION['repositories'])}
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
 # The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.
@@ -726,9 +731,9 @@ def org_lines(node, depth=0):
 
 
 if ORGANIZATION:
-    repositories = "; ".join(r["name"] + (f" ({', '.join(r['with'])})" if r.get("with") else "") for r in ORGANIZATION["repositories"])
+    repositories = "; ".join(r["main"]["title"] for r in ORGANIZATION["repositories"])
     lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION["chart"]),
-              f"- repositories the chief of staff exchanges messages with (not staff): {repositories}",
+              f"- main agents of the repositories: {repositories}",
               f"- note: {ORGANIZATION['note']}"]
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]

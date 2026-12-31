@@ -419,31 +419,233 @@
         }
       ]
     },
-    "repositories_note": "The Chief of Staff exchanges messages with these repositories. They are not staff.",
+    "repositories_note": "Each repository has a main agent, the session that runs it, and may start sub-agents for single tasks. Sub-agents run only when needed. All are AI agents.",
     "repositories": [
       {
         "name": "Surly",
         "book": "surly",
-        "with": [
-          "Surl",
-          "Curl"
+        "main": {
+          "title": "Surly Cookbook Author",
+          "note": "Reports to the Chief of Staff."
+        },
+        "groups": [
+          {
+            "label": "Factory lanes",
+            "titles": [
+              "Surly Lane Author",
+              "Surly Lane Reviewer",
+              "Surly Lane Verifier",
+              "Surly Lane Planner",
+              "Surly Factory Mechanic"
+            ]
+          },
+          {
+            "label": "Testing",
+            "titles": [
+              "Surly Fitness Reviewer"
+            ]
+          }
         ]
       },
       {
         "name": "Snippy",
         "book": "snippy",
-        "with": [
-          "Snip"
+        "main": {
+          "title": "Snippy Cookbook Author",
+          "note": "Reports to the Chief of Staff."
+        },
+        "groups": [
+          {
+            "label": "Factory lanes",
+            "titles": [
+              "Snippy Lane Author",
+              "Snippy Lane Reviewer",
+              "Snippy Lane Verifier",
+              "Snippy Lane Planner",
+              "Snippy Factory Mechanic"
+            ]
+          }
         ]
       },
       {
         "name": "ScOWLy",
         "book": "scowly",
-        "with": [
-          "ScOWL",
-          "ScOWL-Nest",
-          "ScOWL-Wisdom"
+        "main": {
+          "title": "ScOWLy Cookbook Author",
+          "note": "Reports to the Chief of Staff."
+        },
+        "groups": [
+          {
+            "label": "Helpers",
+            "titles": [
+              "ScOWLy Writer",
+              "ScOWLy Reviewer"
+            ]
+          },
+          {
+            "label": "Factory lanes",
+            "titles": [
+              "ScOWLy Lane Author",
+              "ScOWLy Lane Reviewer",
+              "ScOWLy Lane Verifier",
+              "ScOWLy Lane Planner",
+              "ScOWLy Factory Mechanic"
+            ]
+          }
         ]
+      },
+      {
+        "name": "Surl",
+        "main": {
+          "title": "Surl Software Engineer",
+          "note": "Reports to Stewart Rogers."
+        },
+        "groups": [
+          {
+            "label": "Helpers",
+            "titles": [
+              "Surl Lane Software Engineer",
+              "Surl Protocol Architect",
+              "Surl Protocol Implementer",
+              "Surl Test Writer",
+              "Surl Build Fixer",
+              "Surl Code Reviewer",
+              "Surl Conformance Auditor",
+              "Surl Coverage Auditor",
+              "Surl Documentation Aligner",
+              "Surl Task Planner",
+              "Surl GitHub Operator",
+              "Surl Showcase Publisher"
+            ]
+          },
+          {
+            "label": "Audit office",
+            "titles": [
+              "Surl Conformance Audit Officer",
+              "Surl Process Audit Officer",
+              "Surl Quality Audit Officer",
+              "Surl Security Audit Officer",
+              "Surl Truthfulness Audit Officer",
+              "Surl Audit Seeder"
+            ]
+          },
+          {
+            "label": "Gap office",
+            "titles": [
+              "Surl Behaviour Gap Analyst",
+              "Surl Protocols Gap Analyst"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Curl",
+        "main": {
+          "title": "Curl Software Engineer",
+          "note": "Curl has not replied yet; its helpers are listed from its files."
+        },
+        "groups": [
+          {
+            "label": "Helpers",
+            "titles": [
+              "Curl Documentation Aligner",
+              "Curl Conformance Audit Officer",
+              "Curl Process Audit Officer",
+              "Curl Quality Audit Officer",
+              "Curl Security Audit Officer",
+              "Curl Audit Seeder",
+              "Curl Truthfulness Audit Officer",
+              "Curl Build Fixer",
+              "Curl Code Reviewer",
+              "Curl Conformance Auditor",
+              "Curl Coverage Auditor",
+              "Curl Behaviour Gap Analyst",
+              "Curl Environment Gap Analyst",
+              "Curl Exitcodes Gap Analyst",
+              "Curl Features Gap Analyst",
+              "Curl Options Gap Analyst",
+              "Curl Protocols Gap Analyst",
+              "Curl Writeout Gap Analyst",
+              "Curl GitHub Operator",
+              "Curl Protocol Architect",
+              "Curl Protocol Implementer",
+              "Curl Showcase Publisher",
+              "Curl Task Planner",
+              "Curl Test Writer"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Snip",
+        "main": {
+          "title": "Snip Software Engineer",
+          "note": "Reports to Stewart Rogers."
+        },
+        "groups": [
+          {
+            "label": "Helpers",
+            "titles": [
+              "Snip Lane Software Engineer",
+              "Snip Port Architect",
+              "Snip Port Implementer",
+              "Snip Test Writer",
+              "Snip Build Fixer",
+              "Snip Code Reviewer",
+              "Snip Conformance Auditor",
+              "Snip Coverage Auditor",
+              "Snip Documentation Aligner",
+              "Snip Task Planner",
+              "Snip GitHub Operator",
+              "Snip Showcase Publisher"
+            ]
+          },
+          {
+            "label": "Audit office",
+            "titles": [
+              "Snip Conformance Audit Officer",
+              "Snip Process Audit Officer",
+              "Snip Quality Audit Officer",
+              "Snip Security Audit Officer",
+              "Snip Truthfulness Audit Officer",
+              "Snip Audit Seeder"
+            ]
+          },
+          {
+            "label": "Gap office",
+            "titles": [
+              "Snip Behaviour Gap Analyst",
+              "Snip Environment Gap Analyst",
+              "Snip Exit Codes Gap Analyst",
+              "Snip Features Gap Analyst",
+              "Snip Options Gap Analyst"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ScOWL",
+        "main": {
+          "title": "ScOWL Software Engineer",
+          "note": "Reports to Stewart Rogers."
+        },
+        "groups": []
+      },
+      {
+        "name": "ScOWL-Nest",
+        "main": {
+          "title": "ScOWL-Nest Software Engineer",
+          "note": "Reports to Stewart Rogers."
+        },
+        "groups": []
+      },
+      {
+        "name": "ScOWL-Wisdom",
+        "main": {
+          "title": "ScOWL-Wisdom Software Engineer",
+          "note": "Reports to Stewart Rogers."
+        },
+        "groups": []
       }
     ]
   },
