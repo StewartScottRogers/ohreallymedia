@@ -646,13 +646,76 @@ if ORGANIZATION:
 {"".join(org_repository(repository) for repository in ORGANIZATION['repositories'])}
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
-# Cookbook ideas: short summaries only. The records, with reasons, are private.
+# Cookbook ideas: the few that were reviewed, then the whole idea bank. tools/copy_ideas.py writes ideas.json; ideas.js
+# ranks, searches and filters it in the browser. Without the script the page keeps its text, the reviewed ideas and the categories.
+IDEAS_FILE = ROOT / "ideas.json"
+IDEA_BANK = json.loads(IDEAS_FILE.read_text(encoding="utf-8")) if IDEAS_FILE.exists() else None
+
+
+def idea_score(idea, factors):
+    """Viability, 0 to 100: each 1-to-5 score becomes 0 to 1 and takes its factor's share. ideas.js does the same sum."""
+    return int(sum(f["weight"] * (idea[f["key"]] - 1) for f in factors) * 100 / (4 * sum(f["weight"] for f in factors)) + 0.5)
+
+
+def idea_tile(label, ideas, factors):
+    ranked = sorted(ideas, key=lambda idea: (-idea_score(idea, factors), idea["title"]))
+    high = sum(idea_score(idea, factors) >= 70 for idea in ideas)
+    return (f'<div class="tile"><b>{e(label)}</b><span>{len(ideas):,} ideas, {high} score 70 or more</span>'
+            f'<span class="best">Best: {e(ranked[0]["title"])}</span></div>')
+
+
 if DATA.get("cookbook_ideas"):
+    reviewed = DATA["cookbook_ideas"]
+    reviewed_cards = "".join(f'<div class="card"><h3>{e(i["book"])}</h3><p><span class="tag">{e(i["stage"])}</span></p><p>{e(i["software"])}</p></div>'
+                             for i in reviewed)
     ideas_intro = "Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised."
+    bank_html = bank_button = ""
+    if IDEA_BANK:
+        ideas, factors = IDEA_BANK["ideas"], IDEA_BANK["factors"]
+        checked = sum(idea["checked"] for idea in ideas)
+        ideas_intro = (f"{len(ideas):,} ideas for cookbooks in {number_word(len(IDEA_BANK['categories']))} categories, ranked by an AI's judgement. "
+                       "Each starts with an open-source project of our own. None is started or promised.")
+        tiles = idea_tile("Everything", ideas, factors) + "".join(
+            idea_tile(c["label"], [idea for idea in ideas if idea["category"] == c["key"]], factors) for c in IDEA_BANK["categories"])
+        factor_rows = "".join(
+            f'<div class="factor-row" data-factor="{e(f["key"])}"><div><b>{e(f["label"])}</b> <span class="weight">weight {f["weight"]}</span></div>'
+            f'<p>1: {e(f["low"])}. 3: {e(f["middle"])}. 5: {e(f["high"])}.</p></div>' for f in factors)
+        bank_button = f'\n<p class="cta"><a href="#bank">Browse all {len(ideas):,} ideas</a></p>'
+        bank_html = f"""
+<h2 id="bank">The idea bank: {len(ideas):,} ideas</h2>
+<div class="card how">
+<h3>How the scores were reached</h3>
+<p>An AI agent wrote these ideas and gave each one a score from 1 to 5 on {number_word(len(factors))} factors. <strong>The scores are an AI's judgements, not market data.</strong>
+Only the {checked} ideas marked <span class="chip">checked</span> had their rival or their original looked up on the web, and only briefly.
+Everything else comes from the AI's own knowledge and is unverified, the licences included.</p>
+<p>Viability, from 0 to 100, is the weighted total: each score becomes 0 (for a 1) to 1 (for a 5), is multiplied by its factor's weight, and the results are added up. Open an idea to see its sum.</p>
+<details><summary>The {number_word(len(factors))} factors, and what a 1, a 3 and a 5 mean</summary>
+<p id="weights-note" hidden>Move a slider to change how much a factor counts. The ranking follows at once, on this page only.
+<button type="button" id="weights-reset">Reset the weights</button></p>
+<div id="factors">{factor_rows}</div></details>
+</div>
+<div class="tiles" id="tiles">{tiles}</div>
+<noscript><p class="notice">Searching and opening the ideas needs JavaScript. The ideas are also in <a href="ideas.json">ideas.json</a>.</p></noscript>
+<div id="finder" hidden>
+<div class="toolbar"><label class="visually-hidden" for="idea-search">Search the ideas</label>
+<input id="idea-search" type="search" placeholder="Search: postgres, port, parser..." autocomplete="off">
+<label>Kind <select id="idea-kind"><option value="">New and ports</option><option value="new">New software</option><option value="port">Ports</option></select></label>
+<label><input type="checkbox" id="idea-checked"> Checked only</label>
+<label><input type="checkbox" id="idea-quick"> Quick to build</label>
+<button type="button" id="idea-clear">Clear</button></div>
+<p id="idea-count" role="status"></p>
+<ol id="idea-list"></ol>
+<p><button type="button" id="idea-more">Show 50 more</button></p>
+</div>
+<p id="idea-problem" class="notice" hidden>The ideas could not be loaded. Try again later, or read <a href="ideas.json">ideas.json</a>.</p>
+<script src="ideas.js" defer></script>"""
     page("ideas.html", "Cookbook ideas | " + PUB["name"], f"""
+<link rel="stylesheet" href="ideas.css">
 <section class="hero"><h1>Cookbook ideas</h1>
-<p class="lede">{e(ideas_intro)}</p></section>
-<div class="cols ideas">{"".join(f'<div class="card"><h3>{e(i["book"])}</h3><p><span class="tag">{e(i["stage"])}</span></p><p>{e(i["software"])}</p></div>' for i in DATA["cookbook_ideas"])}</div>
+<p class="lede">{e(ideas_intro)}</p>{bank_button}</section>
+<h2 class="first">Reviewed so far</h2>
+<p>These {number_word(len(reviewed))} have been looked at more closely than the rest.</p>
+<div class="cols ideas">{reviewed_cards}</div>{bank_html}
 """, ideas_intro, "ideas.html", crumbs=[("Cookbook ideas", "ideas.html")])
 
 # The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.

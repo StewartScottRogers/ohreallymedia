@@ -1,0 +1,79 @@
+/* The ideas page: the idea bank under the reviewed ideas. Layout only; colours and fonts come from theme.css. */
+h2.first { margin-top: 8px; }
+.how { margin: 0 0 24px; font: 16px/1.5 var(--font-heading); }
+.how p { margin: 0 0 12px; max-width: 52em; }
+.how summary { cursor: pointer; font-weight: 700; }
+.how details[open] summary { margin-bottom: 12px; }
+.chip { display: inline-block; border: 1px solid var(--muted); border-radius: 3px; padding: 1px 6px; font: 600 12px/1.4 var(--font-heading);
+        color: var(--muted); white-space: nowrap; vertical-align: 1px; }
+.chip.checked { border-color: var(--ink); color: var(--ink); }
+
+/* The factors: what each score means and, with ideas.js, a slider for its weight */
+.factor-row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--rule); }
+.factor-row p { margin: 0; color: var(--muted); }
+.factor-row .weight { color: var(--muted); white-space: nowrap; }
+.factor-row input[type=range] { display: block; width: 100%; max-width: 15em; margin: 6px 0 0; accent-color: var(--accent); }
+@media (max-width: 640px) { .factor-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* Buttons and fields on this page */
+.how button, .toolbar button, #idea-more { cursor: pointer; font: 700 14px/1 var(--font-heading); color: var(--ink); background: transparent;
+        border: 2px solid var(--ink); border-radius: var(--radius); padding: 8px 12px; }
+.how button:hover, .toolbar button:hover, #idea-more:hover { background: var(--ink); color: var(--sand); }
+#idea-more { font-size: 16px; padding: 12px 18px; }
+:is(.how, .toolbar, .tiles, #idea-list, #finder) :is(button, input, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Category tiles: plain boxes without ideas.js, buttons with it */
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr)); gap: 12px; margin: 0 0 20px; }
+.tile { display: flex; flex-direction: column; justify-content: flex-start; width: 100%; text-align: left; background: var(--paper); color: var(--ink); border: 0; border-top: 4px solid var(--rule);
+        border-radius: 0; padding: 12px 14px; font: 14px/1.35 var(--font-heading); }
+button.tile { cursor: pointer; }
+button.tile:hover { border-top-color: var(--muted); }
+.tile[aria-pressed=true] { border-top-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.tile b { display: block; font-size: 17px; margin-bottom: 2px; }
+.tile span { display: block; color: var(--muted); }
+.tile .best { margin-top: 4px; }
+@media (max-width: 560px) { .tiles { grid-template-columns: 1fr 1fr; gap: 8px; } .tile { padding: 10px; } .tile b { font-size: 15px; } .tile .best { display: none; } }
+
+/* Search and filters */
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; font: 15px/1.2 var(--font-heading); }
+.toolbar input[type=search] { flex: 1 1 240px; min-width: 0; font: 16px/1.2 var(--font-heading); padding: 10px 12px; color: var(--ink); background: var(--paper);
+        border: 2px solid var(--ink); border-radius: var(--radius); }
+.toolbar select { font: 15px/1.2 var(--font-heading); padding: 8px; color: var(--ink); background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); }
+.toolbar input[type=checkbox] { accent-color: var(--accent); width: 16px; height: 16px; vertical-align: -2px; }
+#idea-count { font: 600 15px/1.3 var(--font-heading); color: var(--muted); margin: 14px 0 6px; }
+
+/* The ranked list. Each idea is a button that opens its score sum. */
+#idea-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+#idea-list > li { border-bottom: 1px solid var(--rule); }
+.idea-head { display: grid; grid-template-columns: 3.2em 2.6em minmax(0, 1fr) 1em; gap: 0 12px; align-items: start; width: 100%; text-align: left; cursor: pointer;
+        background: transparent; color: var(--ink); border: 0; padding: 12px 4px; font: 15px/1.4 var(--font-heading); }
+.idea-head:hover, li.open > .idea-head { background: var(--paper); }
+.idea-head .rank { color: var(--muted); font-weight: 600; padding-top: 5px; white-space: nowrap; }
+.idea-head .score { background: var(--ink); color: var(--sand); font: 800 18px/1 var(--font-heading); text-align: center; padding: 7px 0; border-radius: var(--radius); }
+.idea-head .name { display: block; font: 700 18px/1.25 var(--font-heading); margin-bottom: 3px; }
+.idea-head .software { display: block; color: var(--muted); }
+.idea-head .chips { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 6px; }
+.idea-head .turn { color: var(--muted); font-weight: 700; padding-top: 4px; }
+.idea-more { padding: 4px 4px 18px calc(5.8em + 28px); background: var(--paper); font: 15px/1.5 var(--font-heading); }
+.idea-more h4 { font: 700 15px/1.3 var(--font-heading); margin: 0 0 8px; }
+.sum { display: grid; grid-template-columns: minmax(0, 13em) 3.6em 4em minmax(60px, 10em); gap: 6px 12px; align-items: center; max-width: 36em; }
+.sum .points, .sum .of { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sum .of { color: var(--muted); }
+.sum .total { font-weight: 700; border-top: 1px solid var(--rule); padding-top: 6px; }
+.sum .total + .points { font-weight: 700; border-top: 1px solid var(--rule); padding-top: 6px; }
+.meter { height: 10px; background: var(--rule); border-radius: 5px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--accent); }
+.idea-more dl { margin: 16px 0 0; max-width: 46em; }
+.idea-more dt { font-weight: 700; margin-top: 10px; }
+.idea-more dd { margin: 0; overflow-wrap: anywhere; }
+.idea-more .caution { color: var(--muted); margin: 14px 0 0; max-width: 46em; }
+@media (max-width: 640px) {
+  .idea-head { grid-template-columns: 2.4em minmax(0, 1fr) 1em; grid-template-rows: auto 1fr; gap: 0 10px; }
+  .idea-head .rank { grid-column: 1; grid-row: 2; padding-top: 4px; font-size: 13px; text-align: center; }
+  .idea-head .score { grid-column: 1; grid-row: 1; font-size: 16px; }
+  .idea-head .text { grid-column: 2; grid-row: 1 / 3; }
+  .idea-head .turn { grid-column: 3; grid-row: 1; }
+  .idea-more { padding-left: 4px; }
+  .sum { grid-template-columns: minmax(0, 1fr) 3.6em 3.6em; }
+  .sum .meter { grid-column: 1 / 4; margin-bottom: 6px; }
+}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cookbook ideas | Oh Really Media</title>
-<meta name="description" content="Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised.">
+<meta name="description" content="1,200 ideas for cookbooks in ten categories, ranked by an AI&#x27;s judgement. Each starts with an open-source project of our own. None is started or promised.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://www.ohreallymedia.com/ideas.html">
 <meta name="google-site-verification" content="vtWLem4JG4mBi0NRA3YSlTGMWrUYi_hDRoWxpEK7xpM">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Oh Really Media">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Cookbook ideas | Oh Really Media">
-<meta property="og:description" content="Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised.">
+<meta property="og:description" content="1,200 ideas for cookbooks in ten categories, ranked by an AI&#x27;s judgement. Each starts with an open-source project of our own. None is started or promised.">
 <meta property="og:url" content="https://www.ohreallymedia.com/ideas.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://www.ohreallymedia.com/assets/social/home.png">
@@ -25,7 +25,7 @@
 <meta property="og:image:alt" content="Oh Really Media: coding cookbooks for people and AI agents">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Cookbook ideas | Oh Really Media">
-<meta name="twitter:description" content="Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised.">
+<meta name="twitter:description" content="1,200 ideas for cookbooks in ten categories, ranked by an AI&#x27;s judgement. Each starts with an open-source project of our own. None is started or promised.">
 <meta name="twitter:image" content="https://www.ohreallymedia.com/assets/social/home.png">
 <meta name="twitter:image:alt" content="Oh Really Media: coding cookbooks for people and AI agents">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -100,7 +100,7 @@
    "@id": "https://www.ohreallymedia.com/ideas.html#webpage",
    "url": "https://www.ohreallymedia.com/ideas.html",
    "name": "Cookbook ideas | Oh Really Media",
-   "description": "Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised.",
+   "description": "1,200 ideas for cookbooks in ten categories, ranked by an AI's judgement. Each starts with an open-source project of our own. None is started or promised.",
    "isPartOf": {
     "@id": "https://www.ohreallymedia.com/#website"
    },
@@ -142,9 +142,40 @@
 <nav class="bar"><div class="wrap"><a class="brand" href="./">Oh Really Media</a><a href="catalog.html">Catalog</a><a href="ideas.html" aria-current=page>Book ideas</a><a href="factory/">Factory tour</a><a href="agents.html">For AI agents</a><a href="org-chart.html">Org chart</a><a href="about.html">About</a></div></nav>
 <main class="wrap">
 
+<link rel="stylesheet" href="ideas.css">
 <section class="hero"><h1>Cookbook ideas</h1>
-<p class="lede">Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised.</p></section>
+<p class="lede">1,200 ideas for cookbooks in ten categories, ranked by an AI&#x27;s judgement. Each starts with an open-source project of our own. None is started or promised.</p>
+<p class="cta"><a href="#bank">Browse all 1,200 ideas</a></p></section>
+<h2 class="first">Reviewed so far</h2>
+<p>These four have been looked at more closely than the rest.</p>
 <div class="cols ideas"><div class="card"><h3>Proving that a rewrite behaves like the original</h3><p><span class="tag">Recommended first</span></p><p>A new side-by-side runner that runs the old and the new program and reports the differences.</p></div><div class="card"><h3>Concurrency bugs, made to happen and fixed</h3><p><span class="tag">Being considered</span></p><p>A port of PostgreSQL’s isolation tester that steps several database sessions through a bug.</p></div><div class="card"><h3>Repairing and preventing garbled text</h3><p><span class="tag">Being considered</span></p><p>A .NET port of ftfy, which repairs text decoded the wrong way.</p></div><div class="card"><h3>Running coding agents in lanes</h3><p><span class="tag">Being considered</span></p><p>A new task board for unattended coding agents, from our own factory scripts.</p></div></div>
+<h2 id="bank">The idea bank: 1,200 ideas</h2>
+<div class="card how">
+<h3>How the scores were reached</h3>
+<p>An AI agent wrote these ideas and gave each one a score from 1 to 5 on six factors. <strong>The scores are an AI's judgements, not market data.</strong>
+Only the 80 ideas marked <span class="chip">checked</span> had their rival or their original looked up on the web, and only briefly.
+Everything else comes from the AI's own knowledge and is unverified, the licences included.</p>
+<p>Viability, from 0 to 100, is the weighted total: each score becomes 0 (for a 1) to 1 (for a 5), is multiplied by its factor's weight, and the results are added up. Open an idea to see its sum.</p>
+<details><summary>The six factors, and what a 1, a 3 and a 5 mean</summary>
+<p id="weights-note" hidden>Move a slider to change how much a factor counts. The ranking follows at once, on this page only.
+<button type="button" id="weights-reset">Reset the weights</button></p>
+<div id="factors"><div class="factor-row" data-factor="demand"><div><b>Demand</b> <span class="weight">weight 25</span></div><p>1: a few specialists. 3: a common job in one community. 5: a painful, weekly job for very many developers.</p></div><div class="factor-row" data-factor="gap"><div><b>Gap in the market</b> <span class="weight">weight 25</span></div><p>1: good tools and books already exist. 3: partial answers exist. 5: no good tool and no good book known.</p></div><div class="factor-row" data-factor="checkable"><div><b>Can be checked</b> <span class="weight">weight 15</span></div><p>1: claims depend on opinion, timing or paid services. 3: most recipes can be run. 5: every recipe runs offline and gives the same answer.</p></div><div class="factor-row" data-factor="fit"><div><b>Fits what we have</b> <span class="weight">weight 10</span></div><p>1: unrelated to what we have built. 3: related. 5: builds directly on our software or our factories.</p></div><div class="factor-row" data-factor="ease"><div><b>Ease of building</b> <span class="weight">weight 10</span></div><p>1: years. 3: a few months of agent work. 5: a few weeks.</p></div><div class="factor-row" data-factor="durability"><div><b>Stays useful</b> <span class="weight">weight 15</span></div><p>1: stale within a year. 3: some upkeep. 5: still right in ten years.</p></div></div></details>
+</div>
+<div class="tiles" id="tiles"><div class="tile"><b>Everything</b><span>1,200 ideas, 282 score 70 or more</span><span class="best">Best: The Least Privilege Database Cookbook</span></div><div class="tile"><b>Databases and SQL</b><span>120 ideas, 13 score 70 or more</span><span class="best">Best: The Wrong Answer Cookbook</span></div><div class="tile"><b>Testing and quality</b><span>120 ideas, 33 score 70 or more</span><span class="best">Best: Old Data, New Code</span></div><div class="tile"><b>AI agents</b><span>120 ideas, 28 score 70 or more</span><span class="best">Best: Tool Calls That Hold Up</span></div><div class="tile"><b>Networking and web</b><span>120 ideas, 27 score 70 or more</span><span class="best">Best: Timeouts, All of Them</span></div><div class="tile"><b>Command line</b><span>120 ideas, 14 score 70 or more</span><span class="best">Best: CSV Files From the Real World</span></div><div class="tile"><b>Parsers and formats</b><span>120 ideas, 40 score 70 or more</span><span class="best">Best: Command Lines Are a Format Too</span></div><div class="tile"><b>Security and reliability</b><span>120 ideas, 49 score 70 or more</span><span class="best">Best: The Least Privilege Database Cookbook</span></div><div class="tile"><b>Build and DevOps</b><span>120 ideas, 38 score 70 or more</span><span class="best">Best: Bisect Anything</span></div><div class="tile"><b>.NET ports</b><span>120 ideas, 24 score 70 or more</span><span class="best">Best: Anonymise Production</span></div><div class="tile"><b>Frontier</b><span>120 ideas, 16 score 70 or more</span><span class="best">Best: The Cache Invalidation Cookbook</span></div></div>
+<noscript><p class="notice">Searching and opening the ideas needs JavaScript. The ideas are also in <a href="ideas.json">ideas.json</a>.</p></noscript>
+<div id="finder" hidden>
+<div class="toolbar"><label class="visually-hidden" for="idea-search">Search the ideas</label>
+<input id="idea-search" type="search" placeholder="Search: postgres, port, parser..." autocomplete="off">
+<label>Kind <select id="idea-kind"><option value="">New and ports</option><option value="new">New software</option><option value="port">Ports</option></select></label>
+<label><input type="checkbox" id="idea-checked"> Checked only</label>
+<label><input type="checkbox" id="idea-quick"> Quick to build</label>
+<button type="button" id="idea-clear">Clear</button></div>
+<p id="idea-count" role="status"></p>
+<ol id="idea-list"></ol>
+<p><button type="button" id="idea-more">Show 50 more</button></p>
+</div>
+<p id="idea-problem" class="notice" hidden>The ideas could not be loaded. Try again later, or read <a href="ideas.json">ideas.json</a>.</p>
+<script src="ideas.js" defer></script>
 
 </main>
 <footer><div class="wrap">Copyright (c) 2026 Stewart Rogers. Book text is under <a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a>; example code under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. Published by Oh Really Media. Contact: <a href="mailto:editor@ohreallymedia.com">editor@ohreallymedia.com</a> · Editor: <a href="https://www.linkedin.com/in/stewartscottrogers/" rel="author">Stewart Rogers on LinkedIn</a>.</div></footer>

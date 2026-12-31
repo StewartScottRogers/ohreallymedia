@@ -19,6 +19,10 @@ Design note: the layout uses generic web patterns only. No third-party logos, na
 
 The visitors' way in to the dark factories: the tasks being worked on now, the test results, the latest messages, the films and the books. `build.py` writes the page from `factories` in `site/catalog.json`. `site/factory/factory.js` reads the live parts in the browser, from files each factory already publishes: `status.json` on its `board` branch, `Index` on its `messages` branch, and `stats.json` and `coverage/` on its GitHub Pages site. New numbers need no deploy. When one of them cannot be read, the page keeps its text and links. A factory that publishes no `status.json` has `"has_lanes": false`: the tour links its board but shows no live rows. `account` names the README heading that tells how it works. The home and About pages show the number of tasks being worked on.
 
+### Cookbook ideas
+
+`ideas.html` shows the reviewed ideas (`cookbook_ideas` in `site/catalog.json`) and, under them, the idea bank in `site/ideas.json`. `python tools/copy_ideas.py <folder with the bank's *.jsonl files>` writes that file from the private bank, copying only each idea's own fields; then run `python build.py`. The build needs only `site/ideas.json`. `site/ideas.js` ranks, searches and filters in the browser, and writes every value as text.
+
 ## SEO
 
 `build.py` generates all of it from `site/catalog.json`. Edit the JSON, run `python build.py`, and read any `SEO warning:` lines it prints (title or description length, missing alt text, missing images, duplicates).
