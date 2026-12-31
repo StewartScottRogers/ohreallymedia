@@ -399,7 +399,19 @@
                 {
                   "name": "Web Developer",
                   "kind": "agent",
-                  "does": "This website only"
+                  "does": "This website only",
+                  "links": [
+                    {
+                      "label": "Changes to this website",
+                      "url": "https://github.com/StewartScottRogers/ohreallymedia/commits/main"
+                    }
+                  ]
+                }
+              ],
+              "links": [
+                {
+                  "label": "Home page",
+                  "url": "index.html"
                 }
               ]
             },
@@ -415,6 +427,12 @@
                 }
               ]
             }
+          ],
+          "links": [
+            {
+              "label": "Messages between repositories",
+              "url": "messages/"
+            }
           ]
         }
       ]
@@ -426,7 +444,17 @@
         "book": "surly",
         "main": {
           "title": "Surly Cookbook Author",
-          "note": "Reports to the Chief of Staff."
+          "note": "Reports to the Chief of Staff.",
+          "links": [
+            {
+              "label": "Read the book",
+              "url": "https://surly.ohreallymedia.com/"
+            },
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Surly"
+            }
+          ]
         },
         "groups": [
           {
@@ -452,7 +480,17 @@
         "book": "snippy",
         "main": {
           "title": "Snippy Cookbook Author",
-          "note": "Reports to the Chief of Staff."
+          "note": "Reports to the Chief of Staff.",
+          "links": [
+            {
+              "label": "Read the book",
+              "url": "https://snippy.ohreallymedia.com/"
+            },
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Snippy"
+            }
+          ]
         },
         "groups": [
           {
@@ -472,7 +510,17 @@
         "book": "scowly",
         "main": {
           "title": "ScOWLy Cookbook Author",
-          "note": "Reports to the Chief of Staff."
+          "note": "Reports to the Chief of Staff.",
+          "links": [
+            {
+              "label": "Read the book",
+              "url": "https://scowly.ohreallymedia.com/"
+            },
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/ScOWLy"
+            }
+          ]
         },
         "groups": [
           {
@@ -498,7 +546,17 @@
         "name": "Surl",
         "main": {
           "title": "Surl Software Engineer",
-          "note": "Reports to Stewart Rogers."
+          "note": "Reports to Stewart Rogers.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Surl"
+            },
+            {
+              "label": "Task board",
+              "url": "https://stewartscottrogers.github.io/Surl/board/"
+            }
+          ]
         },
         "groups": [
           {
@@ -542,7 +600,17 @@
         "name": "Curl",
         "main": {
           "title": "Curl Software Engineer",
-          "note": "Curl has not replied yet; its helpers are listed from its files."
+          "note": "Curl has not replied yet; its helpers are listed from its files.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Curl"
+            },
+            {
+              "label": "Task board",
+              "url": "https://stewartscottrogers.github.io/Curl/board/"
+            }
+          ]
         },
         "groups": [
           {
@@ -580,7 +648,17 @@
         "name": "Snip",
         "main": {
           "title": "Snip Software Engineer",
-          "note": "Reports to Stewart Rogers."
+          "note": "Reports to Stewart Rogers.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/Snip"
+            },
+            {
+              "label": "Task board",
+              "url": "https://stewartscottrogers.github.io/Snip/board/"
+            }
+          ]
         },
         "groups": [
           {
@@ -627,7 +705,17 @@
         "name": "ScOWL",
         "main": {
           "title": "ScOWL Software Engineer",
-          "note": "Reports to Stewart Rogers."
+          "note": "Reports to Stewart Rogers.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/ScOWL"
+            },
+            {
+              "label": "Task board",
+              "url": "https://stewartscottrogers.github.io/ScOWL/board/"
+            }
+          ]
         },
         "groups": []
       },
@@ -635,7 +723,17 @@
         "name": "ScOWL-Nest",
         "main": {
           "title": "ScOWL-Nest Software Engineer",
-          "note": "Reports to Stewart Rogers."
+          "note": "Reports to Stewart Rogers.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/ScOWL-Nest"
+            },
+            {
+              "label": "Task board",
+              "url": "https://stewartscottrogers.github.io/ScOWL-Nest/board/"
+            }
+          ]
         },
         "groups": []
       },
@@ -643,7 +741,13 @@
         "name": "ScOWL-Wisdom",
         "main": {
           "title": "ScOWL-Wisdom Software Engineer",
-          "note": "Reports to Stewart Rogers."
+          "note": "Reports to Stewart Rogers.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/ScOWL-Wisdom"
+            }
+          ]
         },
         "groups": []
       }

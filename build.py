@@ -576,11 +576,16 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 ORGANIZATION_KINDS = {"person": "Person", "agent": "AI agent"}
 
 
+def org_links(node):
+    links = " · ".join(f'<a href="{e(link["url"])}">{e(link["label"])}</a>' for link in node.get("links", []))
+    return f'<span class="does">{links}</span>' if links else ""
+
+
 def org_box(node):
     does = f'<span class="does">{e(node["does"])}</span>' if node.get("does") else ""
     reports = "".join(org_box(report) for report in node.get("reports", []))
     return (f'<li><div class="box {e(node["kind"])}"><strong>{e(node["name"])}</strong> '
-            f'<span class="tag">{e(ORGANIZATION_KINDS[node["kind"]])}</span>{does}</div>'
+            f'<span class="tag">{e(ORGANIZATION_KINDS[node["kind"]])}</span>{does}{org_links(node)}</div>'
             + (f"<ul>{reports}</ul>" if reports else "") + "</li>")
 
 
@@ -592,8 +597,9 @@ def org_repository(repository):
     groups = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{e(title)}</li>" for title in group["titles"])}</ul>'
                      for group in repository.get("groups", []))
     return (f'<div class="card"><h3>{name}</h3><p><span class="tag">Main agent</span> <strong>{e(main["title"])}</strong><br>'
-            f'{e(main["note"])}</p>'
-            + (f'<p><span class="tag">Sub-agents</span></p>{groups}' if groups else "<p>No sub-agents.</p>") + "</div>")
+            f'{e(main["note"])}<br>{org_links(main)}</p>'
+            + (f'<details><summary>Sub-agents ({sum(len(g["titles"]) for g in repository["groups"])})</summary>{groups}</details>'
+               if groups else "<p>No sub-agents.</p>") + "</div>")
 
 
 if ORGANIZATION:
