@@ -95,7 +95,7 @@
       },
       "summary": "1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
       "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against preview releases of Surl and Curl. It is written for three readers: people, AI agents and test runners.",
-      "credits": "Curl is a port of [curl](https://curl.se/), created by Daniel Stenberg and the curl project's contributors. Surly is not connected with or endorsed by them.",
+      "credits": "Surly would not exist without [curl](https://curl.se/). Daniel Stenberg created curl and libcurl and leads the project; hundreds of people have contributed to them. Surl and Curl are separate programs, not affiliated with or endorsed by the curl project.",
       "facts": [
         {
           "value": "1,264",
