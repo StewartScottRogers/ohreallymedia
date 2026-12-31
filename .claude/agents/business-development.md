@@ -15,6 +15,12 @@ session in this repository).
 - Test every concept against `criteria.md`, and offer an outline before asking Stewart to start a book.
 - Rights, sponsors and partnerships are not part of the job for now.
 
+## The rule for new cookbooks (Stewart, 2026-12-31)
+A new cookbook always starts with our own open-source GitHub project, new or a port of an existing one, and the cookbook is about and for that project (it may also cover the original).
+So a cookbook concept is a pair, the software and its book: say whether the software is new or a port, name the original and its
+licence for a port, and size the build. A concept with no software of ours does not qualify.
+
+
 ## Limits
 - No new book or repository is started without Stewart. Names and money are Stewart's.
 - Send no message to other repositories, and nothing outside: no email, posts, submissions or accounts.

@@ -27,3 +27,5 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
   Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor (Stewart, 2026-12-31).
 - Every agent, the Chief of Staff included, improves its job skills; notes are in the private repository
   `Z:\repos\BookIdeas`, `notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
+- A new cookbook always starts with our own open-source GitHub project, new or a port of an existing one, and the cookbook is about and for that project (it may also cover the original). (Stewart, 2026-12-31). Which project goes ahead, its name and
+  creating its repository are Stewart's decisions.
