@@ -396,6 +396,31 @@
       "stage": "Being considered"
     }
   ],
+  "cookbook_shortlist": {
+    "date": "2026-12-31",
+    "intro": "Three ideas from the idea bank, kept here to come back to. The scores are the AI's own, as in the bank.",
+    "ideas": [
+      {
+        "id": "security-29",
+        "title": "The Least Privilege Database Cookbook",
+        "label": "Recommended",
+        "why": "A search found no tool that works out a database's roles and grants from the queries the tests really run, and every result can be proved on a local database.",
+        "risk": "Tests that miss some queries would give grants too narrow for production."
+      },
+      {
+        "id": "formats-63",
+        "title": "Command Lines Are a Format Too",
+        "why": "Quoting bugs are constant and dangerous, and a brief search found no library or book that covers how each shell and Windows split a command line.",
+        "risk": "Modern process APIs that take a list of arguments avoid much of the problem."
+      },
+      {
+        "id": "networking-53",
+        "title": "Timeouts, All of Them",
+        "why": "Every program that calls a service needs timeouts, and a search found no comparison of which ones each client library really enforces.",
+        "risk": "Test servers that stall already exist, and client defaults change between versions."
+      }
+    ]
+  },
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",

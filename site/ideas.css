@@ -8,6 +8,13 @@ h2.first { margin-top: 8px; }
         color: var(--muted); white-space: nowrap; vertical-align: 1px; }
 .chip.checked { border-color: var(--ink); color: var(--ink); }
 
+/* The short list: each card links to its idea's own line in the list below */
+.cols.shortlist { grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); }  /* three across on a wide screen */
+.shortlist .score { display: inline-block; min-width: 2.6em; margin-right: 10px; vertical-align: middle; background: var(--ink); color: var(--sand);
+        font: 800 18px/1 var(--font-heading); text-align: center; padding: 7px 0; border-radius: var(--radius); }
+.shortlist .tag { margin-bottom: 0; vertical-align: middle; }
+.shortlist .cta a { margin: 0; }
+
 /* The factors: what each score means and, with ideas.js, a slider for its weight */
 .factor-row { display: grid; grid-template-columns: minmax(0, 15em) minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--rule); }
 .factor-row p { margin: 0; color: var(--muted); }
@@ -44,7 +51,7 @@ button.tile:hover { border-top-color: var(--muted); }
 
 /* The ranked list. Each idea is a button that opens its score sum. */
 #idea-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-#idea-list > li { border-bottom: 1px solid var(--rule); }
+#idea-list > li { border-bottom: 1px solid var(--rule); scroll-margin-top: 12px; }
 .idea-head { display: grid; grid-template-columns: 3.2em 2.6em minmax(0, 1fr) 1em; gap: 0 12px; align-items: start; width: 100%; text-align: left; cursor: pointer;
         background: transparent; color: var(--ink); border: 0; padding: 12px 4px; font: 15px/1.4 var(--font-heading); }
 .idea-head:hover, li.open > .idea-head { background: var(--paper); }

@@ -23,6 +23,8 @@ The visitors' way in to the dark factories: the tasks being worked on now, the t
 
 `ideas.html` shows the reviewed ideas (`cookbook_ideas` in `site/catalog.json`) and, under them, the idea bank in `site/ideas.json`. `python tools/copy_ideas.py <folder with the bank's *.jsonl files>` writes that file from the private bank, copying only each idea's own fields; then run `python build.py`. The build needs only `site/ideas.json`. `site/ideas.js` ranks, searches and filters in the browser, and writes every value as text.
 
+Every idea has its own address, `ideas.html#<reference>` (for example `ideas.html#security-29`): `ideas.js` scrolls to it and opens it, also when it is past the first 25 or filtered out. The short list at the top of the page is `cookbook_shortlist` in `site/catalog.json`: its `date`, an `intro`, and for each idea its `id` and `title` (the build stops when they do not match `ideas.json`), an optional `label`, and one line each for `why` and `risk`. The score shown is worked out from `ideas.json`.
+
 ## SEO
 
 `build.py` generates all of it from `site/catalog.json`. Edit the JSON, run `python build.py`, and read any `SEO warning:` lines it prints (title or description length, missing alt text, missing images, duplicates).

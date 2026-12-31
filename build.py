@@ -739,9 +739,27 @@ if DATA.get("cookbook_ideas"):
     reviewed_cards = "".join(f'<div class="card"><h3>{e(i["book"])}</h3><p><span class="tag">{e(i["stage"])}</span></p><p>{e(i["software"])}</p></div>'
                              for i in reviewed)
     ideas_intro = "Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised."
-    bank_html = bank_button = ""
+    bank_html = bank_button = shortlist_html = ""
     if IDEA_BANK:
         ideas, factors = IDEA_BANK["ideas"], IDEA_BANK["factors"]
+        # The short list: a few ideas of the bank to come back to. Each links to its own line in the list below, which
+        # ideas.js opens. The title is checked against the bank, and the score is worked out from it, never typed.
+        shortlist = DATA.get("cookbook_shortlist")
+        if shortlist:
+            by_id = {idea["id"]: idea for idea in ideas}
+            for kept in shortlist["ideas"]:
+                if by_id.get(kept["id"], {}).get("title") != kept["title"]:
+                    sys.exit(f'cookbook_shortlist: {kept["id"]} is not {kept["title"]!r} in ideas.json')
+            shortlist_cards = "".join(
+                f'<div class="card"><h3>{e(kept["title"])}</h3>'
+                f'<p><span class="score" title="Viability {idea_score(by_id[kept["id"]], factors)} of 100">{idea_score(by_id[kept["id"]], factors)}</span>'
+                f'{"<span class=tag>" + e(kept["label"]) + "</span>" if kept.get("label") else ""}</p>'
+                f'<p>{e(kept["why"])}</p><p><b>Main risk:</b> {e(kept["risk"])}</p>'
+                f'<p class="cta"><a class="alt" href="#{e(kept["id"])}">Open it in the full list</a></p></div>' for kept in shortlist["ideas"])
+            shortlist_html = f"""
+<h2 class="first" id="short-list">Short list</h2>
+<p>{e(shortlist["intro"])} Kept on <time datetime="{e(shortlist["date"])}">{e(shortlist["date"])}</time>.</p>
+<div class="cols ideas shortlist">{shortlist_cards}</div>"""
         checked = sum(idea["checked"] for idea in ideas)
         ideas_intro = (f"{len(ideas):,} ideas for cookbooks in {number_word(len(IDEA_BANK['categories']))} categories, ranked by an AI's judgement. "
                        "Each starts with an open-source project of our own. None is started or promised.")
@@ -782,8 +800,8 @@ Everything else comes from the AI's own knowledge and is unverified, the licence
     page("ideas.html", "Cookbook ideas | " + PUB["name"], f"""
 <link rel="stylesheet" href="ideas.css">
 <section class="hero"><h1>Cookbook ideas</h1>
-<p class="lede">{e(ideas_intro)}</p>{bank_button}</section>
-<h2 class="first">Reviewed so far</h2>
+<p class="lede">{e(ideas_intro)}</p>{bank_button}</section>{shortlist_html}
+<h2{"" if shortlist_html else ' class="first"'}>Reviewed so far</h2>
 <p>These {number_word(len(reviewed))} have been looked at more closely than the rest.</p>
 <div class="cols ideas">{reviewed_cards}</div>{bank_html}
 """, ideas_intro, "ideas.html", crumbs=[("Cookbook ideas", "ideas.html")])

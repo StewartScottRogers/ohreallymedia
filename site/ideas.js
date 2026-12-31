@@ -1,6 +1,7 @@
 /* The idea bank on the ideas page. Without this script the page shows its text, the reviewed ideas and the
    categories. With it, ideas.json is read once and ranked here in the browser: category tiles, a search box,
    filters, a slider for each factor's weight, and each idea opens to show how its score adds up.
+   Each idea has its own address, ideas.html#<its reference>: opening it scrolls to that idea and opens it.
    Nothing is sent anywhere and nothing is stored.
    The ideas hold text that was partly read from the web, so every value is written with textContent, never
    as HTML, and a link is made only from an http or https address. */
@@ -70,7 +71,10 @@
     fact(idea.checked ? 'Licence of the original' : 'Licence of the original (not verified)', idea.licence);
     fact('Looked at', idea.url && webLink(idea.url));
     fact('Title reads like', idea.like);
-    fact('Reference', idea.id);
+    const own = make('a', '', idea.id);
+    own.href = '#' + encodeURIComponent(idea.id);
+    own.title = 'The address of this idea';
+    fact('Reference', own);
     box.append(facts, make('p', 'caution', idea.checked
       ? 'Checked: the rival or the original was looked up on the web, briefly. The scores are still an AI\u2019s judgement.'
       : 'Not checked: this is from an AI\u2019s own knowledge. Nothing here was looked up, the licence included.'));
@@ -80,6 +84,7 @@
   function row(idea) {
     const item = make('li'), head = make('button', 'idea-head'), text = make('span', 'text'), chips = make('span', 'chips');
     head.type = 'button';
+    item.id = idea.id;
     chips.append(make('span', 'chip', idea.kind === 'port' ? 'port' : 'new software'), make('span', 'chip', idea.categoryLabel));
     if (idea.checked) chips.append(make('span', 'chip checked', 'checked'));
     text.append(make('span', 'name', idea.title), make('span', 'software', idea.software), chips);
@@ -120,11 +125,21 @@
     $('tiles').replaceChildren(tile('', 'Everything', ranked), ...categories.map(c => tile(c.key, c.label, ranked.filter(idea => idea.category === c.key))));
   }
 
-  function drawList() {
+  /* The ideas that pass the category, the search and the filters, best first. */
+  function matching() {
     const words = $('idea-search').value.toLowerCase().split(/\s+/).filter(Boolean);
     const kind = $('idea-kind').value, checked = $('idea-checked').checked, quick = $('idea-quick').checked;
-    const found = ranked.filter(idea => (!category || idea.category === category) && (!kind || idea.kind === kind)
+    return ranked.filter(idea => (!category || idea.category === category) && (!kind || idea.kind === kind)
       && (!checked || idea.checked) && (!quick || idea.ease >= QUICK_EASE) && words.every(word => idea.words.includes(word)));
+  }
+
+  function clearFilters() {
+    $('idea-search').value = ''; $('idea-kind').value = ''; $('idea-checked').checked = false; $('idea-quick').checked = false;
+    category = ''; limit = FIRST_PAGE;
+  }
+
+  function drawList() {
+    const found = matching();
     const shown = Math.min(limit, found.length);
     $('idea-list').replaceChildren(...found.slice(0, shown).map(row));
     const where = category ? ' in ' + categories.find(c => c.key === category).label : '';
@@ -136,6 +151,22 @@
   }
 
   function redraw() { rank(); drawTiles(); drawList(); }
+
+  /* ideas.html#<reference>: shows that idea, opened, wherever it is in the list. The filters are cleared only when
+     they hide it. Any other address after the # is left to the browser. */
+  function showAddressed() {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const idea = ideas.find(one => one.id === id);
+    if (!idea) return;
+    if (!matching().includes(idea)) clearFilters();
+    limit = Math.max(limit, matching().indexOf(idea) + 1);
+    open.add(id);
+    drawTiles(); drawList();
+    const item = document.getElementById(id);
+    item.scrollIntoView();
+    item.querySelector('.idea-head').focus({ preventScroll: true });
+  }
 
   /* A slider beside each factor's meaning. The weights are relative: only their proportions matter. */
   function addSliders() {
@@ -172,13 +203,12 @@
     for (const id of ['idea-search', 'idea-kind', 'idea-checked', 'idea-quick']) {
       $(id).addEventListener('input', () => { limit = FIRST_PAGE; drawList(); });
     }
-    $('idea-clear').addEventListener('click', () => {
-      $('idea-search').value = ''; $('idea-kind').value = ''; $('idea-checked').checked = false; $('idea-quick').checked = false;
-      category = ''; limit = FIRST_PAGE; drawTiles(); drawList();
-    });
+    $('idea-clear').addEventListener('click', () => { clearFilters(); drawTiles(); drawList(); });
     $('idea-more').addEventListener('click', () => { limit += NEXT_PAGE; drawList(); });
     redraw();
     finder.hidden = false;
+    showAddressed();
+    addEventListener('hashchange', showAddressed);
   }
 
   fetch('ideas.json').then(reply => reply.ok ? reply.json() : Promise.reject(new Error(reply.status)))
