@@ -172,3 +172,4 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
   .org ul > li:last-child::after { right: 50%; }
   .org ul > li:only-child::after { content: none; }
 }
+.all-books { text-align: center; margin: 14px 0 0; font: 700 15px var(--font-heading); }

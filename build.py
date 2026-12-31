@@ -463,6 +463,7 @@ SHELF = f"""<section class="carousel" aria-roledescription="carousel" aria-label
 <button type="button" class="next" aria-label="Next book">&rsaquo;</button>
 </div>
 <p class="visually-hidden" aria-live="polite"></p>
+<p class="all-books"><a href="catalog.html">See all books in the catalog &rarr;</a></p>
 </section>
 <script src="shelf.js"></script>"""
 
