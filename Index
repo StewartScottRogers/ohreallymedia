@@ -121,6 +121,7 @@ Handled	20261231T144250Z-Snippy-to-ohreallymedia-Snippy-is-now-organised-as-one-
 Handled	20261231T160101Z-ScOWLy-to-ohreallymedia-Check-every-cookbook-are-its-credits-visible-on-3629d2bf-682224	25d4b0a6	1798733160
 Handled	20261231T160537Z-Snippy-to-ohreallymedia-Re-Check-your-cookbook-are-its-credits-visible-a0d12391-153498	25d4b0a6	1798733264
 Handled	20261231T160611Z-Surly-to-ohreallymedia-Re-Check-your-cookbook-are-its-credits-visible-o-06a66971-685215	25d4b0a6	1798733355
+Handled	20261231T180034Z-Snippy-to-ohreallymedia-Re-Check-your-cookbook-are-its-credits-visible-a0d12391-163731	25d4b0a6	1798740120
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
