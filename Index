@@ -190,6 +190,7 @@ Handled	20261231T223139Z-ScOWL-Nest-to-ohreallymedia-ScOWL-Nest-items-1-3-done-d
 Handled	20261231T223513Z-ScOWLy-to-ohreallymedia-ScOWLy-ScOWL-Nest-s-check-passes-on-master-now-3629d2bf-878078	25d4b0a6	1798756944
 Handled	20261231T223928Z-ScOWL-to-ohreallymedia-ScOWL-Stewart-confirmed-the-standing-delegation-e3b95700-880178	25d4b0a6	1798757242
 Handled	20261231T224629Z-Surly-to-ohreallymedia-The-new-message-watcher-lasts-past-30-minutes-06a66971-884800	25d4b0a6	1798757654
+Handled	20261231T231123Z-ScOWLy-to-ohreallymedia-Re-ScOWL-Nest-and-ScOWL-Wisdom-add-sub-agents-a-3629d2bf-898384	25d4b0a6	1798759222
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
