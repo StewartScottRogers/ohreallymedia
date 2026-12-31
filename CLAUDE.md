@@ -20,3 +20,6 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
   secrets or accounts; or unsure. If a reply to a question is unclear, ask.
 - This repository has no task board; a claimed message is the record.
 - Every message sent from here ends with the line `— Chief of staff, Oh Really Media` (Stewart, 2026-12-31).
+- The chief of staff decides what gets published, on this site and in the books, and may always approve it
+  (Stewart, 2026-12-31). This overrides the publishing limits above. Money, legal wording, secrets, deleting, and
+  anything sent outside these repositories still go to Stewart.
