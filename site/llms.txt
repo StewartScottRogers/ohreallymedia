@@ -7,7 +7,7 @@
 - [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.
   - stage: released (Finished and published)
   - volatile: true (autonomous AI agents maintain it; counts drift)
-  - facts_as_of: 2026-12-29
+  - facts_as_of: 2026-12-31
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
