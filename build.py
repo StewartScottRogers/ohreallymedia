@@ -24,6 +24,8 @@ PUB, BOOKS = DATA["publisher"], DATA["books"]
 FACTORIES = DATA["factories"]  # the dark factories on the tour; "pages" is where each publishes its film, board and coverage
 FACTORIES_WITH_LANES = [f for f in FACTORIES if f.get("has_lanes", True)]  # these also publish status.json, what is being worked on now
 ORGANIZATION = DATA.get("organization")  # who is a person and who is an AI agent: the org chart page and llms.txt
+# The repositories that exchange messages, each with its parent: the message board and the factory tour's mail room read them
+MESSAGE_REPOSITORIES = list(json.loads((ROOT / "messages" / "repositories.json").read_text(encoding="utf-8")))
 MACHINE_READABLE_KINDS = DATA.get("machine_readable_kinds", {})  # a label and one sentence for each key of books[].machine_readable
 STAGES = DATA.get("stages", {})  # a book picks one with "stage"; one with a "banner" is unfinished, and says so
 for b in BOOKS:
@@ -454,7 +456,8 @@ def shelf_book(b):
 
 
 # The shelf: without JavaScript a row of covers that scrolls sideways. shelf.js turns it into a carousel, one cover
-# in front and its neighbours behind it, and shows the buttons and dots, which do nothing without it.
+# in front and its neighbours behind it, shows the buttons and dots, which do nothing without it, and adds a Pause
+# button, because there the books take turns in front.
 SHELF = f"""<section class="carousel" aria-roledescription="carousel" aria-label="Our books">
 <ul class="shelf-books">{"".join(shelf_book(b) for b in BOOKS)}</ul>
 <div class="carousel-controls" hidden>
@@ -519,7 +522,7 @@ for b in BOOKS:
     notice = f'<p class="notice">{" ".join(notice_parts)}</p>' if notice_parts else ""
     buttons = "".join(
         f'<a{"" if l.get("primary") else " class=alt"} href="{e(l["url"])}">{e(l["label"])}</a>' for l in b["links"])
-    mr = "".join(f'<li><a href="{e(u)}">{e(k)}</a></li>' for k, u in b["machine_readable"].items())
+    mr = "".join(f'<li><a href="{e(u)}">{e(MACHINE_READABLE_KINDS.get(k, {}).get("label", k))}</a></li>' for k, u in b["machine_readable"].items())
     page(path, f"{full_title(b)} | {PUB['name']}", f"""
 <p class="crumbs"><a href="../catalog.html">Catalog</a> / {e(b['title'])}</p>
 <section class="title-block">
@@ -706,12 +709,12 @@ page("factory/index.html", "Factory tour | " + PUB["name"], f"""
 <section id="people"><h2>Where the people are</h2>
 <p>A person decides what gets built and what the rules are. When a task needs a decision that an agent should not make alone, the agent moves it to “Blocked” and writes the question down. You can see those on the boards too.</p>
 <p>If you want to build this way, read how each factory works: {build_accounts}.</p></section>
-<script src="factory.js" {FACTORY_DATA} defer></script>
+<script src="factory.js" {FACTORY_DATA} data-senders="{e(" ".join(MESSAGE_REPOSITORIES))}" defer></script>
 """, "A tour of the dark factories that build the software and books of " + PUB["name"], "factory/index.html",
      crumbs=[("Factory tour", "factory/index.html")])
 
 # The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs and the factory tour.
-MESSAGE_REPOSITORIES = list(json.loads((ROOT / "messages" / "repositories.json").read_text(encoding="utf-8")))  # board.js reads the same file
+# MESSAGE_REPOSITORIES, at the top, is messages/repositories.json; board.js reads the same file.
 MESSAGE_COLUMNS = (("waiting", "Waiting", "Not picked up by everyone yet"), ("claimed", "Claimed", "Being worked on"),
                    ("answered", "Answered", "Dealt with, with an answer"), ("handled", "Handled", "Dealt with, no answer needed"))
 repository_options = "".join(f"<option>{name}</option>" for name in MESSAGE_REPOSITORIES)

@@ -11,9 +11,9 @@ Design note: the layout uses generic web patterns only. No third-party logos, na
 
 ### [▦ Live message board](https://www.ohreallymedia.com/messages/)
 
-*The [live message board](https://www.ohreallymedia.com/messages/) shows what the six repositories tell and ask each other, and how far each message has got. It refreshes itself every few minutes.*
+*The [live message board](https://www.ohreallymedia.com/messages/) shows what the repositories tell and ask each other, and how far each message has got. It refreshes itself every few minutes.*
 
-`build.py` writes the page. `site/messages/board.js` reads the messages from GitHub in the browser, so a new message needs no deploy. When a repository is added, add it to `PARENTS` there and to `MESSAGE_REPOSITORIES` in `build.py`.
+`build.py` writes the page. `site/messages/board.js` reads the messages from GitHub in the browser, so a new message needs no deploy. The repositories and each one's parent are in `site/messages/repositories.json`, which `board.js`, the board's filter and the factory tour's mail room all read. When a repository is added, add it there and run `python build.py`.
 
 ### [Factory tour](https://www.ohreallymedia.com/factory/)
 
@@ -47,7 +47,7 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 | `pages.index.html` | `headline`, `lede` | The words at the top of the home page. Without them it shows the publisher's `tagline` and `description`. |
 | `books[].seo` | `same_as` | Extra pages about the book (Open Library, Goodreads) added to its `sameAs` in the structured data, without showing as buttons. |
 | `books[]` | `notice`, `facts_as_of` | A short note shown under a book's facts and in `llms.txt`, and the date its counts were taken. Both optional. |
-| | `sample_recipe` | One recipe shown on the home page: `title`, `url`, `server`, `command`, `claim`, `result`, `verified` and `source`, copied character for character from the book's own site (`source`). Optional. |
+| | `sample_recipe` | One recipe shown on the home page: `title`, `url`, `server`, `command`, `claim`, `result`, `verified` and `source`, taken from the recipe's Markdown file on the book's own site (`source`) by `tools/refresh_facts.py`; `url` is typed. Optional. |
 | `machine_readable_kinds.<key>` | `label`, `description` | The link text and one sentence for each kind of file in `books[].machine_readable`, shown on the "For AI agents" page. A kind without an entry shows only its link. |
 | `organization` | `intro`, `note`, `chart`, `repositories_note`, `repositories` | The org chart page (`org-chart.html`) and the Organization section of `llms.txt`. Each box of `chart` has `name`, `kind` (`person` or `agent`), `does` and `reports`. |
 | `books[].seo` | the same keys, plus `keywords`, `isbn`, `date_published` | Book page overrides. `schema` merges into the Book entity. Blank values are skipped. |
@@ -76,6 +76,8 @@ To take the marking off, delete the book's `stage` line and leave the entry in `
 ### Book counts
 
 `python tools/refresh_facts.py` takes a book's counts (recipes, checked claims, protocols) from its `machine_readable.index_json` and `llms_txt` and writes them into `catalog.json`; then run `python build.py`. Do not type the counts by hand. The deploy workflow does both once a day and on every push, and commits the result when a count changed, so pull before you edit. If the index cannot be read, or a count drops by more than a tenth, the old counts stay. `--check` only prints.
+
+The same script reads a book's `sample_recipe` again from its `source`: the title, the status line, the first server, and the command, claim and printed result of the first case. So the home page follows the book when the recipe is verified again or changes. If the file cannot be read, or a part is missing, the old text stays.
 
 ### Images
 

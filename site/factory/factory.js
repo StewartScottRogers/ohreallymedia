@@ -5,7 +5,7 @@
 
 const FACTORIES = document.currentScript.dataset.factories.split(' ');
 const WITH_BOARD = document.currentScript.dataset.boards.split(' ');   // these publish status.json
-const MESSAGE_SENDERS = [...new Set(['ohreallymedia', 'Surly', 'Snippy', 'ScOWLy', 'ScOWL', 'ScOWL-Nest', 'ScOWL-Wisdom', ...WITH_BOARD])];
+const MESSAGE_SENDERS = (document.currentScript.dataset.senders || '').split(' ').filter(Boolean);   // the tour only; from messages/repositories.json
 const REFRESH_MINUTES = 5;         // GitHub keeps a copy of each file for about as long
 const QUIET_AFTER_MINUTES = 30;    // a factory that has not reported for this long is not counted as working
 const MESSAGES_SHOWN = 5;

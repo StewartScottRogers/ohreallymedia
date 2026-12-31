@@ -1,6 +1,8 @@
 /* The shelf of books on the home page. Without this script it is a row of covers that scrolls sideways.
    With it, one cover stands in front and its neighbours behind it, and the buttons, the dots, the arrow keys
-   and a swipe bring another forward. Nothing moves by itself. */
+   and a swipe bring another forward. The books also take turns in front, every few seconds, until the reader
+   presses Pause or picks a book. They wait while the pointer or the keyboard focus is on the shelf and while the
+   page is hidden, and they do not take turns at all for a reader who asks for less motion. */
 (() => {
   'use strict';
   const carousel = document.querySelector('.carousel');
@@ -11,7 +13,12 @@
   const controls = carousel.querySelector('.carousel-controls');
   const status = carousel.querySelector('[aria-live]');
   const titleOf = slide => slide.querySelector('a').dataset.title;
+  const TURN_SECONDS = 6;
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
+  let paused = false;      // by the reader: the Pause button, or picking a book
+  let asked = false;       // the reader pressed Play, so the pointer and the focus no longer hold the books
+  let timer;
 
   const dots = slides.map((slide, index) => {
     const dot = document.createElement('button');
@@ -24,6 +31,7 @@
 
   /* Puts one book in front: its neighbours stand at -1 and 1, and the rest are away. */
   function show(index, announce) {
+    if (announce) setPaused(true);   // the reader picked a book: it stays
     current = (index + slides.length) % slides.length;
     slides.forEach((slide, position) => {
       let place = position - current;
@@ -78,7 +86,37 @@
     swiped = false;
   });
 
+  /* Taking turns. A turn is not announced: a screen reader's user did not ask for it. */
+  const pause = document.createElement('button');
+  pause.type = 'button';
+  pause.className = 'pause';
+  controls.append(pause);
+
+  function setPaused(value, byButton) {
+    paused = value;
+    asked = !value && Boolean(byButton);
+    pause.textContent = paused ? 'Play' : 'Pause';
+    pause.setAttribute('aria-label', paused ? 'Play: let the books take turns' : 'Pause: stop the books taking turns');
+    wait();
+  }
+
+  function wait() {
+    clearInterval(timer);
+    timer = setInterval(() => {
+      const held = !asked && (carousel.matches(':hover') || carousel.contains(document.activeElement));
+      if (!paused && !held && !lessMotion.matches && !document.hidden) show(current + 1, false);
+    }, TURN_SECONDS * 1000);
+  }
+
+  const followMotion = () => { pause.hidden = lessMotion.matches; };
+  lessMotion.addEventListener('change', followMotion);
+  pause.addEventListener('click', () => setPaused(!paused, true));
+  carousel.addEventListener('pointerleave', wait);   // a full turn's time after the reader lets go
+  carousel.addEventListener('focusout', wait);
+
   carousel.classList.add('deck');
   controls.hidden = false;
+  followMotion();
+  setPaused(false);
   show(0, false);
 })();
