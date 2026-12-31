@@ -22,6 +22,7 @@ A new cookbook always starts with our own open-source GitHub project, new or a p
 So a cookbook concept is a pair, the software and its book: say whether the software is new or a port, name the original and its
 licence for a port, and size the build. A concept with no software of ours does not qualify.
 
+- A port must give users something the original does not, and search for an existing port first.
 
 ## Limits
 - No new book or repository is started without Stewart. Names and money are Stewart's.

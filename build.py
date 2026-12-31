@@ -613,6 +613,15 @@ if ORGANIZATION:
 {"".join(org_repository(repository) for repository in ORGANIZATION['repositories'])}
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
+# Cookbook ideas: short summaries only. The records, with reasons, are private.
+if DATA.get("cookbook_ideas"):
+    ideas_intro = "Cookbooks we are considering. Each starts with an open-source project of our own. None is started or promised."
+    page("ideas.html", "Cookbook ideas | " + PUB["name"], f"""
+<section class="hero"><h1>Cookbook ideas</h1>
+<p class="lede">{e(ideas_intro)}</p></section>
+{"".join(f'<div class="card"><h3>{e(i["book"])}</h3><p><span class="tag">{e(i["stage"])}</span></p><p>{e(i["software"])}</p></div>' for i in DATA["cookbook_ideas"])}
+""", ideas_intro, "ideas.html", crumbs=[("Org chart", "org-chart.html"), ("Cookbook ideas", "ideas.html")])
+
 # The factory tour. factory/factory.js fills in the live parts in the browser; without it the text, films and links still work.
 def board_note(f):
     if f in FACTORIES_WITH_LANES:

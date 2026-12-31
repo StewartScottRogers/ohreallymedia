@@ -374,6 +374,28 @@
       "description": "The JSON Schema that describes a recipe as data, the file at recipes/<key>.json."
     }
   },
+  "cookbook_ideas": [
+    {
+      "book": "Proving that a rewrite behaves like the original",
+      "software": "A new side-by-side runner that runs the old and the new program and reports the differences.",
+      "stage": "Recommended first"
+    },
+    {
+      "book": "Concurrency bugs, made to happen and fixed",
+      "software": "A port of PostgreSQL’s isolation tester that steps several database sessions through a bug.",
+      "stage": "Being considered"
+    },
+    {
+      "book": "Repairing and preventing garbled text",
+      "software": "A .NET port of ftfy, which repairs text decoded the wrong way.",
+      "stage": "Being considered"
+    },
+    {
+      "book": "Running coding agents in lanes",
+      "software": "A new task board for unattended coding agents, from our own factory scripts.",
+      "stage": "Being considered"
+    }
+  ],
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
@@ -423,7 +445,13 @@
                 {
                   "name": "Cookbook Acquisitions Editor",
                   "kind": "agent",
-                  "does": "Develops ideas for new cookbooks"
+                  "does": "Develops ideas for new cookbooks",
+                  "links": [
+                    {
+                      "label": "Cookbook ideas",
+                      "url": "ideas.html"
+                    }
+                  ]
                 }
               ]
             }
