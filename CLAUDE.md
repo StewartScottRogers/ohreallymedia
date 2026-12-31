@@ -13,3 +13,6 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
 - Sending, claiming and replying push to the `messages` branch only, and need no confirmation (Stewart, 2026-12-23).
 - The watch also updates this checkout from GitHub when it is on the main branch with nothing changed, untracked or unpushed
   (Stewart, 2026-12-23). When it says so, read changed files again before editing them.
+- The watch expires every 30 minutes; restart it and say so in one line.
+- Publish only what Stewart asked for or approved. If a reply is unclear, ask.
+- This repository has no task board; a claimed message is the record.
