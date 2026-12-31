@@ -34,3 +34,5 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
   `Z:\repos\BookIdeas\work\<title>\`, and keep `Z:\repos\BookIdeas\waiting.md` (what awaits Stewart) current.
 - Everything is open source, protected by licences and copyright law, not by hiding it (Stewart, 2026-12-31). Do not
   propose secrecy for ideas or work. Credentials and personal data are still never published.
+- Only the Web Developer changes the website (`site/`, `build.py` and its content), however small the fix (Stewart,
+  2026-12-31). The Chief of Staff briefs the Web Developer, checks the result, commits and publishes.
