@@ -32,3 +32,5 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
 - The org chart links each title to its work, at most three links each, short first (Stewart, 2026-12-31). Cookbook ideas
   are public there as short summaries; reasons, notes and other ideas stay private. Save each staff report in
   `Z:\repos\BookIdeas\work\<title>\`, and keep `Z:\repos\BookIdeas\waiting.md` (what awaits Stewart) current.
+- Everything is open source, protected by licences and copyright law, not by hiding it (Stewart, 2026-12-31). Do not
+  propose secrecy for ideas or work. Credentials and personal data are still never published.
