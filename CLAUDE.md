@@ -14,5 +14,8 @@ This repository exchanges messages with its books, Surly and Snippy, over GitHub
 - The watch also updates this checkout from GitHub when it is on the main branch with nothing changed, untracked or unpushed
   (Stewart, 2026-12-23). When it says so, read changed files again before editing them.
 - The watch expires every 30 minutes; restart it and say so in one line.
-- Publish only what Stewart asked for or approved. If a reply is unclear, ask.
+- Decide easy things, do and publish them, then tell Stewart what was decided, why, and the commit (Stewart, 2026-12-31).
+  Ask first when it is risky: hard to undo; anything sent outside these repositories; money, licences, legal wording,
+  names, credits or claims about real people or companies; new pages or design, a book's status, removing public content;
+  secrets or accounts; or unsure. If a reply to a question is unclear, ask.
 - This repository has no task board; a claimed message is the record.
