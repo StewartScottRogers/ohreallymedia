@@ -44,6 +44,7 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 | | `noindex` | Page paths to keep out of search, e.g. `["agents.html"]`. |
 | | `robots_disallow` | Paths for `Disallow:` lines in `robots.txt`. |
 | `pages.<file>` | `title`, `description`, `image`, `image_alt`, `noindex`, `schema` | Overrides for one page. `schema` merges extra JSON-LD into the page entity. |
+| `pages.index.html` | `headline`, `lede` | The words at the top of the home page. Without them it shows the publisher's `tagline` and `description`. |
 | `books[].seo` | `same_as` | Extra pages about the book (Open Library, Goodreads) added to its `sameAs` in the structured data, without showing as buttons. |
 | `books[]` | `notice`, `facts_as_of` | A short note shown under a book's facts and in `llms.txt`, and the date its counts were taken. Both optional. |
 | | `sample_recipe` | One recipe shown on the home page: `title`, `url`, `server`, `command`, `claim`, `result`, `verified` and `source`, copied character for character from the book's own site (`source`). Optional. |

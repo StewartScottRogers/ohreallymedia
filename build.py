@@ -426,9 +426,9 @@ def sample_recipe_html(b):
     recipe = b["sample_recipe"]
     server = f'<h3>The server</h3>\n<pre><code>{e(recipe["server"])}</code></pre>\n' if recipe.get("server") else ""
     status = f'<p class="notice">Status in {e(b["title"])}: {e(recipe["verified"])}</p>\n' if recipe.get("verified") else ""
-    return f"""<section class="sample-recipe">
+    return f"""<section class="sample-recipe" id="recipe-{e(b['slug'])}">
 <h2>A recipe from {e(b['title'])}: {e(recipe['title'])}</h2>
-<p>Every recipe is a program that runs. It prints what happened beside what the book says will happen. This one is from {e(b['title'])}.</p>
+<p>What the book says, beside what the program printed when it ran.</p>
 <div class="card">
 {server}<h3>The command</h3>
 <pre class="command"><code>{e(recipe['command'])}</code></pre>
@@ -445,24 +445,53 @@ def sample_recipe_html(b):
 
 sample_recipes = "\n".join(sample_recipe_html(b) for b in BOOKS if b.get("sample_recipe"))
 
-# Home. The tabs are radio buttons, so they work without JavaScript. The first is always the one that opens:
-# autocomplete="off" stops a reload from restoring another, and pageshow covers coming back with the Back button.
-page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
-<div class="tabs">
-<input type="radio" name="home-tab" id="tab-home" checked autocomplete="off"><label for="tab-home">Home</label>
-<div class="panel" id="panel-home">
-<section class="hero">
-<h1>{e(PUB['tagline'])}</h1>
-<p class="lede">{e(PUB['description'])}</p>
-<p class="cta"><a href="catalog.html">Browse the catalog</a><a class="alt" href="agents.html">For AI agents</a></p>
+def shelf_book(b):
+    """One book on the home page's shelf: its cover, its title and its stage, linking to its page."""
+    stage = stage_of(b)
+    stage_tag = f'<span class="tag">{e(stage["label"])}: {e(stage["short"].lower())}</span>' if stage else ""
+    return (f'<li><a href="books/{e(b["slug"])}.html" data-title="{e(b["title"])}">' + cover_html(b, "")
+            + f'<span class="caption"><strong>{e(b["title"])}: {e(b["subtitle"])}</strong>{stage_tag}</span></a></li>')
+
+
+# The shelf: without JavaScript a row of covers that scrolls sideways. shelf.js turns it into a carousel, one cover
+# in front and its neighbours behind it, and shows the buttons and dots, which do nothing without it.
+SHELF = f"""<section class="carousel" aria-roledescription="carousel" aria-label="Our books">
+<ul class="shelf-books">{"".join(shelf_book(b) for b in BOOKS)}</ul>
+<div class="carousel-controls" hidden>
+<button type="button" class="previous" aria-label="Previous book">&lsaquo;</button>
+<span class="dots"></span>
+<button type="button" class="next" aria-label="Next book">&rsaquo;</button>
+</div>
+<p class="visually-hidden" aria-live="polite"></p>
+</section>
+<script src="shelf.js"></script>"""
+
+HOME = PAGE_OVERRIDES.get("index.html", {})  # "headline" and "lede" are the words at the top of the home page
+first_sample = next((b for b in BOOKS if b.get("sample_recipe")), None)
+sample_link = f'<a href="#recipe-{e(first_sample["slug"])}">Read a sample recipe</a>' if first_sample else ""
+
+# Home. The tabs are radio buttons, so they work without JavaScript. To add a tab, add (id, label, HTML) here.
+# The first is always the one that opens: autocomplete="off" stops a reload from restoring another, and pageshow
+# covers coming back with the Back button.
+HOME_TABS = [("home", "Home", f"""<section class="shelf">
+<div class="shelf-text">
+<h1>{e(HOME.get('headline') or PUB['tagline'])}</h1>
+<p class="lede">{e(HOME.get('lede') or PUB['description'])}</p>
+<p class="cta">{sample_link}<a class="alt" href="agents.html">For AI agents</a></p>
+</div>
+{SHELF}
 </section>
 {FACTORY_INVITATION}
-{sample_recipes}
-<h2>Catalog</h2>
-{grid}
+{sample_recipes}""")]
+tabs = "\n".join(
+    f'<input type="radio" name="home-tab" id="tab-{key}"{" checked" if key == HOME_TABS[0][0] else ""} autocomplete="off">'
+    f'<label for="tab-{key}">{e(label)}</label>\n<div class="panel" id="panel-{key}">\n{body}\n</div>'
+    for key, label, body in HOME_TABS)
+page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
+<div class="tabs">
+{tabs}
 </div>
-</div>
-<script>addEventListener('pageshow', () => {{ document.getElementById('tab-home').checked = true; }});</script>
+<script>addEventListener('pageshow', () => {{ document.getElementById('tab-{HOME_TABS[0][0]}').checked = true; }});</script>
 """, PUB["description"], main_entity=book_list_schema())
 
 # Catalog

@@ -788,6 +788,8 @@
   },
   "pages": {
     "index.html": {
+      "headline": "Coding cookbooks that run.",
+      "lede": "Every recipe is a program that runs, and prints what happened beside what the book says will happen. Written to be read by people and consumed by AI agents.",
       "description": "Coding cookbooks for people and AI agents, with checked, runnable recipes. Built by dark factories of AI agents that you can watch working."
     },
     "catalog.html": {
