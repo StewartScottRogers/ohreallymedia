@@ -454,6 +454,11 @@
                   ]
                 }
               ]
+            },
+            {
+              "name": "Delivery Manager",
+              "kind": "agent",
+              "does": "Finds what is stuck and gets it moving"
             }
           ],
           "links": [

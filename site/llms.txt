@@ -70,6 +70,7 @@
       - Web Developer: AI agent; This website only
     - Publishing Business Development Manager: AI agent; Proposes new books
       - Cookbook Acquisitions Editor: AI agent; Develops ideas for new cookbooks
+    - Delivery Manager: AI agent; Finds what is stuck and gets it moving
 - main agents of the repositories: Surly Cookbook Author; Snippy Cookbook Author; ScOWLy Cookbook Author; Surl Software Engineer; Curl Software Engineer; Snip Software Engineer; ScOWL Software Engineer; ScOWL-Nest Software Engineer; ScOWL-Wisdom Software Engineer
 - note: The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.
 
