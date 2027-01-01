@@ -9,7 +9,8 @@ else's program: hooks, plugins, mods, MCP servers and herdr plugins, in every re
 2. **Test features, not only version numbers.** A newer, untested host that passes the checks keeps working, with a note.
    One that fails them puts the tool off line.
 3. **No loops.** Every call has a time limit; no tool restarts itself; after three failures it turns itself off until the
-   tool or host changes or someone resets it. One switch outside the host turns off all our tools.
+   tool or host changes or someone resets it. One switch outside the host turns off all our tools:
+   the file `%LOCALAPPDATA%\darkfactory\tools-off` (without `LOCALAPPDATA`, `~/.local/share/darkfactory/tools-off`).
 4. **Many releases in the wild.** We support the current host release and the two before it. Each of our releases records
    what it was tested on. Saved settings carry a version number and newer code reads old ones. Going back to our previous
    release is one command.
