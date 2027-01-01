@@ -102,11 +102,13 @@ function Save-LocalWork($dir, $to) {
 }
 
 # Makes one checkout match GitHub's main branch. Old changes are saved first; if that fails, nothing is touched.
-# Files GitHub does not have stay where they are, and so do other branches.
-function Sync-Checkout($url, $dir, $savedRoot) {
+# Files GitHub does not have stay where they are, and so do other branches. With -UseGh, which needs a signed-in
+# GitHub CLI, a missing repository is downloaded with it; without, plain git needs no account.
+function Sync-Checkout($url, $dir, $savedRoot, [switch]$UseGh) {
     $name = Split-Path $dir -Leaf
     if (-not (Test-Path (Join-Path $dir '.git'))) {
-        git -c core.longpaths=true clone --quiet $url $dir
+        if ($UseGh -and $url -match '^https://github\.com/(.+?)(\.git)?$') { gh repo clone $Matches[1] $dir -- --quiet -c core.longpaths=true }
+        else { git -c core.longpaths=true clone --quiet $url $dir }
         if ($LASTEXITCODE -ne 0) { Write-Host "FAILED      $name did not download"; return $false }
         Write-Host "downloaded  $name"; return $true
     }

@@ -75,7 +75,7 @@ New-Item -ItemType Directory -Force $Root | Out-Null
 $saved = Join-Path $Root "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $ErrorActionPreference = 'Continue'
 foreach ($name in 'ohreallymedia', 'BookIdeas') {
-    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Root $name) $saved)) {
+    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Root $name) $saved -UseGh)) {
         if ($name -eq 'ohreallymedia') { throw "$name could not be downloaded. Fix what it says above, then run Recover.cmd again." }
         "  The factory's notes are not open to this account; carrying on without them."
     }

@@ -22,7 +22,9 @@ if (Get-ChildItem $Root -Directory | Where-Object { Test-Path (Join-Path $_.Full
 }
 
 $saved = Join-Path $Root "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
+$useGh = $false
+if (Get-Command gh -ErrorAction SilentlyContinue) { gh auth status *> $null; $useGh = $LASTEXITCODE -eq 0 }
 foreach ($name in $names) {
-    if (-not (Sync-Checkout "$Remote/$name.git" (Join-Path $Root $name) $saved)) { $failed++ }
+    if (-not (Sync-Checkout "$Remote/$name.git" (Join-Path $Root $name) $saved -UseGh:$useGh)) { $failed++ }
 }
 exit [int]($failed -gt 0)

@@ -1,7 +1,12 @@
-# Downloads every public repository of the dark factory into the Repos folder. It only downloads: it starts
-# nothing, changes no settings and needs no GitHub account. GitHub wins: a copy that is already there is made to
+# Downloads every repository of the dark factory, and nothing else, into the Repos folder. With a GitHub account
+# it installs the GitHub CLI, signs in and downloads with it; without one it uses plain git and needs no login.
+# It starts nothing. GitHub wins: a copy that is already there is made to
 # match GitHub, after its old changes are saved to Repos\_saved. Runs in Windows PowerShell 5.1.
-param([string]$Folder)
+param(
+    [string]$Folder,
+    # 'y' or 'n'; asked when left out.
+    [string]$SignIn
+)
 $ErrorActionPreference = 'Continue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $env:GIT_TERMINAL_PROMPT = '0'
@@ -12,6 +17,24 @@ if (-not (Get-Command git -ErrorAction SilentlyContinue)) {
     winget install -e --id Git.Git --accept-package-agreements --accept-source-agreements
     $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + $env:Path
     if (-not (Get-Command git -ErrorAction SilentlyContinue)) { 'Git did not install. Install it, then run this again.'; exit 1 }
+}
+
+while ($SignIn -notmatch '^[yn]') { $SignIn = "$(Read-Host 'Do you have a GitHub account to sign in with? [y/n]')".Trim() }
+$useGh = $SignIn -match '^y'
+if ($useGh) {
+    if (-not (Get-Command gh -ErrorAction SilentlyContinue)) {
+        'Installing the GitHub CLI ...'
+        winget install -e --id GitHub.cli --accept-package-agreements --accept-source-agreements
+        $env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + $env:Path
+        if (-not (Get-Command gh -ErrorAction SilentlyContinue)) { 'The GitHub CLI did not install. Install it from https://cli.github.com, then run this again.'; exit 1 }
+    }
+    gh auth status *> $null
+    if ($LASTEXITCODE -ne 0) {
+        $env:GIT_TERMINAL_PROMPT = '1'
+        gh auth login --hostname github.com --git-protocol https --web
+        if ($LASTEXITCODE -ne 0) { 'The GitHub sign-in did not finish. Run this again.'; exit 1 }
+    }
+    gh auth setup-git
 }
 
 $list = 'https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/site/messages/repositories.json'
@@ -34,11 +57,11 @@ New-Item -ItemType Directory -Force $Folder | Out-Null
 $saved = Join-Path $Folder "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $failed = 0
 foreach ($name in $names) {
-    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Folder $name) $saved)) { $failed++ }
+    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Folder $name) $saved -UseGh:$useGh)) { $failed++ }
 }
 ''
 "In $Folder. Each repository's README and LICENSE say what it is and what you may do with it."
-if ($failed -eq 0) {
+if ($failed -eq 0 -and $useGh) {
     ''
     if ((Read-Host 'Do you want to sign in and set up this computer to run a factory? Enter for no [y/N]') -match '^\s*y') {
         powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Folder 'ohreallymedia\Recovery\Recover.ps1') -Root $Folder

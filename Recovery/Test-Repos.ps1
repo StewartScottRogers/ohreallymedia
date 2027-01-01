@@ -54,6 +54,17 @@ Set-Content "$dir\a.txt" 'precious'; Set-Content "$t\blocked" 'a file where the 
 $ok = Sync-Checkout "$t\remote.git" $dir "$t\blocked"
 Check 'if saving fails, nothing is overwritten' (-not $ok -and (Get-Content "$dir\a.txt") -eq 'precious')
 
+# With -UseGh a GitHub address goes to the GitHub CLI; without it, to git. The pretend gh only records.
+New-Item -ItemType Directory "$t\bin" | Out-Null
+Set-Content "$t\bin\gh.cmd" "@echo %*>>`"$t\gh-calls`""
+$oldPath = $env:Path; $env:Path = "$t\bin;$env:Path"
+$null = Sync-Checkout 'https://github.com/someone/thing.git' "$t\gh\thing" "$t\saved2" -UseGh
+Check 'signed in: the GitHub CLI downloads' ((Get-Content "$t\gh-calls" -ErrorAction SilentlyContinue) -like 'repo clone someone/thing *')
+Remove-Item "$t\gh-calls" -ErrorAction SilentlyContinue
+$null = Sync-Checkout "$t\remote.git" "$t\plain\demo" "$t\saved3"
+Check 'not signed in: git downloads, the CLI is not used' ((Test-Path "$t\plain\demo\a.txt") -and -not (Test-Path "$t\gh-calls"))
+$env:Path = $oldPath
+
 Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue
 "$failures failure(s)"
 exit [int]($failures -gt 0)
