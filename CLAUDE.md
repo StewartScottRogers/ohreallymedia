@@ -49,3 +49,11 @@ by broadcast with the rest), whichever computer each is on.
   propose secrecy for ideas or work. Credentials and personal data are still never published.
 - Only the Web Developer changes the website (`site/`, `build.py` and its content), however small the fix (Stewart,
   2026-12-31). The Chief of Staff or the Marketing Manager briefs the Web Developer; the Chief of Staff checks, commits and publishes.
+
+## Disaster recovery (Stewart approved the plan, 2026-12-31)
+Assume the computer can be destroyed at any time; recovery must work on a new one with only what is online.
+- The Windows task `DarkFactory backup` runs `Recovery/Backup.ps1` every 30 minutes. When a session starts, and with the
+  half-hourly message check, run `pwsh -NoProfile -File Recovery/Check-Backup.ps1` and deal with what it reports.
+- A change to `Recovery/Backup.ps1` must pass `Recovery/Test-Backup.ps1`.
+- Anything new that a computer must have installed goes on the recovery requirements list the same day.
+- The plan and its progress: BookIdeas `work/Chief of Staff/2026-12-31 disaster recovery plan.md`.
