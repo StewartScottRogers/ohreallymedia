@@ -36,10 +36,18 @@ Check 'running again overwrites nothing' ((Get-Content "$back\a.txt") -eq 'edite
 # An out-of-date computer: GitHub wins, and its own unsaved work must be saved first.
 Set-Content "$t\new\other\a.txt" 'old leftovers'
 & "$PSScriptRoot\Recover-Repos.ps1" @common -ClaudeHome "$t\claude" -Remote "$t\remotes"
-$id = (Get-Content "$t\state-new\computer-id").Trim()
+. "$PSScriptRoot\Common.ps1"
+$id = "$(Get-Person "$t\state-new").$((Get-Content "$t\state-new\computer-id").Trim())"
 Check 'the checkout matches GitHub again' ((Get-Content "$t\new\other\a.txt") -eq 'one')
 Check 'leftover work is saved beside it' ((Get-Content "$t\new\_saved\*\other\files\a.txt") -eq 'old leftovers')
 Check 'leftover work is backed up' ((git -C "$t\remotes\other.git" show "refs/backup/$id/other:a.txt") -eq 'old leftovers')
+
+# Another person's backup is never picked up.
+Check 'own and older backups are mine' ((Test-OwnBackup 'StewartScottRogers.ab' 'StewartScottRogers') -and (Test-OwnBackup '1c7c164a' 'StewartScottRogers'))
+Check 'a colleague''s backup is not mine' (-not (Test-OwnBackup 'helper.cd' 'StewartScottRogers') -and -not (Test-OwnBackup '1c7c164a' 'helper'))
+Set-Content "$t\claude\settings.json" '{"who":"someone@somewhere.com"}'
+& "$PSScriptRoot\Backup.ps1" -Root "$t\new" -StateDir "$t\state-new" -ClaudeHome "$t\claude" -HomeRepo "$t\new\BookIdeas"
+Check 'an email address is held out of the memory backup' ((git -C "$t\remotes\BookIdeas.git" ls-tree -r --name-only "refs/backup/$id/home") -notcontains 'settings.json')
 
 Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue
 "$failures failure(s)"

@@ -129,3 +129,22 @@ function Sync-Checkout($url, $dir, $savedRoot) {
     }
     catch { Write-Host "FAILED      $name was left as it was: $_"; $false }
 }
+
+# Who is using this computer: the GitHub account, remembered in $stateDir. Backups are labelled with it, so that
+# one person's recovery never picks up another's work or settings.
+function Get-Person($stateDir) {
+    $file = Join-Path $stateDir 'person'
+    if (Test-Path $file) { return (Get-Content $file -Raw).Trim() }
+    $login = $null
+    if (Get-Command gh -ErrorAction SilentlyContinue) { $login = "$(gh api user -q .login 2>$null)".Trim() }
+    if (-not $login) { return 'unknown' }
+    New-Item -ItemType Directory -Force $stateDir | Out-Null
+    Set-Content $file $login
+    $login
+}
+
+# A backup label is <person>.<computer>. Labels from before this have no person and are the owner's.
+function Test-OwnBackup($label, $person) {
+    if ($label.Contains('.')) { return $label.StartsWith("$person.", 'OrdinalIgnoreCase') }
+    $person -eq 'StewartScottRogers'
+}

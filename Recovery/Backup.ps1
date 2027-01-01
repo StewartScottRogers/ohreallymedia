@@ -20,7 +20,8 @@ $env:GCM_INTERACTIVE = 'never'
 New-Item -ItemType Directory -Force $StateDir | Out-Null
 $idFile = Join-Path $StateDir 'computer-id'
 if (-not (Test-Path $idFile)) { [guid]::NewGuid().ToString('N').Substring(0, 8) | Set-Content $idFile }
-$id = (Get-Content $idFile -Raw).Trim()
+. "$PSScriptRoot\Common.ps1"
+$id = "$(Get-Person $StateDir).$((Get-Content $idFile -Raw).Trim())"
 
 $secretNames = '(^|/)(\.env(\..*)?|credentials\.json|\.credentials\.json|id_rsa|id_ed25519)$|\.(pfx|p12|pem|key|snk)$'
 $secretText = 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60}|sk-ant-[A-Za-z0-9_\-]{20}|AKIA[0-9A-Z]{16}|xox[abpr]-[0-9A-Za-z\-]{20}|oy2[a-z0-9]{43}'
@@ -35,12 +36,17 @@ function Invoke-Git([string]$dir) {
 }
 
 # Why a file must not be published, or nothing when it may be.
+# The notes, memory and settings are meant to be public, so personal email addresses are held back from them.
+$personal = '[A-Za-z0-9._%+-]+@(?!users\.noreply\.github\.com|anthropic\.com|example\.)[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.(com|net|org|io|dev|me)\b'
+
 function Get-Refusal($dir, $spec, $path) {
     if ($path -match $secretNames) { return 'secret file name' }
     $size = & git -C $dir cat-file -s $spec 2>$null
     if ($LASTEXITCODE -ne 0) { return $null }
     if ([long]$size -gt $MaxBytes) { return "larger than $MaxBytes bytes" }
-    if ((& git -C $dir cat-file blob $spec 2>$null | Out-String) -cmatch $secretText) { return 'looks like a secret' }
+    $text = & git -C $dir cat-file blob $spec 2>$null | Out-String
+    if ($text -cmatch $secretText) { return 'looks like a secret' }
+    if ($dir -eq $HomeRepo -and $text -match $personal) { return 'has a personal email address' }
 }
 
 # Refusals in commits that no remote has: pushing them would publish them.

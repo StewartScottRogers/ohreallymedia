@@ -40,6 +40,19 @@ if (-not $NoInstall) {
     }
 }
 
+if (-not $NoInstall) {
+    Step 'Your passwords'
+    $chrome = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
+    if ((Read-Host 'Are your passwords in Google Chrome? Y installs and opens it [Y/n]') -notmatch '^\s*n') {
+        if (-not (Test-Path $chrome)) { winget install -e --id Google.Chrome --silent --accept-package-agreements --accept-source-agreements }
+        if (Test-Path $chrome) {
+            $env:BROWSER = $chrome
+            Start-Process $chrome 'https://accounts.google.com'
+            Read-Host 'Sign in to Google in Chrome so that your passwords arrive, then press Enter' | Out-Null
+        }
+    }
+}
+
 Step 'Sign in to GitHub'
 $ErrorActionPreference = 'Continue'
 gh auth status *> $null
@@ -61,7 +74,8 @@ $saved = Join-Path $Root "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $ErrorActionPreference = 'Continue'
 foreach ($name in 'ohreallymedia', 'BookIdeas') {
     if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Root $name) $saved)) {
-        throw "$name could not be downloaded. Fix what it says above, then run Recover.cmd again."
+        if ($name -eq 'ohreallymedia') { throw "$name could not be downloaded. Fix what it says above, then run Recover.cmd again." }
+        "  The factory's notes are not open to this account; carrying on without them."
     }
 }
 $ErrorActionPreference = 'Stop'
@@ -83,7 +97,9 @@ if (-not $NoInstall) {
 }
 
 Step 'Restore memory, skills and settings'
-& (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome -ReposRoot $Root
+if (Test-Path (Join-Path $Root 'BookIdeas\.git')) {
+    & (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome -ReposRoot $Root
+}
 
 $skill = Join-Path $ClaudeHome 'skills\recover-dark-factory'
 New-Item -ItemType Directory -Force $skill | Out-Null

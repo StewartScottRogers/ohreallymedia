@@ -11,7 +11,9 @@ $ErrorActionPreference = 'Continue'
 if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
 $names = @((Get-Content $List -Raw | ConvertFrom-Json).PSObject.Properties.Name) + 'BookIdeas'
 $idFile = Join-Path $StateDir 'computer-id'
-$mine = if (Test-Path $idFile) { (Get-Content $idFile -Raw).Trim() }
+. "$PSScriptRoot\Common.ps1"
+$person = Get-Person $StateDir
+$mine = if (Test-Path $idFile) { "$person.$((Get-Content $idFile -Raw).Trim())" }
 
 $refs = foreach ($name in $names) {
     $dir = Join-Path $Root $name
@@ -25,7 +27,7 @@ $refs = foreach ($name in $names) {
     }
 }
 
-$others = @($refs | Where-Object id -ne $mine | Group-Object id |
+$others = @($refs | Where-Object { $_.id -ne $mine -and (Test-OwnBackup $_.id $person) } | Group-Object id |
     Sort-Object { ($_.Group | Measure-Object when -Maximum).Maximum } -Descending)
 if (-not $others) { 'No backup from another computer was found.'; exit 1 }
 foreach ($o in $others) {

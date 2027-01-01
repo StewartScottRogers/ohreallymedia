@@ -38,4 +38,11 @@ foreach ($name in $names) {
 }
 ''
 "In $Folder. Each repository's README and LICENSE say what it is and what you may do with it."
+if ($failed -eq 0) {
+    ''
+    if ((Read-Host 'Do you want to sign in and set up this computer to run a factory? Enter for no [y/N]') -match '^\s*y') {
+        powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Folder 'ohreallymedia\Recovery\Recover.ps1') -Root $Folder
+        exit $LASTEXITCODE
+    }
+}
 exit [int]($failed -gt 0)

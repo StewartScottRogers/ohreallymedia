@@ -5,7 +5,8 @@ param(
     [string]$HomeRepo,
     [string]$ClaudeHome = (Join-Path $env:USERPROFILE '.claude'),
     # Where the Repos folder is on this computer.
-    [string]$ReposRoot
+    [string]$ReposRoot,
+    [string]$StateDir = (Join-Path $env:LOCALAPPDATA 'darkfactory')
 )
 $ErrorActionPreference = 'Stop'
 if (-not $ReposRoot) { $ReposRoot = Split-Path (Split-Path $PSScriptRoot) }
@@ -16,8 +17,11 @@ $slug = $ReposRoot -replace '[^A-Za-z0-9]', '-'
 
 git -C $HomeRepo fetch --quiet --force origin 'refs/backup/*:refs/backup/*'
 if ($LASTEXITCODE -ne 0) { throw 'Could not fetch the backups.' }
-$ref = git -C $HomeRepo for-each-ref --sort=-committerdate --format='%(refname)' 'refs/backup/*/home' | Select-Object -First 1
-if (-not $ref) { throw 'BookIdeas holds no backup of memory and skills.' }
+. "$PSScriptRoot\Common.ps1"
+$person = Get-Person $StateDir
+$ref = git -C $HomeRepo for-each-ref --sort=-committerdate --format='%(refname)' 'refs/backup/*/home' |
+    Where-Object { Test-OwnBackup ($_ -split '/')[2] $person } | Select-Object -First 1
+if (-not $ref) { "There is no backup of memory and settings for $person, so nothing was restored."; return }
 $when = git -C $HomeRepo log -1 --format=%cI $ref
 
 $work = Join-Path ([IO.Path]::GetTempPath()) "restore-$([guid]::NewGuid().ToString('N'))"
