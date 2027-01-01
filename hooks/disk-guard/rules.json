@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "minFreeGB": 20,
+  "stopGB": 15,
+  "heavy": {
+    "docker": ["build", "buildx build", "buildx bake", "builder build", "image build", "image pull", "pull", "run", "container run", "compose build", "compose pull", "compose up", "compose run"],
+    "podman": ["build", "image build", "image pull", "pull", "run", "container run", "compose build", "compose pull", "compose up", "compose run"],
+    "docker-compose": ["build", "pull", "up", "run"],
+    "dotnet": ["build", "publish", "pack", "test", "run"],
+    "cargo": ["build", "test", "run", "install"],
+    "cmake": ["--build"],
+    "msbuild": ["*"],
+    "gradle": ["*"],
+    "gradlew": ["*"],
+    "mvn": ["*"]
+  }
+}

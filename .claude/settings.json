@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|PowerShell|Monitor",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$CLAUDE_PROJECT_DIR/compat/door.js\" \"$CLAUDE_PROJECT_DIR/hooks/disk-guard\"",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

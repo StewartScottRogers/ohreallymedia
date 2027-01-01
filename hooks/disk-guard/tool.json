@@ -1,0 +1,11 @@
+{
+  "name": "disk-guard",
+  "version": "0.1.0",
+  "kind": "guard",
+  "entry": "guard.js",
+  "timeoutMs": 5000,
+  "testedOn": ["claude-code 2.1.358 on Windows 11"],
+  "sample": { "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": { "command": "docker build ." } },
+  "needs": ["tool_input", "tool_input.command"],
+  "hook": { "event": "PreToolUse", "matcher": "Bash|PowerShell|Monitor", "timeout": 15 }
+}
