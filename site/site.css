@@ -157,52 +157,78 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .sample-recipe .cols > div { min-width: 0; }
 .sample-recipe .cols p { margin: 0 0 18px; }
 
-/* Org chart: nested lists. Each box is indented under the box it reports to; wide, what it decides and where its work is
-   stand in two columns that line up down the page. */
+/* Org chart: one tree of nested lists. Each role has one line, indented under the role it reports to and joined to it
+   by a line, and its details under it. This part needs no script: everything shows. */
 .org-key { list-style: none; margin: 18px 0 0; padding: 0; font: 15px/1.5 var(--font-heading); color: var(--muted); }
 .org-key li { margin: 0 0 6px; }
-.org-key .tag, .org .tag, .org-repositories .tag { margin: 0 4px 0 0; }
+.org-key .tag { margin: 0 4px 0 0; }
 .tag.person { border-color: var(--ink); color: var(--ink); }
 .tag.main { background: var(--accent); color: var(--bar-bg); }
 .org-decisions { margin-bottom: 8px; }
 .org-decisions .card ul { margin: 0; padding-left: 20px; }
 .org-decisions .card:first-child { border-top-color: var(--ink); }
+.org-explorer { --indent: 18px; margin-bottom: 28px; }
 .org, .org ul { list-style: none; margin: 0; padding: 0; }
-.org { margin-bottom: 28px; }
-.org ul { padding-left: 28px; }
-.org li { position: relative; padding-top: 10px; }
-.org .box { background: var(--paper); border-left: 4px solid var(--rule); padding: 10px 14px; font: 15px/1.4 var(--font-heading); overflow-wrap: break-word; }
-.org .box.main { border-left-color: var(--accent); }
-.org .box.person { border-left-color: var(--ink); }
-.org .box strong { font-size: 17px; margin-right: 6px; }
-.org .who, .org .cell { display: block; }
-.org .cell { margin-top: 6px; }
-.org .cell a { white-space: nowrap; }
-.org .does { display: block; color: var(--muted); margin-top: 4px; }
-.org .label { font: 700 11px/1.4 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
-.org ul > li::before { content: ""; position: absolute; left: -16px; top: 0; width: 16px; height: 32px;
-                       border-left: 2px solid var(--muted); border-bottom: 2px solid var(--muted); }
-.org ul > li:not(:last-child)::after { content: ""; position: absolute; left: -16px; top: 0; bottom: 0; border-left: 2px solid var(--muted); }
-.org-repositories { margin-bottom: 28px; align-items: start; }
-.org-repositories .card:target { outline: 3px solid var(--accent); outline-offset: 2px; }
-.org-repositories summary { cursor: pointer; font: 15px/1.5 var(--font-heading); }
-.org-repositories h4 { font: 700 15px/1.3 var(--font-heading); margin: 14px 0 4px; }
-.org-repositories details ul { margin: 0; padding-left: 20px; }
+.org ul { padding-left: var(--indent); }
+.org li { position: relative; }
+.org .row { display: flex; align-items: baseline; gap: 8px; padding: 7px 8px 7px 6px;
+            border-radius: var(--radius); font: 15px/1.3 var(--font-heading); overflow-wrap: anywhere; }
+.org .name { min-width: 0; }
+.org .tag { flex: none; margin: 0; padding: 3px 5px; font-size: 10px; letter-spacing: .06em; }
+.org .count { flex: none; color: var(--muted); }
+.org ul > li::before { content: ""; position: absolute; left: calc(10px - var(--indent)); top: 0; width: calc(var(--indent) - 12px); height: 17px;
+                       border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
+.org ul > li:not(:last-child)::after { content: ""; position: absolute; left: calc(10px - var(--indent)); top: 0; bottom: 0; border-left: 1px solid var(--muted); }
+.org .details, .org-panel { font: 15px/1.45 var(--font-heading); overflow-wrap: break-word; }
+.org .details { margin: 0 0 8px 6px; padding: 0 10px; border-left: 3px solid var(--rule); }
+.org .details p, .org-panel p { margin: 0 0 6px; color: var(--muted); }
+.org .details dl, .org-panel dl { margin: 0; }
+.org .details dt, .org-panel dt { font: 700 11px/1.4 var(--font-heading); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.org .details dd, .org-panel dd { margin: 0 0 6px; }
+.org .details dd a, .org-panel dd a { white-space: nowrap; }
+.org-explorer:not(.tree) .listed > .details { margin-bottom: 0; }
+.org-explorer:not(.tree) .listed > .details dl { display: none; }
+.org li:target > .row { outline: 3px solid var(--accent); outline-offset: -3px; }
+.org-panel { display: none; }
 @media (min-width: 900px) {
-  .org .box { display: grid; grid-template-columns: minmax(0, 1fr) 290px 190px; gap: 0 22px; align-items: start; }
-  .org .cell { margin-top: 0; }
-  .org .label { display: block; }
+  .org-explorer { --indent: 24px; }
+  .org .row { font-size: 16px; }
+  .org .tag { padding: 4px 6px; font-size: 11px; letter-spacing: .12em; }
 }
-/* The expand and collapse buttons, which org-chart.js adds: a row above the chart, one above the repositories, and one
-   at the foot of every box that has reports. The arrow points down when the reports show and right when they are hidden. */
+
+/* What org-chart.js adds: the arrows, which point down at an open role and right at a closed one, the two buttons above
+   the tree, and the panel of details. Wide, the panel stands beside the tree and stays in view; narrow, the details of
+   the chosen role show under its line. Printed, everything shows. */
 .org-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; font: 600 13px/1.2 var(--font-heading); color: var(--muted); }
-.org .org-controls { grid-column: 1 / -1; margin: 8px 0 0; }
 .org-controls button { cursor: pointer; background: transparent; color: var(--ink); border: 1px solid var(--muted); border-radius: var(--radius);
-                       font: inherit; min-height: 28px; padding: 4px 7px; }
+                       font: inherit; min-height: 32px; padding: 4px 10px; }
 .org-controls button:hover { background: var(--ink); color: var(--sand); }
 .org-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.org-controls .toggle { font-weight: 700; }
-.org-controls .toggle::before { content: ""; display: inline-block; width: 7px; height: 7px; margin: 0 8px 2px 1px;
-                                border-right: 2px solid; border-bottom: 2px solid; transform: rotate(45deg); }
-.org-controls .toggle[aria-expanded="false"]::before { transform: rotate(-45deg); margin-bottom: 1px; }
-@media print { .org-controls { display: none; } }
+.org-hint { margin: 0 0 12px; font: 14px/1.4 var(--font-heading); color: var(--muted); }
+.tree .row { position: relative; padding-left: 24px; cursor: pointer; }
+.tree .row:hover { background: var(--paper); }
+.tree li[aria-selected="true"] > .row { background: var(--paper); box-shadow: inset 0 0 0 2px var(--rule), inset 4px 0 0 var(--accent); }
+.tree li { outline: none; }
+.tree li:focus-visible > .row { outline: 3px solid var(--accent); outline-offset: -3px; }
+.tree li:not([aria-expanded])::before { width: calc(var(--indent) + 8px); }
+.tree .twisty { position: absolute; left: 0; top: 0; width: 22px; height: 100%; min-height: 34px; user-select: none; }
+.tree .twisty::before { content: ""; position: absolute; left: 6px; top: 12px; width: 6px; height: 6px;
+                        border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
+.tree [aria-expanded="false"] > .row .twisty::before { transform: rotate(-45deg); left: 4px; top: 13px; }
+.tree .twisty:hover::before { border-color: var(--accent); }
+.org-panel h3 { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 700 19px/1.25 var(--font-heading); }
+.org-panel .tag { margin: 0; padding: 5px 9px; font-size: 12px; }
+@media screen {
+  .tree .details { display: none; }
+  .tree [aria-expanded="false"] > ul { display: none; }
+  .tree li[aria-selected="true"] > .details { display: block; margin-left: 24px; padding: 8px 10px 2px; background: var(--paper); border-left-color: var(--accent); }
+}
+@media screen and (min-width: 900px) {
+  .org-explorer.tree { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }
+  .tree li[aria-selected="true"] > .details { display: none; }
+  .org-panel { display: block; position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; background: var(--paper);
+               border-top: 4px solid var(--accent); border-radius: var(--radius); padding: 16px 18px 10px; }
+  .org-panel dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0 14px; }
+  .org-panel dt { padding-top: 3px; }
+}
+@media print { .org-controls, .org-hint, .tree .twisty { display: none; } }

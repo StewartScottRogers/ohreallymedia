@@ -621,20 +621,17 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 <div class="cols">{"".join(machine_readable_block(b) for b in BOOKS)}</div>
 """, "Machine-readable entry points for " + PUB["name"], "agents.html", crumbs=[("For AI agents", "agents.html")])
 
-# The org chart: nested lists, so it reads in order without CSS or JavaScript. Every box says whether it is a person, a main
-# agent or a sub-agent, what it decides and where its work is. A repository's main agent is put under the box it reports to.
-# org-chart.js adds the buttons that expand and collapse the chart and the sub-agent lists, which do nothing without it;
-# without it the chart is whole and each sub-agent list, a details element, still opens by itself.
+# The org chart: one tree of nested lists, so it reads in order without CSS or JavaScript. Every role has one line (its name
+# and whether it is a person, a main agent or a sub-agent) and, under it, its details: what it does and decides, whom it
+# reports to and where its work is. A repository's main agent is put under the role it reports to, and its sub-agents under
+# it, in folders by group. org-chart.js turns the lists into a tree that opens and closes like a folder explorer and shows
+# the details of the chosen role in a panel; without it everything is shown.
 ORGANIZATION_KINDS = {"person": "Person", "agent": "AI agent"}
 ORGANIZATION_ROLES = {"person": "Person", "main": "Main agent", "sub": "Sub-agent"}
 
 
 def org_anchor(repository):
     return "repository-" + repository["name"].lower()
-
-
-def org_sub_agents(repository):
-    return sum(len(group["titles"]) for group in repository.get("groups", []))
 
 
 def org_chart():
@@ -674,18 +671,58 @@ def org_links(links):
     return " · ".join(f'<a href="{e(link["url"])}">{e(link["label"])}</a>' for link in links)
 
 
-def org_box(node):
-    does = f'<span class="does">{e(node["does"])}</span>' if node.get("does") else ""
-    decides = f'<span class="cell"><span class="label">Decides</span> {e(node["decides"])}</span>' if node.get("decides") else ""
-    links = org_links(node.get("links", []))
+def org_details(does, rows):
+    """The details under a role's line: a sentence on what it does, then labelled rows. Empty rows are left out."""
+    rows = "".join(f"<dt>{label}</dt><dd>{value}</dd>" for label, value in rows if value)
+    return (f'<div class="details">{f"<p>{e(does)}</p>" if does else ""}{f"<dl>{rows}</dl>" if rows else ""}</div>')
+
+
+def org_item(classes, name, after, details, below="", anchor=""):
+    return (f'<li class="{classes}"{f" id={chr(34)}{e(anchor)}{chr(34)}" if anchor else ""}><div class="row">'
+            f'<strong class="name">{e(name)}</strong> {after}</div>{details}' + (f"<ul>{below}</ul>" if below else "") + "</li>")
+
+
+def org_group(group, titles, main):
+    """A folder of one main agent's sub-agents. A sub-agent is its title, or a title and one line on what it does."""
+    def sub_agent(entry):
+        title, does = (entry, None) if isinstance(entry, str) else (entry["title"], entry["does"])
+        return org_item("sub listed", title, org_tag("sub"),
+                        org_details(does, [("Reports to", e(main)), ("Group", e(group["label"]))]))
+    count = f'{len(titles)} sub-agent{"" if len(titles) == 1 else "s"}'
+    return org_item("group", group["label"], f'<span class="count">({len(titles)})</span>',
+                    org_details(f"{count} of the {main}.", []), "".join(sub_agent(title) for title in titles))
+
+
+def org_node(node, boss=None, charted=None):
+    """A role, its details and, under it, the roles that report to it. A role that is already in the chart is not
+    listed again among a repository's sub-agents."""
+    if charted is None:
+        def names(box):
+            return {box["name"]} | {name for report in box.get("reports", []) for name in names(report)}
+        charted = names(node)
     repository = node.get("repository")
-    if repository and org_sub_agents(repository):
-        links += f' · <a href="#{e(org_anchor(repository))}">{org_sub_agents(repository)} sub-agent{"" if org_sub_agents(repository) == 1 else "s"}</a>'
-    work = f'<span class="cell"><span class="label">Work</span> {links}</span>' if links else ""
-    reports = "".join(org_box(report) for report in node.get("reports", []))
-    return (f'<li><div class="box {e(org_role(node))}"><span class="who"><strong>{e(node["name"])}</strong> '
-            f'{org_tag(org_role(node))}{does}</span>{decides}{work}</div>'
-            + (f"<ul>{reports}</ul>" if reports else "") + "</li>")
+    groups = []
+    if repository:
+        for group in repository.get("groups", []):
+            titles = [title for title in group["titles"] if (title if isinstance(title, str) else title["title"]) not in charted]
+            if titles:
+                groups.append((group, titles))
+    home = ""
+    if repository:
+        home = e(repository["name"])
+        if repository.get("book"):
+            home = f'<a href="books/{e(repository["book"])}.html">{home}</a>'
+    sub_agents = ""
+    if repository:
+        sub_agents = (f"{sum(len(titles) for _, titles in groups)}: "
+                      + " · ".join(f'{e(group["label"])} {len(titles)}' for group, titles in groups)) if groups else "None"
+    details = org_details(node.get("does"), [("Decides", e(node.get("decides") or "")), ("Reports to", e(boss or "")),
+                                             ("Repository", home), ("Work", org_links(node.get("links", []))),
+                                             ("Sub-agents", sub_agents)])
+    below = ("".join(org_node(report, node["name"], charted) for report in node.get("reports", []))
+             + "".join(org_group(group, titles, node["name"]) for group, titles in groups))
+    return org_item(org_role(node), node["name"], org_tag(org_role(node)), details, below,
+                    org_anchor(repository) if repository else "")
 
 
 def org_decision(decision):
@@ -693,37 +730,9 @@ def org_decision(decision):
             f'<ul>{"".join(f"<li>{e(item)}</li>" for item in decision["items"])}</ul></div>')
 
 
-def org_sub_agent(entry):
-    """A sub-agent is its title, or a title and one line on what it does."""
-    return e(entry) if isinstance(entry, str) else f'<b>{e(entry["title"])}</b>: {e(entry["does"])}'
-
-
-def org_repository(repository):
-    name = e(repository["name"])
-    if repository.get("book"):
-        name = f'<a href="books/{e(repository["book"])}.html">{name}</a>'
-    main = repository["main"]
-    groups = repository.get("groups", [])
-    listed = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{org_sub_agent(title)}</li>" for title in group["titles"])}</ul>'
-                     for group in groups)
-    counts = " · ".join(f'{e(group["label"])} {len(group["titles"])}' for group in groups)
-    return (f'<div class="card" id="{e(org_anchor(repository))}"><h3>{name}</h3>'
-            f'<p>{org_tag("main")} <strong>{e(main["title"])}</strong><br>Reports to {"" if main["reports_to"] == ORGANIZATION["chart"]["name"] else "the "}{e(main["reports_to"])}.<br>'
-            f'{org_links(main.get("links", []))}</p>'
-            + (f'<details><summary>{org_tag("sub")} {org_sub_agents(repository)}: {counts}</summary>{listed}</details>'
-               if groups else "<p>No sub-agents.</p>") + "</div>")
-
-
-def org_family(family):
-    members = [repository for repository in ORGANIZATION["repositories"] if repository["family"] == family]
-    return (f'<h3>{e(family)} and its software</h3>'
-            f'<div class="cols org-repositories">{"".join(org_repository(repository) for repository in members)}</div>')
-
-
 if ORGANIZATION:
     ORGANIZATION_CHART = org_chart()
     key = "".join(f'<li>{org_tag(entry["kind"])} {e(entry["means"])}</li>' for entry in ORGANIZATION["key"])
-    families = list(dict.fromkeys(repository["family"] for repository in ORGANIZATION["repositories"]))
     page("org-chart.html", "Org chart | " + PUB["name"], f"""
 <section class="hero"><h1>Org chart</h1>
 <p class="lede">{e(ORGANIZATION['intro'])}</p>
@@ -732,11 +741,9 @@ if ORGANIZATION:
 <div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
 <h2>Who reports to whom</h2>
 <p>{e(ORGANIZATION['reporting_rule'])}</p>
-<ul class="org">{org_box(ORGANIZATION_CHART)}</ul>
+<div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
 <p>{e(ORGANIZATION['note'])}</p>
-<h2>Repositories and their sub-agents</h2>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
-{"".join(org_family(family) for family in families)}
 <script src="org-chart.js" defer></script>
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 

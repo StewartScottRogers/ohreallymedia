@@ -429,7 +429,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31).",
+    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01).",
     "key": [
       {
         "tag": "Person",
@@ -471,7 +471,7 @@
           "Claims, once checked",
           "Merging",
           "Agents, titles and process",
-          "Routine approvals in a repository whose rules delegate them"
+          "Routine approvals for the Cookbook Authors, who approve for their Software Engineers"
         ]
       }
     ],
@@ -590,7 +590,7 @@
           "title": "Surly Cookbook Author",
           "reports_to": "Chief of Staff",
           "does": "Writes Surly, the cookbook for Curl and Surl.",
-          "decides": "Routine work on the book. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the book, and routine approvals for its Software Engineers. Takes its own approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Read the book",
@@ -634,7 +634,7 @@
           "title": "Curl Software Engineer",
           "reports_to": "Surly Cookbook Author",
           "does": "Builds Curl, the curl command-line client rewritten in C#.",
-          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the software. Takes routine approvals from the Surly Cookbook Author.",
           "links": [
             {
               "label": "Source",
@@ -695,7 +695,7 @@
           "title": "Surl Software Engineer",
           "reports_to": "Surly Cookbook Author",
           "does": "Builds Surl, the server that answers Curl.",
-          "decides": "Routine work on the software. Approvals come from Stewart.",
+          "decides": "Routine work on the software. Takes routine approvals from the Surly Cookbook Author.",
           "links": [
             {
               "label": "Source",
@@ -753,7 +753,7 @@
           "title": "Snippy Cookbook Author",
           "reports_to": "Chief of Staff",
           "does": "Writes Snippy, the cookbook for Snip.",
-          "decides": "Routine work on the book. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the book, and routine approvals for its Software Engineer. Takes its own approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Read the book",
@@ -785,7 +785,7 @@
           "title": "Snip Software Engineer",
           "reports_to": "Snippy Cookbook Author",
           "does": "Builds Snip, ten file and data tools behind one command.",
-          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the software. Takes routine approvals from the Snippy Cookbook Author.",
           "links": [
             {
               "label": "Source",
@@ -846,7 +846,7 @@
           "title": "ScOWLy Cookbook Author",
           "reports_to": "Chief of Staff",
           "does": "Writes ScOWLy, the cookbook for ScOWL.",
-          "decides": "Routine work on the book. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the book, and routine approvals for its Software Engineers. Takes its own approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Read the book",
@@ -891,7 +891,7 @@
           "title": "ScOWL Software Engineer",
           "reports_to": "ScOWLy Cookbook Author",
           "does": "Builds ScOWL, answers about your data by what it means.",
-          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
           "links": [
             {
               "label": "Source",
@@ -965,7 +965,7 @@
           "title": "ScOWL-Nest Software Engineer",
           "reports_to": "ScOWLy Cookbook Author",
           "does": "Builds ScOWL-Nest, throwaway test databases for AI programming agents.",
-          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
           "links": [
             {
               "label": "Source",
@@ -986,7 +986,7 @@
           "title": "ScOWL-Wisdom Software Engineer",
           "reports_to": "ScOWLy Cookbook Author",
           "does": "Builds ScOWL-Wisdom, the ontologies for ScOWL.",
-          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
+          "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
           "links": [
             {
               "label": "Source",
