@@ -57,6 +57,21 @@ FOOTER = ("Copyright (c) 2027 Stewart Rogers. Book text is under "
           + (f' · Editor: <a href="{e(EDITOR["url"])}" rel="author">{e(EDITOR["name"])} on LinkedIn</a>' if EDITOR.get("url") else "")
           + ("." if PUB.get("email") or EDITOR.get("url") else ""))
 
+# The home page's easter egg (Stewart, 2027-01-01): a tiny Piggy in the bottom corner, a plain link to a video.
+# Nothing is loaded from the video's site until the reader follows the link. The drawing is the Artist's
+# piggy-egg.svg (Copyright (c) 2027 Stewart Rogers), inline so that it takes the colour of the text around it.
+EGG_URL = "https://www.youtube.com/watch?v=vPZ7Ow742qI"
+EGG_LABEL = "Piggy: opens a YouTube video in a new tab"
+EGG = (f'<a class="egg" href="{EGG_URL}" target="_blank" rel="noopener nofollow" aria-label="{EGG_LABEL}" title="{EGG_LABEL}">'
+       '<svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">'
+       '<path d="M3 3C8 2.5 12.5 4.5 14 8.5L7 13C4 10.500 2.600 7 3 3Z"/>'
+       '<path d="M29 3C24 2.5 19.5 4.5 18 8.5L25 13C28 10.500 29.400 7 29 3Z"/>'
+       '<path fill-rule="evenodd" d="M16 6C23.5 6 29 11 29 17.5C29 24.5 23.5 29.5 16 29.5C8.500 29.5 3 24.5 3 17.5C3 11 8.500 6 16 6Z'
+       'M10.600 12.200a2 2.200 0 1 0 .01 0ZM21.400 12.200a2 2.200 0 1 0 .01 0Z'
+       'M16 16.400C20.200 16.400 23 18.400 23 21.200C23 24 20.200 26 16 26C11.800 26 9 24 9 21.200C9 18.400 11.800 16.400 16 16.400Z"/>'
+       '<ellipse cx="13.300" cy="21.200" rx="1.500" ry="2.100"/><ellipse cx="18.700" cy="21.200" rx="1.500" ry="2.100"/>'
+       '</svg></a>')
+
 VERIFICATION_META_NAMES = {
     "google": "google-site-verification",
     "bing": "msvalidate.01",
@@ -341,7 +356,8 @@ PREVIOUS_LASTMODS = previous_lastmods()
 
 
 def page(path, title, body, description, current="", *, overrides=None, og_type="website", page_type="WebPage",
-         crumbs=(), main_entity=None, extra_og=(), in_sitemap=True, root_relative=False, banner=""):
+         crumbs=(), main_entity=None, extra_og=(), in_sitemap=True, root_relative=False, banner="",
+         footer_extra=""):
     """Writes one page. overrides comes from catalog.json (pages.<path> or a book's seo block)."""
     overrides = {**PAGE_OVERRIDES.get(path, {}), **(overrides or {})}
     title = first_non_empty(overrides.get("title"), title)
@@ -394,7 +410,7 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 {banner}<main class="wrap">
 {body}
 </main>
-<footer><div class="wrap">{FOOTER}</div></footer>
+<footer><div class="wrap">{FOOTER}{footer_extra}</div></footer>
 </body>
 </html>
 """
@@ -598,7 +614,7 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 {tabs}
 </div>
 <script src="{asset("shelf.js")}"></script>
-""", PUB["description"], main_entity=book_list_schema())
+""", PUB["description"], main_entity=book_list_schema(), footer_extra=EGG)
 
 # Catalog: a section for each category, with its line. A category without a book says what is being started.
 def catalog_section(kind):

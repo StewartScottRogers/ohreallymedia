@@ -66,6 +66,12 @@ pre.command { white-space: pre-wrap; overflow-wrap: anywhere; }  /* one long lin
 
 footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40px; font: 14px/1.5 var(--font-heading); color: var(--muted); }
 
+/* The home page's easter egg: a tiny Piggy in the bottom corner. Quiet until pointed at or reached with Tab. */
+.egg { display: block; width: 24px; height: 24px; margin: 8px 0 0 auto; padding: 3px; color: var(--muted); opacity: .45; border-radius: var(--radius); }
+.egg svg { display: block; }
+.egg:hover, .egg:focus-visible { color: var(--accent); opacity: 1; }
+.egg:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 @media (max-width: 700px) { .title-block { grid-template-columns: 1fr; } }
 
 /* A cover with a film in it: the still holds the space, the film plays over it, and the book's own picture,
