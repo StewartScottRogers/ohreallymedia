@@ -342,6 +342,7 @@ Handled	20270101T151737Z-Surly-to-ohreallymedia-C-is-at-9-7-GB-free-below-the-15
 Handled	20270101T151848Z-Surly-to-ohreallymedia-C-back-to-25-GB-free-stage-2-was-cut-short-9ed4f7a9-457653	b2f85ac2	1798816895
 Handled	20270101T152035Z-Surly-to-ohreallymedia-Found-the-disk-swing-a-full-Curl-build-35-GB-fre-9ed4f7a9-459436	b2f85ac2	1798816907
 Handled	20270101T152620Z-ScOWLy-to-ohreallymedia-URGENT-C-has-6-4-GB-free-ScOWL-and-ScOWLy-have-b8bba35d-466018	b2f85ac2	1798817253
+Handled	20270101T152636Z-ScOWLy-to-ohreallymedia-Re-Chain-of-command-approval-comes-from-the-lev-b8bba35d-466511	b2f85ac2	1798817265
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
