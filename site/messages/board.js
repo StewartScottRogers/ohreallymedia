@@ -55,7 +55,7 @@ function buildThreads(lists, nowSeconds) {
     if (nowSeconds - (list.claims.get(message.id) || 0) < CLAIM_SECONDS) return 'claimed';
     return 'waiting';
   };
-  /* A broadcast reaches every repository below its sender. One from a peer, a repository with no parent, reaches all the others. */
+  /* A broadcast reaches every repository below its sender. One from a repository with no parent reaches all the others. */
   const receiversOf = message => message.to === 'all'
     ? REPOSITORIES.filter(repository => repository !== message.from && (!PARENTS[message.from] || isBelow(repository, message.from))) : [message.to];
   const rootOf = message => {

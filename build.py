@@ -875,10 +875,13 @@ def org_node(node, boss=None, charted=None):
 
 
 def org_branches(chart):
-    """One sentence that names the chart's branches: the roles directly under the first one, which are equals."""
+    """One sentence that names the chart's branches: the roles directly under the first one, which are equals.
+    With one branch there is nothing to say."""
+    if len(chart["reports"]) < 2:
+        return ""
     names = [f'<strong>{e(report["name"])}</strong>' for report in chart["reports"]]
-    return (f'{number_word(len(names)).capitalize()} {"branch reports" if len(names) == 1 else "branches report"} to '
-            f'{e(chart["name"])}{"" if len(names) == 1 else ", side by side as equals"}: the {" and the ".join([", the ".join(names[:-1]), names[-1]] if len(names) > 1 else names)}.')
+    return (f'<p>{number_word(len(names)).capitalize()} branches report to {e(chart["name"])}, side by side as equals: '
+            f'the {" and the ".join([", the ".join(names[:-1]), names[-1]])}.</p>')
 
 
 def org_decision(decision):
@@ -897,7 +900,7 @@ if ORGANIZATION:
 <div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
 <h2>Who reports to whom</h2>
 <p>{e(ORGANIZATION['reporting_rule'])}</p>
-<p>{org_branches(ORGANIZATION_CHART)}</p>
+{org_branches(ORGANIZATION_CHART)}
 <div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
 <p>{e(ORGANIZATION['note'])}</p>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
