@@ -877,11 +877,7 @@ GITHUB_ACCOUNT = "https://github.com/StewartScottRogers/"
 RECOVERY_SOURCE = GITHUB_ACCOUNT + "ohreallymedia/blob/main/Recovery/"
 RECOVERY_RAW = "https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/"
 GET_FACTORY = RECOVERY_RAW + "Get-DarkFactory.cmd"
-# The ZIP of a repository's default branch: main here, master in the others.
-repository_zips = "".join(
-    f'<li><a href="{GITHUB_ACCOUNT}{e(name)}">{e(name)}</a>: '
-    f'<a href="{GITHUB_ACCOUNT}{e(name)}/archive/refs/heads/{"main" if name == "ohreallymedia" else "master"}.zip">ZIP</a></li>'
-    for name in MESSAGE_REPOSITORIES)
+repository_links = ", ".join(f'<a href="{GITHUB_ACCOUNT}{e(name)}">{e(name)}</a>' for name in MESSAGE_REPOSITORIES)
 recovery_built = [
     "A backup every 30 minutes of work that is not on GitHub yet.",
     "A check of what a computer needs, which installs what is missing.",
@@ -899,31 +895,31 @@ page("recovery.html", "Recovery | " + PUB["name"], f"""
 <p class="lede">Anyone can download the dark factory. A team member can set up a computer to work in it. Its owner can put it back on a new computer. This is a first version and it will grow.</p></section>
 
 <section id="get"><h2>Anyone: get the dark factory</h2>
-<p>The dark factory is the set of repositories in which AI agents write and test the software and books of {e(PUB['name'])}, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. One download copies all {number_word(len(MESSAGE_REPOSITORIES))} of its public repositories, with no sign-in and no GitHub account.</p>
+<p>The dark factory is the set of repositories in which AI agents write and test the software and books of {e(PUB['name'])}, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. One download copies the factory’s {number_word(len(MESSAGE_REPOSITORIES))} repositories and nothing else. It needs no GitHub account and no sign-in.</p>
 <p class="notice"><strong>It overwrites changes in copies you already have.</strong> A repository that is already in the folder is made to match GitHub. Its changed files and unpushed commits are saved to <code>Repos\\_saved</code> first.</p>
 <p class="cta"><a href="{GET_FACTORY}">Get-DarkFactory.cmd</a></p>
 <p>Right-click the button, choose <em>Save link as</em>, then double-click the saved file. Or paste this line into PowerShell:</p>
 <pre class="command">irm {GET_FACTORY} -OutFile $HOME\\Get-DarkFactory.cmd; &amp; $HOME\\Get-DarkFactory.cmd</pre>
 <ul>
+<li>It first asks whether you have a GitHub account to sign in with, and waits for <code>y</code> or <code>n</code>. With <code>n</code> it downloads with plain Git, and needs no account and no sign-in. With <code>y</code> it installs the GitHub CLI if it is missing, signs you in and downloads with that.</li>
 <li>Folder: an existing <code>Repos</code> or <code>Repo</code> folder at the top of a permanently installed drive is used. Otherwise it makes <code>Repos</code> on a suitable drive: permanently installed (no USB, CD or network drive), formatted NTFS or ReFS, writable, and with 20 GB free. With more than one such drive it shows a numbered list, and <code>C:</code> is the default.</li>
 <li>GitHub wins. A repository already in the folder is overwritten to match the main branch on GitHub, after its changed files and unpushed commits are saved to <code>Repos\\_saved</code>. If saving fails, that repository is left as it was. Files that GitHub does not have stay.</li>
 <li>It refuses to run while it finds Claude sessions running in that folder.</li>
 <li>It needs Windows. The copies take about 3 GB. If Git is missing, it installs Git with winget, or asks you to install Git when winget is missing too.</li>
-<li>At the end it asks whether to set up this computer to run a factory. Press Enter for no: then it starts nothing and changes no other settings.</li>
+<li>After <code>n</code> it asks nothing more, starts nothing and changes no other settings. Only after <code>y</code> does it ask, at the end, whether to set up this computer to run a factory; Enter means no.</li>
 <li>It runs <a href="{RECOVERY_SOURCE}Get-DarkFactory.ps1">Get-DarkFactory.ps1</a> and <a href="{RECOVERY_SOURCE}Common.ps1">Common.ps1</a>, which you can read first.</li>
 </ul>
-<h3>Or one repository at a time</h3>
-<p>Each ZIP holds the current files of one repository, without its history.</p>
-<ul>{repository_zips}</ul>
+<p>The repositories: {repository_links}.</p>
 <p>Each repository’s LICENSE file says what may be done with it. ohreallymedia has no licence file at present.</p>
 <p>Private notes, memory, settings and sign-ins are not included.</p></section>
 
 <section id="team"><h2>Team member: set up a factory</h2>
 <p>For someone who will work in the factory. You need access that the owner grants. These scripts do not assign repositories to anyone.</p>
 <ol>
-<li>Run the download above. When every repository has arrived, it asks whether to sign in and set up this computer to run a factory. Enter means no; type <code>y</code> for yes.</li>
+<li>Run the download above and answer <code>y</code> to its first question. It installs the GitHub CLI if it is missing, and you sign in to GitHub with your own account.</li>
+<li>When every repository has arrived, it asks whether to set up this computer to run a factory. Enter means no; type <code>y</code> for yes.</li>
 <li>It asks whether your passwords are in Google Chrome. It waits for <code>y</code> or <code>n</code>: <code>y</code> installs and opens Chrome, <code>n</code> skips it, and you use your own password manager.</li>
-<li>Sign in to GitHub with your own account when it asks, and to Claude with your own account when Claude starts.</li>
+<li>Sign in to Claude with your own account when Claude starts.</li>
 <li>It installs the <a href="{RECOVERY_SOURCE}requirements.json">programs the factory needs</a>, some of which ask for an administrator, and starts the backup every 30 minutes.</li>
 <li>If the factory’s private notes are not open to your account, it says so, carries on without them and restores nothing from them.</li>
 </ol></section>
