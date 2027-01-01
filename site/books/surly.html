@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Surly: The Surl and Curl Cookbook | Oh Really Media</title>
-<meta name="description" content="1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.">
+<meta name="description" content="1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://www.ohreallymedia.com/books/surly.html">
 <meta name="google-site-verification" content="vtWLem4JG4mBi0NRA3YSlTGMWrUYi_hDRoWxpEK7xpM">
@@ -15,7 +15,7 @@
 <meta property="og:site_name" content="Oh Really Media">
 <meta property="og:type" content="book">
 <meta property="og:title" content="Surly: The Surl and Curl Cookbook | Oh Really Media">
-<meta property="og:description" content="1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.">
+<meta property="og:description" content="1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.">
 <meta property="og:url" content="https://www.ohreallymedia.com/books/surly.html">
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://www.ohreallymedia.com/assets/social/surly.png">
@@ -31,9 +31,10 @@
 <meta property="book:tag" content=".NET">
 <meta property="book:tag" content="executable documentation">
 <meta property="book:tag" content="cookbook">
+<meta property="book:tag" content="Model Context Protocol">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Surly: The Surl and Curl Cookbook | Oh Really Media">
-<meta name="twitter:description" content="1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.">
+<meta name="twitter:description" content="1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.">
 <meta name="twitter:image" content="https://www.ohreallymedia.com/assets/social/surly.png">
 <meta name="twitter:image:alt" content="Surly: The Surl and Curl Cookbook - Network documentation that proves its claims.">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -79,9 +80,12 @@
     ".NET",
     "executable documentation",
     "cookbook",
+    "Model Context Protocol",
     "command line",
     "files",
     "data",
+    "JSON",
+    "CSV",
     "ontology",
     "OWL",
     "RDF",
@@ -108,7 +112,7 @@
    "@id": "https://www.ohreallymedia.com/books/surly.html#webpage",
    "url": "https://www.ohreallymedia.com/books/surly.html",
    "name": "Surly: The Surl and Curl Cookbook | Oh Really Media",
-   "description": "1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
+   "description": "1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.",
    "isPartOf": {
     "@id": "https://www.ohreallymedia.com/#website"
    },
@@ -157,8 +161,8 @@
    "name": "Surly",
    "alternativeHeadline": "The Surl and Curl Cookbook",
    "headline": "Surly: The Surl and Curl Cookbook",
-   "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against exact releases of Surl and Curl, which the book names. It is written for three readers: people, AI agents and test runners.",
-   "abstract": "1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
+   "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against exact releases of Surl and Curl, which the book names. It is written for three readers: people, AI agents and test runners. Recipes come as two commands, as a C# program, or as an AI agent driving both programs over the Model Context Protocol (MCP).",
+   "abstract": "1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.",
    "url": "https://www.ohreallymedia.com/books/surly.html",
    "image": "https://www.ohreallymedia.com/assets/surly-cover.svg",
    "inLanguage": "en",
@@ -182,7 +186,7 @@
     "https://surly.ohreallymedia.com/llms.txt",
     "https://openlibrary.org/books/OL63760810M/Surly_The_Surl_and_Curl_Cookbook"
    ],
-   "keywords": "curl, HTTP, networking, C#, .NET, executable documentation, cookbook",
+   "keywords": "curl, HTTP, networking, C#, .NET, executable documentation, cookbook, Model Context Protocol",
    "datePublished": "2026-12-29"
   }
  ]
@@ -200,7 +204,7 @@
 <span class="tag">Released</span>
 <h1>Surly</h1>
 <p class="lede">The Surl and Curl Cookbook. Network documentation that proves its claims.</p>
-<p>Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against exact releases of Surl and Curl, which the book names. It is written for three readers: people, AI agents and test runners.</p>
+<p>Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against exact releases of Surl and Curl, which the book names. It is written for three readers: people, AI agents and test runners. Recipes come as two commands, as a C# program, or as an AI agent driving both programs over the Model Context Protocol (MCP).</p>
 <p class="credits">Surly would not exist without <a href="https://curl.se/">curl</a>. Daniel Stenberg created curl and libcurl and leads the project; hundreds of people have contributed to them. Surl and Curl are separate programs, not affiliated with or endorsed by the curl project.</p>
 <div class="facts"><div class="fact"><b>1,264</b><span>recipes</span></div><div class="fact"><b>9,691</b><span>checked claims</span></div><div class="fact"><b>42</b><span>protocols</span></div></div>
 <p class="notice">Surl, Curl and Surly are built by a dark factory, AI agents working with little to no human intervention, so they change at the speed of AI and have likely moved on since this page was written. The counts above are from 2026-12-31. <a href="https://surly.ohreallymedia.com/">The live book</a> always has the current ones.</p>

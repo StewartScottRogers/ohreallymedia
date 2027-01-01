@@ -395,16 +395,18 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
         sitemap_entries.append((page_url, lastmod))
 
 
-def card(b, up=""):
+def card(b, up="", with_summary=False):
+    """A book as a card: cover, stage, title and tagline. The catalog adds the summary, which says what is in the book."""
     stage = stage_of(b)
     stage_tag = f'<span class="tag">{e(stage["short"])}</span>' if stage else ""
+    summary = f'<p>{e(b["summary"])}</p>' if with_summary else ""
     return (f'<a class="book" href="{up}books/{e(b["slug"])}.html">'
             + cover_html(b, up, lazy=True)
             + f'<div class="info">{stage_tag}<h3>{e(b["title"])}: {e(b["subtitle"])}</h3>'
-            f'<p>{e(b["tagline"])}</p></div></a>')
+            f'<p>{e(b["tagline"])}</p>{summary}</div></a>')
 
 
-grid = '<div class="grid">' + "".join(card(b) for b in BOOKS) + "</div>"
+grid = '<div class="grid">' + "".join(card(b, with_summary=True) for b in BOOKS) + "</div>"
 
 NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 
@@ -450,11 +452,11 @@ def sample_recipe_html(b):
 sample_recipes = "\n".join(sample_recipe_html(b) for b in BOOKS if b.get("sample_recipe"))
 
 def shelf_book(b):
-    """One book on the home page's shelf: its cover, its title and its stage, linking to its page."""
+    """One book on the home page's shelf: its cover, its title, its tagline and its stage, linking to its page."""
     stage = stage_of(b)
     stage_tag = f'<span class="tag">{e(stage["label"])}: {e(stage["short"].lower())}</span>' if stage else ""
     return (f'<li><a href="books/{e(b["slug"])}.html" data-title="{e(b["title"])}">' + cover_html(b, "")
-            + f'<span class="caption"><strong>{e(b["title"])}: {e(b["subtitle"])}</strong>{stage_tag}</span></a></li>')
+            + f'<span class="caption"><strong>{e(b["title"])}: {e(b["subtitle"])}</strong><span class="tagline">{e(b["tagline"])}</span>{stage_tag}</span></a></li>')
 
 
 # The shelf: without JavaScript a row of covers that scrolls sideways. shelf.js turns it into a carousel, one cover
@@ -501,7 +503,7 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 
 # Catalog
 page("catalog.html", "Catalog | " + PUB["name"], f"""
-<section class="hero"><h1>Catalog</h1><p class="lede">Every title from {e(PUB['name'])}.</p></section>
+<section class="hero"><h1>Catalog of coding cookbooks</h1><p class="lede">Every title from {e(PUB['name'])}. Each is about open-source programs we build ourselves, with recipes that are run and checked.</p></section>
 {grid}
 """, "Catalog of coding cookbooks from " + PUB["name"], "catalog.html",
      page_type="CollectionPage", crumbs=[("Catalog", "catalog.html")], main_entity=book_list_schema())
@@ -550,18 +552,31 @@ for b in BOOKS:
          + [("book:tag", keyword) for keyword in book_seo.get("keywords", [])])
 
 # About
+def published_item(b):
+    """A book on the About page: a link to its page here, its stage in the words of the agents page, and its tagline."""
+    stage = stage_of(b)
+    stage_words = f' {e(stage["label"])}: {e(stage["short"].lower())}.' if stage else ""
+    return (f'<li><a href="books/{e(b["slug"])}.html">{e(b["title"])}: {e(b["subtitle"])}</a>.'
+            f'{stage_words} {e(b["tagline"])}</li>')
+
+
 page("about.html", "About | " + PUB["name"], f"""
-<section class="hero"><h1>About</h1>
+<section class="hero"><h1>About {e(PUB['name'])}</h1>
 <p class="lede">{e(PUB['name'])} publishes coding cookbooks: reference books for people and AI agents.</p></section>
 <div class="cols">
 <div class="card"><h3>Executable</h3><p>Examples are meant to be run, not just read.</p></div>
 <div class="card"><h3>Checked</h3><p>Claims are verified, and the observed result is printed next to each one.</p></div>
 <div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
+<h2>What we publish</h2>
+<p>Each cookbook is about open-source programs we build ourselves, and its recipes are checked against named releases of them.</p>
+<ul>{"".join(published_item(b) for b in BOOKS)}</ul>
+<h2>Who it is for</h2>
+<p>Developers who work at the command line or in C# on .NET, and AI agents that need commands they can run and results they can check. Recipes come as a command, as a C# program, or as an AI agent driving the program over the Model Context Protocol (MCP).</p>
 <h2>How it is made</h2>
 <p>Dark factories build the software and the books: AI agents write the work, test it and hand it on, and a person sets the direction.</p>
 {FACTORY_INVITATION}
-<p>Source: <a href="{e(PUB['github'])}">{e(PUB['github'])}</a></p>
+<p>Source of this website: <a href="{e(PUB['github'])}">ohreallymedia on GitHub</a></p>
 {f'<h2>Contact</h2>{chr(10)}<p>Editorial: <a href="mailto:{e(PUB["email"])}">{e(PUB["email"])}</a></p>' if PUB.get("email") else ""}
 {f'<p>Editor: <a href="{e(EDITOR["url"])}" rel="author">{e(EDITOR["name"])} on LinkedIn</a></p>' if EDITOR.get("url") else ""}
 """, PUB["description"], "about.html", page_type="AboutPage", crumbs=[("About", "about.html")],

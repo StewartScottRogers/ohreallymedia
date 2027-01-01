@@ -93,8 +93,8 @@
           31.5
         ]
       },
-      "summary": "1,264 executable recipes pairing a surl server with a curl client, each printing the observed result beside the claim it documents.",
-      "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against exact releases of Surl and Curl, which the book names. It is written for three readers: people, AI agents and test runners.",
+      "summary": "1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.",
+      "description": "Surly is a book and a corpus of executable recipes for two C# programs on .NET 10: Curl, a port of the original curl written in C, and Surl, its server-side mate. Every recipe pairs a server with a client and prints the observed result beside each claim, so the documentation proves itself. Its recipes are checked against exact releases of Surl and Curl, which the book names. It is written for three readers: people, AI agents and test runners. Recipes come as two commands, as a C# program, or as an AI agent driving both programs over the Model Context Protocol (MCP).",
       "credits": "Surly would not exist without [curl](https://curl.se/). Daniel Stenberg created curl and libcurl and leads the project; hundreds of people have contributed to them. Surl and Curl are separate programs, not affiliated with or endorsed by the curl project.",
       "facts": [
         {
@@ -156,7 +156,8 @@
           "C#",
           ".NET",
           "executable documentation",
-          "cookbook"
+          "cookbook",
+          "Model Context Protocol"
         ],
         "date_published": "2026-12-29",
         "isbn": "",
@@ -186,8 +187,8 @@
           31.5
         ]
       },
-      "summary": "348 executable recipes for Snip, one command line for finding, searching and shaping files and data.",
-      "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release.",
+      "summary": "348 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.",
+      "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release. Recipes come as a command, as a C# program, or as an AI agent driving Snip over the Model Context Protocol (MCP).",
       "credits": "Snippy is about Snip, and Snip follows the ideas and behaviour of these programs. Our thanks to the people who made them: [fd](https://github.com/sharkdp/fd), the fd developers; [eza](https://github.com/eza-community/eza), the eza community, after Benjamin Sago's exa; [ripgrep](https://github.com/BurntSushi/ripgrep), Andrew Gallant; [bat](https://github.com/sharkdp/bat), the bat developers; [fzf](https://github.com/junegunn/fzf), Junegunn Choi; [duff](https://github.com/elmindreda/duff), Camilla Löwy; [gdu](https://github.com/dundee/gdu), Daniel Milde; [csvkit](https://github.com/wireservice/csvkit), Christopher Groskopf and contributors; [jq](https://github.com/jqlang/jq), Stephen Dolan and contributors; [Miller](https://github.com/johnkerl/miller), John Kerl. None of them wrote or endorses this book.",
       "facts": [
         {
@@ -234,7 +235,10 @@
           "data",
           "C#",
           ".NET",
-          "cookbook"
+          "cookbook",
+          "JSON",
+          "CSV",
+          "Model Context Protocol"
         ],
         "date_published": "",
         "isbn": "",
@@ -262,8 +266,8 @@
           31.5
         ]
       },
-      "summary": "104 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
-      "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
+      "summary": "104 executable recipes for ScOWL, a .NET program that puts a map of what your data means on top of the database you already have.",
+      "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release. Recipes come as a command, as a C# program, or as an AI agent driving ScOWL over the Model Context Protocol (MCP).",
       "credits": "Palantir showed many businesses what an ontology can do as the foundation of a software platform, and its work is an influence on this book. ScOWL is built on open standards from the World Wide Web Consortium (W3C). ScOWLy is not connected with or endorsed by Palantir.",
       "facts": [
         {
@@ -320,7 +324,8 @@
           "database",
           "C#",
           ".NET",
-          "cookbook"
+          "cookbook",
+          "Model Context Protocol"
         ],
         "date_published": "",
         "isbn": "",
@@ -376,24 +381,24 @@
   },
   "cookbook_ideas": [
     {
-      "book": "Proving that a rewrite behaves like the original",
-      "software": "A new side-by-side runner that runs the old and the new program and reports the differences.",
-      "stage": "Recommended first"
-    },
-    {
       "book": "Concurrency bugs, made to happen and fixed",
       "software": "A port of PostgreSQL’s isolation tester that steps several database sessions through a bug.",
-      "stage": "Being considered"
-    },
-    {
-      "book": "Repairing and preventing garbled text",
-      "software": "A .NET port of ftfy, which repairs text decoded the wrong way.",
-      "stage": "Being considered"
+      "stage": "Recommended"
     },
     {
       "book": "Running coding agents in lanes",
       "software": "A new task board for unattended coding agents, from our own factory scripts.",
-      "stage": "Being considered"
+      "stage": "On hold"
+    },
+    {
+      "book": "Proving that a rewrite behaves like the original",
+      "software": "A new side-by-side runner that runs the old and the new program and reports the differences. On hold since 2027-01-01: an open-source tool already does much of this.",
+      "stage": "On hold"
+    },
+    {
+      "book": "Repairing and preventing garbled text",
+      "software": "A .NET port of ftfy, which repairs text decoded the wrong way. Rejected on 2027-01-01: a .NET port already exists.",
+      "stage": "Rejected"
     }
   ],
   "cookbook_shortlist": {
@@ -404,7 +409,7 @@
         "id": "security-29",
         "title": "The Least Privilege Database Cookbook",
         "label": "Recommended",
-        "why": "A search found no tool that works out a database's roles and grants from the queries the tests really run, and every result can be proved on a local database.",
+        "why": "We found only narrow tools, for PostgreSQL. Ours would cover several engines and prove each grant by running the tests again.",
         "risk": "Tests that miss some queries would give grants too narrow for production."
       },
       {
@@ -1003,12 +1008,12 @@
   "pages": {
     "index.html": {
       "headline": "Coding cookbooks that run.",
-      "lede": "Every recipe is a program that runs, and prints what happened beside what the book says will happen. Written to be read by people and consumed by AI agents.",
-      "description": "Coding cookbooks for people and AI agents, with checked, runnable recipes. Built by dark factories of AI agents that you can watch working."
+      "lede": "Every recipe is a program that runs, and prints what happened beside what the book says will happen. Each cookbook is about open-source programs we build ourselves, and is written to be read by people and consumed by AI agents.",
+      "description": "Coding cookbooks with runnable, checked recipes for our own open-source .NET programs. For people and AI agents, built by AI agents you can watch working."
     },
     "catalog.html": {
       "title": "Catalog of coding cookbooks | Oh Really Media",
-      "description": "Every coding cookbook from Oh Really Media: reference books with executable, checked examples for people and AI agents."
+      "description": "Every coding cookbook from Oh Really Media: runnable, checked recipes for our own open-source .NET programs, for people and AI agents."
     },
     "about.html": {
       "title": "About Oh Really Media | Executable coding cookbooks",
