@@ -33,6 +33,7 @@ videos." The first is https://www.youtube.com/watch?v=vPZ7Ow742qI ("SlopCore Awe
 2027-01-01: "approved, hide the easter egg"): first a tiny Piggy in a corner of the home page; at most one egg a page;
 Stewart supplies each video link; links only, no embedded player; a screen reader is told it opens a YouTube video;
 the Artist draws the hiding spots and the Web Developer places them.
+Stewart approves every egg before it is published (Stewart, 2027-01-01: "I will approve all easter eggs").
 
 ## Messages from the other repositories
 This repository exchanges messages with every linked repository, over GitHub (directly with its books,
