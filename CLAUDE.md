@@ -23,6 +23,9 @@ Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-W
 - Only Stewart's matters (above) reach Stewart. The answer comes back down the same chain and counts as Stewart's;
   for a release or a deletion it quotes the exact words and the date. Nothing is relayed that was not said.
 
+- AgentJig.Claude and AgentJiggy.Claude are outside the chain (Stewart, 2027-01-01): Stewart directs them from inside.
+  The Chief of Staff is always informed and may question them; it does not assign or approve their work.
+
 ## Messages from the other repositories
 This repository exchanges messages with every linked repository, over GitHub (directly with its books,
 by broadcast with the rest), whichever computer each is on.
