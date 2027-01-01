@@ -1,0 +1,5 @@
+<Configuration>
+  <!-- A clean, disposable Windows for rehearsing the recovery. Double-click it, then follow README.md from step 2. -->
+  <Networking>Enable</Networking>
+  <MemoryInMB>8192</MemoryInMB>
+</Configuration>

@@ -1,0 +1,97 @@
+# Takes a new or out-of-date Windows computer as far as Claude, ready to recover the dark factory.
+# Safe to run again after any failure. Runs in Windows PowerShell 5.1.
+param(
+    [string]$Root = 'C:\repos',
+    [string]$ClaudeHome = (Join-Path $env:USERPROFILE '.claude'),
+    # For testing: leave out installing, the backup schedule and starting Claude.
+    [switch]$NoInstall,
+    [switch]$NoSchedule,
+    [switch]$NoLaunch
+)
+$ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+
+function Step($text) { ''; "== $text" }
+function Update-Path {
+    $paths = [Environment]::GetEnvironmentVariable('Path', 'Machine'), [Environment]::GetEnvironmentVariable('Path', 'User'), $env:Path
+    $env:Path = (($paths -join ';') -split ';' | Where-Object { $_ } | Select-Object -Unique) -join ';'
+}
+function Has($name) { [bool](Get-Command $name -ErrorAction SilentlyContinue) }
+function Assert-Ok($what) { if ($LASTEXITCODE -ne 0) { throw "$what failed. Fix what it says above, then run Recover.cmd again." } }
+
+Update-Path
+if (-not $NoInstall) {
+    Step 'winget'
+    if (-not (Has winget)) {
+        Install-PackageProvider -Name NuGet -Force -Scope CurrentUser | Out-Null
+        Install-Module -Name Microsoft.WinGet.Client -Force -Scope CurrentUser -Repository PSGallery
+        Repair-WinGetPackageManager
+        Update-Path
+    }
+    if (-not (Has winget)) { throw "Install 'App Installer' from the Microsoft Store, then run Recover.cmd again." }
+
+    Step 'Git and GitHub CLI'
+    foreach ($tool in @(@('git', 'Git.Git'), @('gh', 'GitHub.cli'))) {
+        if (-not (Has $tool[0])) {
+            winget install -e --id $tool[1] --silent --accept-package-agreements --accept-source-agreements
+            Update-Path
+        }
+        if (-not (Has $tool[0])) { throw "$($tool[1]) did not install." }
+    }
+}
+
+Step 'Sign in to GitHub'
+$ErrorActionPreference = 'Continue'
+gh auth status *> $null
+if ($LASTEXITCODE -ne 0) { gh auth login --hostname github.com --git-protocol https --web; Assert-Ok 'The GitHub sign-in' }
+gh auth setup-git; Assert-Ok 'Setting up git for GitHub'
+$ErrorActionPreference = 'Stop'
+
+Step 'Download the publisher and the private notes'
+New-Item -ItemType Directory -Force $Root | Out-Null
+foreach ($name in 'ohreallymedia', 'BookIdeas') {
+    $dir = Join-Path $Root $name
+    $ErrorActionPreference = 'Continue'
+    if (Test-Path (Join-Path $dir '.git')) {
+        # An old checkout is only moved forward. Anything it holds that GitHub lacks stays where it is.
+        git -C $dir pull --ff-only --quiet
+        if ($LASTEXITCODE -ne 0) { "  $name was not updated; the recovery deals with it." }
+    }
+    else {
+        git clone --quiet "https://github.com/StewartScottRogers/$name.git" $dir
+        Assert-Ok "Downloading $name"
+    }
+    $ErrorActionPreference = 'Stop'
+    "  $dir"
+}
+$recovery = Join-Path $Root 'ohreallymedia\Recovery'
+if ($NoInstall) { $recovery = $PSScriptRoot }
+
+foreach ($key in 'user.name', 'user.email') {
+    if (-not (git config --global $key)) {
+        $value = Read-Host "Git $key for your commits"
+        if ($value) { git config --global $key $value }
+    }
+}
+
+if (-not $NoInstall) {
+    Step 'Install and update everything else'
+    # Missing items that need a person are listed at the end of the check; they do not stop the recovery.
+    powershell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $recovery 'Check-Computer.ps1') -Install
+    Update-Path
+}
+
+Step 'Restore memory, skills and settings'
+& (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome
+
+if (-not $NoSchedule) {
+    Step 'Start backing up this computer'
+    pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $recovery 'Register-Backup.ps1')
+}
+
+Step 'Ready for Claude'
+'Sign in when Claude asks, then type:  Recover the dark factory'
+if (-not $NoLaunch) {
+    Set-Location (Join-Path $Root 'ohreallymedia')
+    claude
+}
