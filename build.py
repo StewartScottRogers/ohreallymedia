@@ -869,10 +869,10 @@ def org_node(node, boss=None, charted=None):
 
 
 def org_branches(chart):
-    """One sentence that names the chart's branches: the roles directly under the first one."""
+    """One sentence that names the chart's branches: the roles directly under the first one, which are equals."""
     names = [f'<strong>{e(report["name"])}</strong>' for report in chart["reports"]]
     return (f'{number_word(len(names)).capitalize()} {"branch reports" if len(names) == 1 else "branches report"} to '
-            f'{e(chart["name"])}: the {" and the ".join([", the ".join(names[:-1]), names[-1]] if len(names) > 1 else names)}.')
+            f'{e(chart["name"])}{"" if len(names) == 1 else ", side by side as equals"}: the {" and the ".join([", the ".join(names[:-1]), names[-1]] if len(names) > 1 else names)}.')
 
 
 def org_decision(decision):

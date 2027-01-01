@@ -55,8 +55,9 @@ function buildThreads(lists, nowSeconds) {
     if (nowSeconds - (list.claims.get(message.id) || 0) < CLAIM_SECONDS) return 'claimed';
     return 'waiting';
   };
+  /* A broadcast reaches every repository below its sender. One from a peer, a repository with no parent, reaches all the others. */
   const receiversOf = message => message.to === 'all'
-    ? REPOSITORIES.filter(repository => isBelow(repository, message.from)) : [message.to];
+    ? REPOSITORIES.filter(repository => repository !== message.from && (!PARENTS[message.from] || isBelow(repository, message.from))) : [message.to];
   const rootOf = message => {
     const seen = new Set();
     while (message.replyTo && messages.has(message.replyTo) && !seen.has(message.id)) {
@@ -162,7 +163,7 @@ function startBoard() {
     line.append(make('span', 'message-type', message.type === 'reply' ? 'answer' : message.type),
                 make('span', 'message-age', ageOf(message.date, Date.now())));
     summary.append(recipientBand(message, receivers), line, make('span', 'message-subject', message.subject),
-      make('span', 'message-route', `${message.from} → ${message.to === 'all' ? 'everyone below' : message.to}${message.copy ? `, copy to ${message.copy}` : ''}`));
+      make('span', 'message-route', `${message.from} → ${message.to === 'all' ? (PARENTS[message.from] ? 'everyone below' : 'everyone') : message.to}${message.copy ? `, copy to ${message.copy}` : ''}`));
     if (message.to === 'all' || receivers[0].state === 'unknown') {
       const marks = make('span', 'message-marks');
       for (const { repository, state } of receivers) marks.append(make('span', `mark ${state}`, `${repository}: ${state}`));

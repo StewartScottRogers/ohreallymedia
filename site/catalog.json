@@ -432,7 +432,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). Five main agents are outside that chain. Stewart Rogers directs the Engineering Manager, the main agent of the repository AgentJig. It stands between Stewart and the AgentJig Software Engineer and the AgentJiggy Handbook Author of each pair of repositories, AgentJig.Claude with AgentJiggy.Claude and AgentJig.Herdr with AgentJiggy.Herdr. The Chief of Staff is informed, may question them, and decides when a finished tool is installed in the other repositories (Stewart, 2027-01-01).",
+    "reporting_rule": "Two main agents report to Stewart Rogers, as equals: the Chief of Staff and the Engineering Manager. Neither gives the other orders or approval, and each tells the other what affects it (Stewart, 2027-01-01). The Chief of Staff runs the company, the books and the factory: each Software Engineer reports to the Cookbook Author of the book its software belongs to, and the Cookbook Authors report to the Chief of Staff (Stewart, 2026-12-31). The Engineering Manager, the main agent of the repository AgentJig, runs the tools and the handbooks, over the AgentJig Software Engineer and the AgentJiggy Handbook Author of each pair of repositories, AgentJig.Claude with AgentJiggy.Claude and AgentJig.Herdr with AgentJiggy.Herdr. The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). A finished tool: the Engineering Manager decides that it is ready, the Chief of Staff decides when it goes into the Chief of Staff's repositories, and Stewart settles any disagreement. The Artist and the Book Quality Editor stay with the Chief of Staff, as shared services that the Engineering Manager may ask directly for handbook work.",
     "key": [
       {
         "tag": "Person",
@@ -462,11 +462,12 @@
           "Releasing packages, or sending anything else outside these repositories",
           "Loosening a safety check or a test gate",
           "A new project, product or book, and its name",
-          "What the Chief of Staff may decide"
+          "What the Chief of Staff may decide",
+          "A disagreement between the Chief of Staff and the Engineering Manager"
         ]
       },
       {
-        "heading": "The Chief of Staff decides the rest",
+        "heading": "The Chief of Staff decides",
         "kind": "main",
         "items": [
           "Publishing",
@@ -474,7 +475,16 @@
           "Claims, once checked",
           "Merging",
           "Agents, titles and process",
-          "Routine approvals for the Cookbook Authors, who approve for their Software Engineers"
+          "Routine approvals for the Cookbook Authors, who approve for their Software Engineers",
+          "When a finished tool goes into the Chief of Staff's repositories"
+        ]
+      },
+      {
+        "heading": "The Engineering Manager decides",
+        "kind": "main",
+        "items": [
+          "The running of the tools and the handbooks",
+          "When a tool is ready"
         ]
       }
     ],
@@ -488,8 +498,8 @@
           "name": "Chief of Staff",
           "kind": "agent",
           "role": "main",
-          "does": "Runs the company for Stewart. The main agent of this website's repository.",
-          "decides": "Everything that is not Stewart's: publishing, pages and design, merging, agents, titles and process.",
+          "does": "Runs the company, the books and the factory for Stewart. The main agent of this website's repository.",
+          "decides": "What is not Stewart's in the company, the books and the factory: publishing, pages and design, merging, agents, titles and process. The Engineering Manager is its equal: neither gives the other orders or approval. It decides when a finished tool goes into its own repositories.",
           "links": [
             {
               "label": "Messages",
@@ -509,7 +519,7 @@
               "name": "Book Quality Editor",
               "kind": "agent",
               "role": "sub",
-              "does": "Reviews the books, one at a time.",
+              "does": "Reviews the books, one at a time. A shared service: the Engineering Manager may ask it directly for handbook work.",
               "decides": "Nothing: it is read only and reports what it found."
             },
             {
@@ -546,7 +556,7 @@
                       "name": "Artist",
                       "kind": "agent",
                       "role": "sub",
-                      "does": "Draws covers and art for all the books, and keeps the asset register.",
+                      "does": "Draws covers and art for all the books, and keeps the asset register. A shared service: the Engineering Manager may ask it directly for handbook work.",
                       "decides": "Nothing: it hands its drawings over, changes no website or book, and never publishes."
                     }
                   ]
@@ -1028,8 +1038,8 @@
         "main": {
           "title": "Engineering Manager",
           "reports_to": "Stewart Rogers",
-          "does": "Stands between Stewart Rogers and the main agents of AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr.",
-          "decides": "Its work is directed by Stewart Rogers. It is outside the Chief of Staff's chain: the Chief of Staff is informed, may question it, and decides when a finished tool is installed in the other repositories.",
+          "does": "Runs the tools and the handbooks, over AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr. The main agent of the AgentJig repository.",
+          "decides": "When a tool is ready. It reports only to Stewart Rogers and is the Chief of Staff's equal: neither gives the other orders or approval, and each tells the other what affects it. The Chief of Staff decides when a finished tool goes into the Chief of Staff's repositories, and Stewart settles any disagreement.",
           "links": [
             {
               "label": "Source",
@@ -1046,7 +1056,7 @@
           "title": "AgentJig Software Engineer",
           "reports_to": "Engineering Manager",
           "does": "Builds AgentJig.Claude, extensions for Claude Code. The repository has just been set up, and nothing is released yet.",
-          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
+          "decides": "It reports to the Engineering Manager, who runs the tools and the handbooks.",
           "links": [
             {
               "label": "Source",
@@ -1063,7 +1073,7 @@
           "title": "AgentJiggy Handbook Author",
           "reports_to": "Engineering Manager",
           "does": "Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. The repository has just been set up, and no book is published yet.",
-          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
+          "decides": "It reports to the Engineering Manager, who runs the tools and the handbooks.",
           "links": [
             {
               "label": "Source",
@@ -1080,7 +1090,7 @@
           "title": "AgentJig Software Engineer",
           "reports_to": "Engineering Manager",
           "does": "Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. The repository has just been set up, and nothing is built or released yet.",
-          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
+          "decides": "It reports to the Engineering Manager, who runs the tools and the handbooks.",
           "links": [
             {
               "label": "Source",
@@ -1097,7 +1107,7 @@
           "title": "AgentJiggy Handbook Author",
           "reports_to": "Engineering Manager",
           "does": "Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, about AgentJig.Herdr. The repository has just been set up, and no book is published yet.",
-          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
+          "decides": "It reports to the Engineering Manager, who runs the tools and the handbooks.",
           "links": [
             {
               "label": "Source",
