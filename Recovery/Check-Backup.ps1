@@ -1,5 +1,6 @@
 # Says whether the backup is healthy. Exits 1, with the reasons, when it needs attention.
-$file = Join-Path $env:LOCALAPPDATA 'darkfactory\backup-status.json'
+param([string]$StateDir = (Join-Path $env:LOCALAPPDATA 'darkfactory'))
+$file = Join-Path $StateDir 'backup-status.json'
 if (-not (Test-Path $file)) { 'ALARM: no backup has finished on this computer.'; exit 1 }
 $status = Get-Content $file -Raw | ConvertFrom-Json
 $age = [int]((Get-Date).ToUniversalTime() - ([datetime]$status.finished).ToUniversalTime()).TotalMinutes

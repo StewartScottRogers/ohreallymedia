@@ -84,6 +84,10 @@ if (-not $NoInstall) {
 Step 'Restore memory, skills and settings'
 & (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome
 
+$skill = Join-Path $ClaudeHome 'skills\recover-dark-factory'
+New-Item -ItemType Directory -Force $skill | Out-Null
+Copy-Item (Join-Path $recovery 'skill\SKILL.md') $skill -Force
+
 if (-not $NoSchedule) {
     Step 'Start backing up this computer'
     pwsh -NoProfile -ExecutionPolicy Bypass -File (Join-Path $recovery 'Register-Backup.ps1')
