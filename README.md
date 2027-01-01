@@ -21,7 +21,7 @@ The visitors' way in to the dark factories: the tasks being worked on now, the t
 
 ### Recovery
 
-`recovery.html` says how anyone downloads the factory’s repositories, how a team member sets up a computer, how the owner recovers the factory on a new computer, and what is built and tested so far. Its text is in `build.py` and every claim comes from the scripts in `Recovery/` and `Recovery/README.md`: when one of them changes, change the page with it. The list of repositories follows `site/messages/repositories.json`.
+`recovery.html` says how anyone downloads the factory’s repositories and its notes, how a team member sets up a computer, how the owner recovers the factory on a new computer, and what is built and tested so far. Its text is in `build.py` and every claim comes from the scripts in `Recovery/` and `Recovery/README.md`: when one of them changes, change the page with it. The list of repositories follows `site/messages/repositories.json`.
 
 ### Cookbook ideas
 
