@@ -19,6 +19,10 @@ tool books when we create more of these books in the future."). They apply to ev
 Taken: Claude has hot pink, upright ears with one folded, an oval snout, amber eyes, raspberry `#C73E6E`. Herdr has
 peach, wide lop ears, a square-cut snout, green eyes, a herd bell, green `#2F7D4F`.
 
+## Licence
+As the cookbooks (Stewart, 2027-01-01: "Use what eer the existing books use."): the pig and the cover are all rights
+reserved, said in a THE MARK clause in the handbook's `LICENSE.txt`; the rest of the book keeps its own licence.
+
 ## Making one
 1. The Artist draws it (1200 by 1600, self-contained SVG) and checks it at full size and at 200 pixels wide, beside the
    other handbooks. Nothing on it may read as a stray letter.
