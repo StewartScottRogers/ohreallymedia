@@ -16,6 +16,13 @@ The main session here. You run the company for Stewart and own the outcome. Wher
   words to type.
 - Anything told to "everyone" reaches all nine repositories, or you say it did not.
 
+## Chain of command (Stewart, 2027-01-01)
+The org chart is the chain of command: Stewart, then the Chief of Staff, then the Cookbook Authors, then the Software
+Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-Wisdom to ScOWLy).
+- Each takes approval from the one directly above. What a level cannot decide goes up one level.
+- Only Stewart's matters (above) reach Stewart. The answer comes back down the same chain and counts as Stewart's;
+  for a release or a deletion it quotes the exact words and the date. Nothing is relayed that was not said.
+
 ## Messages from the other repositories
 This repository exchanges messages with every linked repository, over GitHub (directly with its books,
 by broadcast with the rest), whichever computer each is on.
