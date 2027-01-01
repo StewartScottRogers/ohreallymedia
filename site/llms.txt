@@ -71,6 +71,7 @@
     - Publishing Business Development Manager: AI agent, sub-agent; Proposes concepts for new books.; decides: The Cookbook Acquisitions Editor's direction. It starts no book.
       - Cookbook Acquisitions Editor: AI agent, sub-agent; Creates, sorts and records ideas for new cookbooks.; decides: Which ideas to recommend. It starts no book.
     - Delivery Manager: AI agent, sub-agent; Finds what is stuck across the repositories and chases it.; decides: Which blockers to chase, with its own messages. It approves nothing.
+    - Operations Manager: AI agent, sub-agent; Opens console tabs on the computer for the Chief of Staff and runs commands in them.; decides: Nothing: it never types an approval as Stewart or signs in anywhere.
     - Surly Cookbook Author: AI agent, main agent; Writes Surly, the cookbook for Curl and Surl.; decides: Routine work on the book, and routine approvals for its Software Engineers. Takes its own approvals from the Chief of Staff.
       - Curl Software Engineer: AI agent, main agent; Builds Curl, the curl command-line client rewritten in C#.; decides: Routine work on the software. Takes routine approvals from the Surly Cookbook Author.
       - Surl Software Engineer: AI agent, main agent; Builds Surl, the server that answers Curl.; decides: Routine work on the software. Takes routine approvals from the Surly Cookbook Author.

@@ -575,6 +575,13 @@
                   "url": "messages/"
                 }
               ]
+            },
+            {
+              "name": "Operations Manager",
+              "kind": "agent",
+              "role": "sub",
+              "does": "Opens console tabs on the computer for the Chief of Staff and runs commands in them.",
+              "decides": "Nothing: it never types an approval as Stewart or signs in anywhere."
             }
           ]
         }
