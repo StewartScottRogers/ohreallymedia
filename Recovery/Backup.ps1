@@ -125,7 +125,7 @@ function Backup-Home {
     try {
         if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
         New-Item -ItemType Directory -Force $stage | Out-Null
-        $want = @('settings.json', 'statusline.js', 'hooks', 'skills\dark-factory', 'skills\recover-dark-factory')
+        $want = @('settings.json', 'statusline.js', 'tokens.js', 'hooks', 'skills\dark-factory', 'skills\recover-dark-factory')
         $want += Get-ChildItem (Join-Path $ClaudeHome 'projects') -Directory -ErrorAction SilentlyContinue |
             Where-Object { Test-Path (Join-Path $_.FullName 'memory') } | ForEach-Object { "projects\$($_.Name)\memory" }
         foreach ($item in $want) {
