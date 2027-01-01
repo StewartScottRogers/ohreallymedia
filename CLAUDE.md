@@ -69,6 +69,8 @@ by broadcast with the rest), whichever computer each is on.
 - Two book types (Stewart, 2027-01-01): a cookbook helps the reader use a program; a Toolsmith's Handbook helps the
   reader build, fit and keep their own tools. Both start with our own open-source project and print nothing not run.
   The first handbook is Jiggy, about Jig (Claude Code extensions for the dark factory); Stewart manages both directly.
+- Every tool of ours that plugs into another program follows `Standards/Compatibility.md` (Stewart, 2027-01-01): it may
+  go off line, never take its host down.
 
 ## Disaster recovery (Stewart approved the plan, 2026-12-31)
 Assume the computer can be destroyed at any time; recovery must work on a new one with only what is online.
