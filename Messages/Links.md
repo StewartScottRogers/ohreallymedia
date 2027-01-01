@@ -7,7 +7,7 @@
 | self | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
 | child | Surly | master | https://github.com/StewartScottRogers/Surly.git |  |
 | child | Snippy | master | https://github.com/StewartScottRogers/Snippy.git |  |
-| child | AgentJig | master | https://github.com/StewartScottRogers/AgentJig.git |  |
+| peer | AgentJig | master | https://github.com/StewartScottRogers/AgentJig.git |  |
 | child | ScOWLy | master | https://github.com/StewartScottRogers/ScOWLy.git |  |
 | descendant | AgentJig.Claude | master | https://github.com/StewartScottRogers/AgentJig.Claude.git |  |
 | descendant | AgentJiggy.Claude | master | https://github.com/StewartScottRogers/AgentJiggy.Claude.git |  |
