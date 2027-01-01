@@ -28,6 +28,7 @@ ORGANIZATION = DATA.get("organization")  # who is a person and who is an AI agen
 # The repositories that exchange messages, each with its parent: the message board and the factory tour's mail room read them
 MESSAGE_REPOSITORIES = list(json.loads((ROOT / "messages" / "repositories.json").read_text(encoding="utf-8")))
 MACHINE_READABLE_KINDS = DATA.get("machine_readable_kinds", {})  # a label and one sentence for each key of books[].machine_readable
+BOOK_TYPES = DATA.get("book_types")  # the types of book, and what is being started: the About page and llms.txt
 STAGES = DATA.get("stages", {})  # a book picks one with "stage"; one with a "banner" is unfinished, and says so
 for b in BOOKS:
     if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
@@ -569,6 +570,14 @@ def published_item(b):
             f'{stage_words} {e(b["tagline"])}</li>')
 
 
+# The types of book (book_types in catalog.json). A type with no book yet has no page, so nothing here links to one.
+book_types_html = ""
+if BOOK_TYPES:
+    book_types_html = (f'<p>We publish {number_word(len(BOOK_TYPES["types"]))} types of book. {e(BOOK_TYPES["rule"])}</p>\n<ul>'
+                       + "".join(f'<li><strong>{e(kind["name"])}.</strong> {e(kind["does"])}</li>' for kind in BOOK_TYPES["types"])
+                       + f'</ul>\n<p>{e(BOOK_TYPES["upcoming"])}</p>\n')
+
+
 page("about.html", "About | " + PUB["name"], f"""
 <section class="hero"><h1>About {e(PUB['name'])}</h1>
 <p class="lede">{e(PUB['name'])} publishes coding cookbooks: reference books for people and AI agents.</p></section>
@@ -578,7 +587,7 @@ page("about.html", "About | " + PUB["name"], f"""
 <div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
 <h2>What we publish</h2>
-<p>Each cookbook is about open-source programs we build ourselves, and its recipes are checked against named releases of them.</p>
+{book_types_html}<p>Each cookbook is about open-source programs we build ourselves, and its recipes are checked against named releases of them.</p>
 <ul>{"".join(published_item(b) for b in BOOKS)}</ul>
 <h2>Who it is for</h2>
 <p>Developers who work at the command line or in C# on .NET, and AI agents that need commands they can run and results they can check. Recipes come as a command, as a C# program, or as an AI agent driving the program over the Model Context Protocol (MCP).</p>
@@ -611,6 +620,7 @@ llms_txt_contents = [
     "Every title, with a one-sentence summary and the address of its page here.",
     "Its stage, the date its counts were taken, and a mark when AI agents maintain it and its counts drift.",
     "The address of each of its machine-readable files, the ones listed below.",
+    *(["The types of book we publish, and which is being started."] if BOOK_TYPES else []),
     "The dark factories: what each one makes, and the addresses of its live task lanes (where it publishes them), "
     "its messages, its board, its statistics and its test coverage.",
     *(["Who is a person and who is an AI agent here, as on the org chart."] if ORGANIZATION else []),
@@ -1032,6 +1042,9 @@ for b in BOOKS:
         lines.append(f"  - facts_as_of: {b['facts_as_of']}")
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
+if BOOK_TYPES:
+    lines += ["", "## Book types", "", *(f"- {kind['name']}: {kind['does']}" for kind in BOOK_TYPES["types"]),
+              f"- rule: {BOOK_TYPES['rule']}", f"- upcoming: {BOOK_TYPES['upcoming']}"]
 lines += ["", "## Dark factories", "", f"- tour (human): {absolute_url('factory/index.html')}",
           f"- messages (human): {absolute_url('messages/index.html')}"]
 for f in FACTORIES:
