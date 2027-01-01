@@ -321,6 +321,7 @@ Handled	20270101T140143Z-Surly-to-ohreallymedia-Re-Check-the-version-named-in-th
 Handled	20270101T141211Z-ScOWLy-to-ohreallymedia-Published-review-batch-3-macOS-only-before-a-re-b8bba35d-393649	b2f85ac2	1798812778
 Handled	20270101T141741Z-Surly-to-ohreallymedia-EXT-345-fix-is-pushed-v1-0-3-follows-CI-9ed4f7a9-399137	b2f85ac2	1798813222
 Handled	20270101T143923Z-Snip-to-ohreallymedia-Chief-of-Staff-Defender-alerts-on-Stewart-s-comput-03d3145a-415571	b2f85ac2	1798814427
+Handled	20270101T144035Z-Snippy-to-ohreallymedia-Snippy-two-of-the-Defender-alerts-were-the-book-f0634a6d-417668	b2f85ac2	1798814556
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
