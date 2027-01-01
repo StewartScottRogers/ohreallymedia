@@ -900,14 +900,18 @@ page("recovery.html", "Recovery | " + PUB["name"], f"""
 
 <section id="get"><h2>Get the dark factory</h2>
 <p>The dark factory is the set of repositories in which AI agents write and test the software and books of {e(PUB['name'])}, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. Anyone can download a copy.</p>
+<p class="notice"><strong>It overwrites changes in copies you already have.</strong> A repository that is already in the folder is made to match GitHub. Its changed files and unpushed commits are saved to <code>Repos\\_saved</code> first.</p>
 <p class="cta"><a href="{GET_FACTORY}">Get-DarkFactory.cmd</a></p>
 <p>Right-click the button, choose <em>Save link as</em>, then double-click the saved file. Or paste this line into PowerShell:</p>
 <pre class="command">irm {GET_FACTORY} -OutFile $HOME\\Get-DarkFactory.cmd; &amp; $HOME\\Get-DarkFactory.cmd</pre>
 <ul>
-<li>It copies all {number_word(len(MESSAGE_REPOSITORIES))} public repositories to <code>%USERPROFILE%\\dark-factory</code>. Run it again to bring the copies up to date.</li>
-<li>It needs Windows and about 3 GB of free disk space. It needs no GitHub account.</li>
+<li>It copies all {number_word(len(MESSAGE_REPOSITORIES))} public repositories into one folder. If a <code>Repos</code> or <code>Repo</code> folder is already at the top of a permanently installed drive, it uses that one.</li>
+<li>Otherwise it makes <code>Repos</code> at the top of a suitable drive: permanently installed (no USB, CD or network drive), formatted NTFS or ReFS, writable, and with 20 GB free. With one such drive it uses it. With more it shows a numbered list, and <code>C:</code> is the default.</li>
+<li>GitHub wins. A repository already in the folder is overwritten to match the main branch on GitHub, after its changed files and unpushed commits are saved to <code>Repos\\_saved</code>. If saving fails, that repository is left as it was. Files that GitHub does not have stay.</li>
+<li>It refuses to run while it finds Claude sessions running in that folder.</li>
+<li>It needs Windows and no GitHub account. The copies take about 3 GB.</li>
 <li>If Git is missing, it installs Git with winget, or asks you to install Git when winget is missing too. It starts nothing and changes no other settings.</li>
-<li>It runs <a href="{RECOVERY_SOURCE}Get-DarkFactory.ps1">Get-DarkFactory.ps1</a>, which you can read first.</li>
+<li>It runs <a href="{RECOVERY_SOURCE}Get-DarkFactory.ps1">Get-DarkFactory.ps1</a> and <a href="{RECOVERY_SOURCE}Common.ps1">Common.ps1</a>, which you can read first.</li>
 </ul>
 <h3>Or one repository at a time</h3>
 <p>Each ZIP holds the current files of one repository, without its history.</p>
@@ -921,11 +925,12 @@ page("recovery.html", "Recovery | " + PUB["name"], f"""
 <li>Have ready: the GitHub and Claude passwords and two-factor recovery codes, an administrator account and an internet connection.</li>
 <li>If the old computer was lost or stolen, sign out its sessions at GitHub and Claude first.</li>
 <li>Download <a href="{RECOVERY_RAW}Recover.cmd">Recover.cmd</a> (right-click, <em>Save link as</em>) and double-click it.</li>
-<li>Answer what it asks. It signs in to GitHub, installs what is missing and restores memory, skills and settings. Running it again is safe.</li>
+<li>Answer what it asks. It signs in to GitHub, installs what is missing and restores memory, skills and settings. It can be run again after a failure.</li>
 <li>When Claude starts, sign in and type <code>Recover the dark factory</code>.</li>
 </ol>
 <p>The full steps are in the <a href="{RECOVERY_SOURCE}README.md">recovery README on GitHub</a>.</p>
-<p>Two more commands, in the same folder, stop the factory:</p>
+<p>It uses the same folder rules as the download above: an existing <code>Repos</code> or <code>Repo</code> folder, or a new <code>Repos</code>, and GitHub wins after the old changes are saved to <code>Repos\\_saved</code>.</p>
+<p>Two more commands, in <code>ohreallymedia\\Recovery</code> in that folder, stop the factory:</p>
 <ul>
 <li><code>Close-Factory.cmd</code> asks every session to save and push, backs everything up, then stops the sessions. If anything is not saved, it leaves them running and says why.</li>
 <li><code>Panic-Stop.cmd</code> is for an emergency: it locks the screen, backs up and stops every session. It signs out of GitHub and Claude only after the backup has succeeded; if the backup never succeeds, it stays signed in. It asks nothing and erases nothing.</li>
