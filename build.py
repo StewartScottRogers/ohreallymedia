@@ -499,9 +499,15 @@ def shelf_book(b):
 
 
 def shelf_placeholder(placeholder):
-    """A plain cover that stands on the shelf of a category without a book: a title, what it will be (subtitle,
-    optional) and a word on where it is. It is no book yet, so it has no link, no stage and no picture. A title with
-    a full stop in it may break there."""
+    """What stands on the shelf of a category without a book: a title, what it will be (subtitle, optional) and a
+    word on where it is. It is no book yet, so it has no link and no stage. With a cover (and its cover_alt) it shows
+    that picture, with the words under it; without one, a plain cover with the words on it, where a title with a full
+    stop in it may break there."""
+    if placeholder.get("cover"):
+        name = placeholder["title"] + (f': {placeholder["subtitle"]}' if placeholder.get("subtitle") else "")
+        return (f'<li data-title="{e(placeholder["title"])}"><span class="upcoming-cover">'
+                + img_tag(placeholder["cover"], placeholder.get("cover_alt"), "")
+                + f'</span><span class="caption"><strong>{e(name)}</strong><span class="tag">{e(placeholder["status"])}</span></span></li>')
     subtitle = f'<span>{e(placeholder["subtitle"])}</span>' if placeholder.get("subtitle") else ""
     return (f'<li data-title="{e(placeholder["title"])}"><span class="placeholder-cover">'
             f'<strong>{e(placeholder["title"]).replace(".", ".<wbr>")}</strong>{subtitle}'

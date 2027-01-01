@@ -1144,12 +1144,16 @@
           {
             "title": "AgentJiggy.Claude",
             "subtitle": "A Toolsmith's Handbook for Claude Code",
-            "status": "Being started"
+            "status": "Being started",
+            "cover": "assets/agentjiggy-claude-cover.svg",
+            "cover_alt": "Cover of AgentJiggy, A Toolsmith's Handbook for Claude Code: Piggy.Claude, a mechanical pig of hot pink enamel and chrome with one ear folded"
           },
           {
             "title": "AgentJiggy.Herdr",
             "subtitle": "A Toolsmith's Handbook for herdr",
-            "status": "Being started"
+            "status": "Being started",
+            "cover": "assets/agentjiggy-herdr-cover.svg",
+            "cover_alt": "Cover of AgentJiggy, A Toolsmith's Handbook for herdr: Piggy.Herdr, a mechanical pig of peach enamel and chrome with lop ears and a herd bell"
           }
         ]
       }

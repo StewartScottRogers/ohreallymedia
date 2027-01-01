@@ -124,7 +124,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .shelf-books > li { flex: 0 0 var(--cover); scroll-snap-align: start; }
 .shelf-books a { display: block; text-decoration: none; }
 .shelf-books a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-.shelf-books a > :first-child { box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+.shelf-books a > :first-child, .upcoming-cover { box-shadow: 0 10px 24px rgba(0,0,0,.28); }
+.upcoming-cover { display: block; }
 .shelf-books img { display: block; width: 100%; height: auto; }
 .shelf-books .ribbon { font-size: calc(var(--cover) * .085); }
 /* The cover of a book that is only being started: its name and where it is, and nothing else. */
