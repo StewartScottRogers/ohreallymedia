@@ -167,7 +167,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .org-decisions { margin-bottom: 8px; }
 .org-decisions .card ul { margin: 0; padding-left: 20px; }
 .org-decisions .card:first-child { border-top-color: var(--ink); }
-.org-explorer { --indent: 18px; margin-bottom: 28px; }
+.org-explorer { --indent: 20px; margin-bottom: 28px; }
 .org, .org ul { list-style: none; margin: 0; padding: 0; }
 .org ul { padding-left: var(--indent); }
 .org li { position: relative; }
@@ -176,9 +176,9 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .org .name { min-width: 0; }
 .org .tag { flex: none; margin: 0; padding: 3px 5px; font-size: 10px; letter-spacing: .06em; }
 .org .count { flex: none; color: var(--muted); }
-.org ul > li::before { content: ""; position: absolute; left: calc(10px - var(--indent)); top: 0; width: calc(var(--indent) - 12px); height: 17px;
+.org ul > li::before { content: ""; position: absolute; left: calc(16px - var(--indent)); top: 0; width: calc(var(--indent) - 13px); height: 17px;
                        border-left: 1px solid var(--muted); border-bottom: 1px solid var(--muted); }
-.org ul > li:not(:last-child)::after { content: ""; position: absolute; left: calc(10px - var(--indent)); top: 0; bottom: 0; border-left: 1px solid var(--muted); }
+.org ul > li:not(:last-child)::after { content: ""; position: absolute; left: calc(16px - var(--indent)); top: 0; bottom: 0; border-left: 1px solid var(--muted); }
 .org .details, .org-panel { font: 15px/1.45 var(--font-heading); overflow-wrap: break-word; }
 .org .details { margin: 0 0 8px 6px; padding: 0 10px; border-left: 3px solid var(--rule); }
 .org .details p, .org-panel p { margin: 0 0 6px; color: var(--muted); }
@@ -196,7 +196,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
   .org .tag { padding: 4px 6px; font-size: 11px; letter-spacing: .12em; }
 }
 
-/* What org-chart.js adds: the arrows, which point down at an open role and right at a closed one, the two buttons above
+/* What org-chart.js adds: the arrows, each in a box, which point down at an open role and right at a closed one (the
+   whole left end of the line, 32px wide, takes the click), the two buttons above
    the tree, and the panel of details. Wide, the panel stands beside the tree and stays in view; narrow, the details of
    the chosen role show under its line. Printed, everything shows. */
 .org-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 10px; font: 600 13px/1.2 var(--font-heading); color: var(--muted); }
@@ -205,23 +206,26 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .org-controls button:hover { background: var(--ink); color: var(--sand); }
 .org-controls button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 .org-hint { margin: 0 0 12px; font: 14px/1.4 var(--font-heading); color: var(--muted); }
-.tree .row { position: relative; padding-left: 24px; cursor: pointer; }
+.tree .row { position: relative; padding-left: 36px; cursor: pointer; }
 .tree .row:hover { background: var(--paper); }
 .tree li[aria-selected="true"] > .row { background: var(--paper); box-shadow: inset 0 0 0 2px var(--rule), inset 4px 0 0 var(--accent); }
 .tree li { outline: none; }
 .tree li:focus-visible > .row { outline: 3px solid var(--accent); outline-offset: -3px; }
-.tree li:not([aria-expanded])::before { width: calc(var(--indent) + 8px); }
-.tree .twisty { position: absolute; left: 0; top: 0; width: 22px; height: 100%; min-height: 34px; user-select: none; }
-.tree .twisty::before { content: ""; position: absolute; left: 6px; top: 12px; width: 6px; height: 6px;
-                        border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(45deg); }
-.tree [aria-expanded="false"] > .row .twisty::before { transform: rotate(-45deg); left: 4px; top: 13px; }
-.tree .twisty:hover::before { border-color: var(--accent); }
+.tree li:not([aria-expanded])::before { width: calc(var(--indent) + 14px); }
+.tree .twisty { position: absolute; left: 0; top: 0; width: 32px; height: 100%; min-height: 35px; user-select: none; }
+.tree .twisty::before { content: ""; position: absolute; left: 4px; top: 5px; width: 24px; height: 24px; box-sizing: border-box;
+                        background: var(--paper); border: 2px solid var(--muted); border-radius: var(--radius); }
+.tree .twisty::after { content: ""; position: absolute; left: 12px; top: 11px; width: 8px; height: 8px; box-sizing: border-box;
+                       border-right: 3px solid var(--ink); border-bottom: 3px solid var(--ink); transform: rotate(45deg); }
+.tree [aria-expanded="false"] > .row .twisty::after { transform: rotate(-45deg); left: 10px; top: 13px; }
+.tree .twisty:hover::before { background: var(--ink); border-color: var(--ink); }
+.tree .twisty:hover::after { border-color: var(--sand); }
 .org-panel h3 { margin: 0 0 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font: 700 19px/1.25 var(--font-heading); }
 .org-panel .tag { margin: 0; padding: 5px 9px; font-size: 12px; }
 @media screen {
   .tree .details { display: none; }
   .tree [aria-expanded="false"] > ul { display: none; }
-  .tree li[aria-selected="true"] > .details { display: block; margin-left: 24px; padding: 8px 10px 2px; background: var(--paper); border-left-color: var(--accent); }
+  .tree li[aria-selected="true"] > .details { display: block; margin-left: 36px; padding: 8px 10px 2px; background: var(--paper); border-left-color: var(--accent); }
 }
 @media screen and (min-width: 900px) {
   .org-explorer.tree { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 28px; align-items: start; }

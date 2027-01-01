@@ -8,6 +8,7 @@ SEO is driven by catalog.json, so nothing here needs editing for routine changes
   pages.<file>    title / description / image / noindex / schema overrides for one page
   books[].seo     the same overrides for a book page, plus keywords, isbn and date_published
 See README.md for every key. The build prints SEO warnings; it never fails on them."""
+import hashlib
 import json
 import re
 import struct
@@ -62,6 +63,14 @@ VERIFICATION_META_NAMES = {
 warnings = []
 sitemap_entries = []  # (absolute url, lastmod)
 indexed_titles, indexed_descriptions = [], []
+
+
+def asset(site_path, href=None):
+    """The link to a stylesheet or script, with ?v= and a short hash of the file. A changed file gets a new address, so
+    a browser never uses the copy it kept of the old file with a new page. href is the link as the page writes it, when
+    the page is not at the top of the site. Line endings are left out of the hash: it is the same on every computer."""
+    content = (ROOT / site_path).read_bytes().replace(b"\r\n", b"\n")
+    return f"{href or site_path}?v={hashlib.sha256(content).hexdigest()[:10]}"
 
 
 def absolute_url(site_path):
@@ -369,8 +378,8 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {head}
-<link rel="stylesheet" href="{up}theme.css">
-<link rel="stylesheet" href="{up}site.css">
+<link rel="stylesheet" href="{up}{asset("theme.css")}">
+<link rel="stylesheet" href="{up}{asset("site.css")}">
 {json_ld(graph)}
 </head>
 <body>
@@ -424,7 +433,7 @@ FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
 <span class="invitation-text"><strong>AI agents build our software. You can watch.</strong>
 <span id="invitation-live">{FACTORY_COUNT}, open to visitors.</span></span>
 <span class="invitation-go">Take the factory tour</span></a>
-<script src="factory/factory.js" {FACTORY_DATA} defer></script>"""
+<script src="{asset("factory/factory.js")}" {FACTORY_DATA} defer></script>"""
 
 
 def sample_recipe_html(b):
@@ -471,7 +480,7 @@ SHELF = f"""<section class="carousel" aria-roledescription="carousel" aria-label
 </div>
 <p class="visually-hidden" aria-live="polite"></p>
 </section>
-<script src="shelf.js"></script>"""
+<script src="{asset("shelf.js")}"></script>"""
 
 HOME = PAGE_OVERRIDES.get("index.html", {})  # "headline" and "lede" are the words at the top of the home page
 first_sample = next((b for b in BOOKS if b.get("sample_recipe")), None)
@@ -744,7 +753,7 @@ if ORGANIZATION:
 <div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
 <p>{e(ORGANIZATION['note'])}</p>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
-<script src="org-chart.js" defer></script>
+<script src="{asset("org-chart.js")}" defer></script>
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
 # Cookbook ideas: the few that were reviewed, then the whole idea bank. tools/copy_ideas.py writes ideas.json; ideas.js
@@ -827,9 +836,9 @@ Everything else comes from the AI's own knowledge and is unverified, the licence
 <p><button type="button" id="idea-more">Show 50 more</button></p>
 </div>
 <p id="idea-problem" class="notice" hidden>The ideas could not be loaded. Try again later, or read <a href="ideas.json">ideas.json</a>.</p>
-<script src="ideas.js" defer></script>"""
+<script src="{asset("ideas.js")}" defer></script>"""
     page("ideas.html", "Cookbook ideas | " + PUB["name"], f"""
-<link rel="stylesheet" href="ideas.css">
+<link rel="stylesheet" href="{asset("ideas.css")}">
 <section class="hero"><h1>Cookbook ideas</h1>
 <p class="lede">{e(ideas_intro)}</p>{bank_button}</section>{shortlist_html}
 <h2{"" if shortlist_html else ' class="first"'}>Reviewed so far</h2>
@@ -857,7 +866,7 @@ films = "".join(f"""<figure><video controls preload="none" playsinline poster="{
 build_accounts = ", ".join(f'<a href="https://github.com/StewartScottRogers/{e(f["name"])}#{e(f.get("account", "built-by-a-dark-factory"))}">{e(f["name"])}</a>'
                            for f in FACTORIES)
 page("factory/index.html", "Factory tour | " + PUB["name"], f"""
-<link rel="stylesheet" href="factory.css">
+<link rel="stylesheet" href="{asset("factory/factory.css", "factory.css")}">
 <section class="floor" id="floor">
 <h1>Our factory runs with the lights off. Come in and watch.</h1>
 <p class="lede">A dark factory is a plant with no workers on the floor, so nobody needs the lights. Ours makes software. AI agents write it, test it and hand it on, and a person sets the direction.</p>
@@ -892,7 +901,7 @@ page("factory/index.html", "Factory tour | " + PUB["name"], f"""
 <section id="people"><h2>Where the people are</h2>
 <p>A person decides what gets built and what the rules are. When a task needs a decision that an agent should not make alone, the agent moves it to “Blocked” and writes the question down. You can see those on the boards too.</p>
 <p>If you want to build this way, read how each factory works: {build_accounts}.</p></section>
-<script src="factory.js" {FACTORY_DATA} data-senders="{e(" ".join(MESSAGE_REPOSITORIES))}" defer></script>
+<script src="{asset("factory/factory.js", "factory.js")}" {FACTORY_DATA} data-senders="{e(" ".join(MESSAGE_REPOSITORIES))}" defer></script>
 """, "A tour of the dark factories that build the software and books of " + PUB["name"], "factory/index.html",
      crumbs=[("Factory tour", "factory/index.html")])
 
@@ -986,7 +995,7 @@ message_columns = "".join(
     f'<section id="column-{key}"><h2>{name} <span class="count">0</span></h2><p class="column-note">{note}</p><div class="cards"></div></section>'
     for key, name, note in MESSAGE_COLUMNS)
 page("messages/index.html", "Message board | " + PUB["name"], f"""
-<link rel="stylesheet" href="board.css">
+<link rel="stylesheet" href="{asset("messages/board.css", "board.css")}">
 <section class="hero"><h1>Message board</h1>
 <p class="lede">What the {e(PUB['name'])} repositories tell and ask each other. Open a card to read it.</p></section>
 <div class="board-filters">
@@ -1001,7 +1010,7 @@ page("messages/index.html", "Message board | " + PUB["name"], f"""
 <p id="board-problems" hidden></p>
 <noscript><p>The board needs JavaScript, because it reads the messages from GitHub.</p></noscript>
 <div id="board" hidden>{message_columns}</div>
-<script src="board.js"></script>
+<script src="{asset("messages/board.js", "board.js")}"></script>
 """, "Messages between the repositories of " + PUB["name"], overrides={"noindex": True}, in_sitemap=False)
 
 # 404: GitHub Pages serves it at any missing path, so its links are root-relative.

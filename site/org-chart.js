@@ -2,7 +2,9 @@
    lists: every role, its details and every sub-agent. With it:
    - a role that has others under it gets an arrow that opens or closes it; Shift-click opens its whole branch;
    - choosing a name shows its details in a panel beside the tree, or under its line on a narrow screen;
-   - "Expand all" and "Collapse all" stand above the tree;
+   - a double-click on a name opens or closes it, as its arrow does;
+   - "Expand all" and "Collapse all" stand above the tree. "Collapse all" closes every branch under the first role
+     and leaves that role open, so the next level and its arrow stay on the page;
    - the keys are those of the ARIA tree pattern: Up and Down move, Right opens or goes to the first role under it,
      Left closes or goes to the role above, Home and End, Enter or Space choose, * opens the whole branch, and a letter
      goes to the next name that starts with it;
@@ -114,8 +116,25 @@
     } else if (event.target.closest('.row')) {
       select(item);
       setCurrent(item, true);
+      clicked = item;
     }
   });
+
+  /* A double-click on a name opens or closes it. The first click chooses the name, and on a narrow screen that moves
+     the lines (the details of one role close and those of another open), so the second click can land somewhere
+     else: it counts for the name that took the first click, and does nothing to what is now under the pointer. */
+  let clicked = null;
+  document.addEventListener('click', event => {
+    if (event.detail < 2) { clicked = null; return; }
+    if (!clicked) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.detail === 2) setOpen(clicked, !isOpen(clicked));
+  }, true);
+  /* Nor does it mark the name as selected text. */
+  document.addEventListener('mousedown', event => {
+    if (event.detail > 1 && clicked) event.preventDefault();
+  }, true);
 
   tree.addEventListener('focusin', event => {
     if (items.includes(event.target) && event.target !== current) setCurrent(event.target, false);
@@ -160,9 +179,14 @@
   controls.setAttribute('aria-label', 'The whole chart');
   controls.append(
     button('Expand all', () => { setBranch(root, true); status.textContent = 'The whole chart is open.'; }),
-    button('Collapse all', () => { setBranch(root, false); status.textContent = 'The whole chart is closed.'; }));
+    button('Collapse all', () => {
+      root.querySelectorAll('li').forEach(each => setOpen(each, false));
+      setOpen(root, true);
+      status.textContent = `Every branch under ${nameOf(root)} is closed.`;
+    }));
   const hint = made('p', 'org-hint',
-    'Choose a name to see its details. An arrow opens or closes what is under it; Shift-click, or the * key, opens the whole branch.');
+    'Choose a name to see its details. Its arrow, or a double-click on the name, opens or closes what is under it; '
+    + 'Shift-click on an arrow, or the * key, opens the whole branch.');
 
   explorer.before(controls, hint, status);
   explorer.append(panel);
