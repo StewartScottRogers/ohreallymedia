@@ -648,7 +648,7 @@ def catalog_section(kind):
 catalog_body = ("\n".join(catalog_section(kind) for kind in CATEGORIES)
                 or '<div class="grid">' + "".join(card(b, with_summary=True) for b in BOOKS) + "</div>")
 page("catalog.html", "Catalog | " + PUB["name"], f"""
-<section class="hero"><h1>Catalog</h1><p class="lede">Every title from {e(PUB['name'])}. Each is about open-source programs we build ourselves, with examples that are run and checked.</p></section>
+<section class="hero"><h1>Catalog</h1><p class="lede">Every title from {e(PUB['name'])}. A Cookbook helps you use a program, and its recipes are run and checked. A Toolsmith’s Handbook helps you build, fit and keep your own tools. Each is about open-source software we build ourselves.</p></section>
 {catalog_body}
 """, "Catalog of books from " + PUB["name"], "catalog.html",
      page_type="CollectionPage", crumbs=[("Catalog", "catalog.html")], main_entity=book_list_schema())
@@ -731,11 +731,11 @@ if BOOK_TYPES:
 
 page("about.html", "About | " + PUB["name"], f"""
 <section class="hero"><h1>About {e(PUB['name'])}</h1>
-<p class="lede">{e(PUB['name'])} publishes coding cookbooks: reference books for people and AI agents.</p></section>
+<p class="lede">{e(PUB['name'])} publishes Cookbooks and Toolsmith’s Handbooks about its own open-source software, for people and AI agents.</p></section>
 <div class="cols">
 <div class="card"><h3>Executable</h3><p>Examples are meant to be run, not just read.</p></div>
 <div class="card"><h3>Checked</h3><p>Claims are verified, and the observed result is printed next to each one.</p></div>
-<div class="card"><h3>Open to machines</h3><p>Each title ships plain-text and JSON files so agents can use it directly.</p></div>
+<div class="card"><h3>Open to machines</h3><p>Each cookbook ships plain-text and JSON files so agents can use it directly.</p></div>
 </div>
 <h2>What we publish</h2>
 {book_types_html}<p>Each cookbook is about open-source programs we build ourselves, and its recipes are checked against named releases of them.</p>

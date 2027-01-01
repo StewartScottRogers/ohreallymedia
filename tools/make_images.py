@@ -100,10 +100,12 @@ def home_card():
     # Together at most 500px wide, so that they stay clear of the text on the left.
     overlap = 40 if len(books) < 3 else 155
     covers = "".join(home_card_cover(b, overlap) for b in books)
+    # A long tagline is set smaller, and all of them keep to 500px, so that the words stay clear of the covers and the bar.
+    tagline_size = 68 if len(PUB["tagline"]) <= 45 else 52
     return card_page(f"""
 <div style="position:absolute;left:72px;top:72px;width:640px">
   {brand()}
-  <h1 style="font-size:68px;line-height:1.02;margin-top:56px">{e(PUB['tagline'])}</h1>
+  <h1 style="font-size:{tagline_size}px;line-height:1.04;margin-top:56px;width:500px">{e(PUB['tagline'])}</h1>
   <p class="muted" style="font-weight:500;font-size:26px;line-height:1.35;margin-top:28px;width:490px">Executable, checked examples. Machine-readable by design.</p>
 </div>
 <div style="position:absolute;right:96px;top:110px;display:flex;padding-left:{overlap}px">{covers}</div>""")

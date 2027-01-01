@@ -1,8 +1,8 @@
 {
   "publisher": {
     "name": "Oh Really Media",
-    "tagline": "Coding cookbooks for people and AI agents.",
-    "description": "Oh Really Media publishes coding cookbooks: reference books whose examples are executable and checked, written to be read by people and consumed by AI agents.",
+    "tagline": "Cookbooks and Toolsmith's Handbooks for people and AI agents.",
+    "description": "Oh Really Media publishes Cookbooks and Toolsmith's Handbooks about its own open-source software, written to be read by people and consumed by AI agents. Every example it publishes is run and checked.",
     "llms_summary": "Publisher of Cookbooks and Toolsmith's Handbooks about its own open-source software. Examples executable, output verified. Software and books built by AI agent factories.",
     "email": "editor@ohreallymedia.com",
     "editor": {
@@ -21,7 +21,7 @@
       "apple_touch_icon": "assets/icons/apple-touch-icon.png",
       "logo": "assets/icons/icon-512.png",
       "default_image": "assets/social/home.png",
-      "default_image_alt": "Oh Really Media: coding cookbooks for people and AI agents",
+      "default_image_alt": "Oh Really Media: Cookbooks and Toolsmith's Handbooks for people and AI agents",
       "twitter_site": "",
       "same_as": [
         "https://github.com/StewartScottRogers/ohreallymedia"
@@ -1316,16 +1316,16 @@
     "index.html": {
       "title": "Oh Really Media: books about software we build ourselves",
       "headline": "Oh really? Run it and see.",
-      "lede": "Every example in our books is run and checked, and every book is about software we build ourselves.",
-      "description": "Oh Really Media publishes Cookbooks and Toolsmith's Handbooks about our own open-source software. Every example is run and checked. AI agents build them."
+      "lede": "Every example we publish is run and checked, and every book is about software we build ourselves.",
+      "description": "Oh Really Media publishes Cookbooks and Toolsmith's Handbooks about our open-source software. Every example we publish is run and checked. AI agents build them."
     },
     "catalog.html": {
       "title": "Catalog: Cookbooks and Handbooks | Oh Really Media",
       "description": "Every book from Oh Really Media: Cookbooks with runnable, checked recipes for our own open-source programs, and the Toolsmith's Handbooks now being started."
     },
     "about.html": {
-      "title": "About Oh Really Media | Executable coding cookbooks",
-      "description": "Oh Really Media publishes coding cookbooks whose examples are executable and checked, with plain-text and JSON files that AI agents can use directly."
+      "title": "About Oh Really Media | Cookbooks and Handbooks",
+      "description": "Oh Really Media publishes Cookbooks whose recipes are run and checked, and Toolsmith's Handbooks for building your own tools, for people and AI agents."
     },
     "agents.html": {
       "title": "For AI agents: llms.txt and catalog.json | Oh Really Media",
