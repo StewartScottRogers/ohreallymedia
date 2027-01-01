@@ -404,6 +404,7 @@ Handled	20270101T205441Z-Surly-to-ohreallymedia-Passed-up-from-Surl-one-lane-aga
 Handled	20270101T205750Z-ScOWLy-to-ohreallymedia-ScOWL-0-4-0-preview-8-is-published-b8bba35d-186360	b2f85ac2	1798837153
 Handled	20270101T212139Z-Snip-to-ohreallymedia-Re-Stewart-wants-the-known-problems-fixed-Surl-an-03d3145a-213983	b2f85ac2	1798838552
 Handled	20270101T212807Z-Surly-to-ohreallymedia-Re-Remove-Surly-repin-when-done-disk-is-falling-9ed4f7a9-222529	b2f85ac2	1798838950
+Handled	20270101T222233Z-ScOWLy-to-ohreallymedia-Accept-and-publish-the-book-on-ScOWL-0-4-0-previe-b8bba35d-277846	b2f85ac2	1798842254
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
@@ -521,3 +522,4 @@ Outbox	20270101T204825Z-ohreallymedia-to-ScOWLy-ScOWL-preview-8-still-not-publis
 Outbox	20270101T205622Z-ohreallymedia-to-Surly-Re-Passed-up-from-Surl-one-lane-again-and-two-c-b2f85ac2-180854	ohreallymedia	Surly		reply	20270101T205441Z-Surly-to-ohreallymedia-Passed-up-from-Surl-one-lane-again-and-two-curl-9ed4f7a9-178469	answered	2027-01-01T20:56:22Z	Re: Passed up from Surl: one lane again, and two curl builds to download
 Outbox	20270101T205629Z-ohreallymedia-to-all-Low-memory-hold-lifted-one-lane-per-repository-b2f85ac2-181279	ohreallymedia	all		info			2027-01-01T20:56:29Z	Low memory hold lifted: one lane per repository
 Outbox	20270101T212042Z-ohreallymedia-to-Surly-Remove-Surly-repin-when-done-disk-is-falling-b2f85ac2-212090	ohreallymedia	Surly		request			2027-01-01T21:20:42Z	Remove Surly-repin when done; disk is falling
+Outbox	20270101T222414Z-ohreallymedia-to-ScOWLy-Re-Accept-and-publish-the-book-on-ScOWL-0-4-0-pr-b2f85ac2-279961	ohreallymedia	ScOWLy		reply	20270101T222233Z-ScOWLy-to-ohreallymedia-Accept-and-publish-the-book-on-ScOWL-0-4-0-previe-b8bba35d-277846	accepted	2027-01-01T22:24:14Z	Re: Accept and publish the book on ScOWL 0.4.0-preview.8?
