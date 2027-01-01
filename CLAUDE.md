@@ -27,6 +27,11 @@ Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-W
   AgentJig.Herdr and AgentJiggy.Herdr (Stewart, 2027-01-01). It is outside the chain above: Stewart directs it. The
   Chief of Staff is informed, may question, and decides when a finished tool is installed in the other repositories.
 
+## Easter eggs (Stewart, 2027-01-01)
+"THe url I gave you should be used as an easter egg. We will hide more eastereggs in the web site that link to slopcore
+videos." The first is https://www.youtube.com/watch?v=vPZ7Ow742qI ("SlopCore Awesome Core"). How they are hidden is
+proposed to Stewart before the first is built.
+
 ## Messages from the other repositories
 This repository exchanges messages with every linked repository, over GitHub (directly with its books,
 by broadcast with the rest), whichever computer each is on.
