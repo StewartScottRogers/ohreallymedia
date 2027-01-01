@@ -22,7 +22,7 @@ function files(name) {
 
 function main(name, project, remove) {
   const tool = JSON.parse(fs.readFileSync(path.join(here, 'hooks', name, 'tool.json'), 'utf8'));
-  const { event, matcher, timeout, instead } = tool.hook;
+  const { event, matcher, timeout, statusMessage, instead } = tool.hook;
   const target = path.resolve(project);
   if (!fs.statSync(target).isDirectory()) throw new Error(`${project} is not a folder`);
   const settingsFile = path.join(target, '.claude', 'settings.json');
@@ -34,7 +34,7 @@ function main(name, project, remove) {
 
   const groups = settings.hooks?.[event] || [];
   const present = groups.some(group => group.hooks.some(mine));
-  const ours = { type: 'command', command, timeout };
+  const ours = { type: 'command', command, timeout, ...(statusMessage && { statusMessage }) };
 
   if (!remove) {
     const copy = files(name);
@@ -44,7 +44,10 @@ function main(name, project, remove) {
       fs.mkdirSync(path.dirname(to), { recursive: true });
       fs.copyFileSync(path.join(here, file), to);
     }
-    if (!present) {
+    if (present) {
+      // An older copy of our entry is brought up to date.
+      for (const group of groups) group.hooks = group.hooks.map(hook => (mine(hook) ? ours : hook));
+    } else {
       const old = groups.find(group => group.hooks.some(was));
       if (old) old.hooks = old.hooks.map(hook => (was(hook) ? ours : hook));
       else groups.push({ matcher, hooks: [ours] });
@@ -59,7 +62,7 @@ function main(name, project, remove) {
   settings.hooks = { ...settings.hooks, [event]: kept };
   if (!kept.length) delete settings.hooks[event];
   if (!Object.keys(settings.hooks).length) delete settings.hooks;
-  if (present === remove) {
+  if (JSON.stringify(settings) !== JSON.stringify(before ? JSON.parse(before) : {})) {
     fs.mkdirSync(path.dirname(settingsFile), { recursive: true });
     fs.writeFileSync(settingsFile, `${JSON.stringify(settings, null, 2)}\n`);
   }

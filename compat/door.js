@@ -82,7 +82,8 @@ function main() {
     + (count >= LIMIT
       ? `It failed ${LIMIT} times and is now off until it or Claude Code changes, or you delete ${state}. `
       : '')
-    + `To update it, pull AgentJig.Claude. To turn it off, create the file ${path.join(home, `off-${name}`)}.`);
+    + `To update it, pull AgentJig.Claude; a project with a copy then runs compat/install.js from there again. `
+    + `To turn it off, create the file ${path.join(home, `off-${name}`)}.`);
 }
 
 try {
