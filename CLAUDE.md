@@ -63,6 +63,9 @@ by broadcast with the rest), whichever computer each is on.
 - Consoles (Stewart, 2027-01-01): only the Chief of Staff, and the Operations Manager for it, open console tabs here,
   run commands in them and close them. Neither types an approval as Stewart, answers a question meant for Stewart, or
   takes an administrator prompt, sign-in or password.
+- Two book types (Stewart, 2027-01-01): a cookbook helps the reader use a program; a Toolsmith's Handbook helps the
+  reader build, fit and keep their own tools. Both start with our own open-source project and print nothing not run.
+  The first handbook is Jiggy, about Jig (Claude Code extensions for the dark factory); Stewart manages both directly.
 
 ## Disaster recovery (Stewart approved the plan, 2026-12-31)
 Assume the computer can be destroyed at any time; recovery must work on a new one with only what is online.
