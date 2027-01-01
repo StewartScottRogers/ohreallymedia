@@ -15,6 +15,7 @@ import struct
 import sys
 from datetime import date
 from html import escape as e
+from itertools import groupby
 from pathlib import Path
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
@@ -159,6 +160,11 @@ def stage_of(book):
     return STAGES[book["stage"]] if book.get("stage") else None
 
 
+def unpublished(book):
+    """True for a book of which nothing is published yet: its stage says so with "unpublished"."""
+    return bool(stage_of(book) and stage_of(book).get("unpublished"))
+
+
 def warning_of(book):
     """The stage of an unfinished book, or None. A stage without a "banner", such as released, warns of nothing."""
     stage = stage_of(book)
@@ -190,7 +196,7 @@ def cover_html(book, up, lazy=False):
     cover, stage = plain_cover_html(book, up, lazy), stage_of(book)
     if not stage:
         return cover
-    return f'<span class="staged-cover">{cover}<span class="ribbon">{e(stage["label"])}</span></span>'
+    return f'<span class="staged-cover">{cover}<span class="ribbon{" long" if len(stage["label"]) > 8 else ""}">{e(stage["label"])}</span></span>'
 
 
 def plain_cover_html(book, up, lazy):
@@ -569,13 +575,19 @@ def whats_new():
     return f'<section id="new">\n<h2>What’s new</h2>\n<ul class="news">{items}</ul>\n</section>'
 
 
+def being_started(kind):
+    """True when book_types.upcoming is about this category: it has placeholders or books, and none is published yet."""
+    books = books_of(kind)
+    return bool(BOOK_TYPES.get("upcoming") and (all(unpublished(b) for b in books) if books else kind.get("placeholders")))
+
+
 def category_tab(kind):
     """The tab of one category: its headline, what it is, its shelf and a sample from each of its books that has one."""
     books = books_of(kind)
     noun = kind.get("sample", "recipe")
     samples = [b for b in books if b.get("sample_recipe")]
     sample_link = f'<a class="alt" href="#recipe-{e(samples[0]["slug"])}">Read a sample {e(noun)}</a>' if samples else ""
-    upcoming = f'<p class="notice">{e(BOOK_TYPES["upcoming"])}</p>' if not books and kind.get("placeholders") and BOOK_TYPES.get("upcoming") else ""
+    upcoming = f'<p class="notice">{e(BOOK_TYPES["upcoming"])}</p>' if being_started(kind) else ""
     return f"""<section class="shelf">
 <div class="shelf-text">
 <h1>{e(kind['headline'])}</h1>
@@ -625,10 +637,11 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 # Catalog: a section for each category, with its line. A category without a book says what is being started.
 def catalog_section(kind):
     books = books_of(kind)
+    below = f'<p>{e(BOOK_TYPES["upcoming"])}</p>' if being_started(kind) else ""
     if books:
-        below = '<div class="grid">' + "".join(card(b, with_summary=True) for b in books) + "</div>"
-    else:
-        below = f'<p>{e(BOOK_TYPES["upcoming"])}</p>' if kind.get("placeholders") and BOOK_TYPES.get("upcoming") else "<p>None is published yet.</p>"
+        below += '<div class="grid">' + "".join(card(b, with_summary=True) for b in books) + "</div>"
+    elif not below:
+        below = "<p>None is published yet.</p>"
     return f'<section id="{e(kind["key"])}">\n<h2>{e(kind["plural"])}</h2>\n<p>{e(kind["line"])}</p>\n{below}\n</section>'
 
 
@@ -641,6 +654,22 @@ page("catalog.html", "Catalog | " + PUB["name"], f"""
      page_type="CollectionPage", crumbs=[("Catalog", "catalog.html")], main_entity=book_list_schema())
 
 # Book pages
+def builds_html(b):
+    """The builds a handbook plans (books[].builds), each marked Planned: what is built, the need, the tool and where
+    it stood on the date given. They come from the book's outline, which the section links to."""
+    builds = b.get("builds")
+    if not builds:
+        return ""
+    cards = "".join(
+        f'<div class="card"><span class="tag">Planned</span><h3>{position}. {e(build["build"])}</h3>'
+        f'<dl class="build"><dt>The need</dt><dd>{e(build["need"])}</dd><dt>The tool</dt><dd>{e(build["tool"])}</dd>'
+        f'<dt>Where it stands</dt><dd>{e(build["state"])}</dd></dl></div>'
+        for position, build in enumerate(builds["items"], start=1))
+    return (f'<h2>Planned builds</h2>\n<p>Each chapter will be one build. None is written yet. This is the plan as it '
+            f'stood on {e(builds["as_of"])}, from <a href="{e(builds["source"])}">the book’s outline</a>. '
+            f'{e(builds.get("intro", ""))}</p>\n<div class="cols">{cards}</div>\n')
+
+
 for b in BOOKS:
     path = f"books/{b['slug']}.html"
     book_seo = dict(b.get("seo", {}))
@@ -659,6 +688,7 @@ for b in BOOKS:
     buttons = "".join(
         f'<a{"" if l.get("primary") else " class=alt"} href="{e(l["url"])}">{e(l["label"])}</a>' for l in b["links"])
     mr = "".join(f'<li><a href="{e(u)}">{e(MACHINE_READABLE_KINDS.get(k, {}).get("label", k))}</a></li>' for k, u in b["machine_readable"].items())
+    mr = f'<h2>Machine-readable files</h2>\n<div class="card"><ul>{mr}</ul></div>' if mr else ""
     page(path, f"{full_title(b)} | {PUB['name']}", f"""
 <p class="crumbs"><a href="../catalog.html">Catalog</a> / {e(b['title'])}</p>
 <section class="title-block">
@@ -675,8 +705,7 @@ for b in BOOKS:
 <p>By {e(b['author'])}. {e(b['license'])}</p>
 </div>
 </section>
-<h2>Machine-readable files</h2>
-<div class="card"><ul>{mr}</ul></div>
+{builds_html(b)}{mr}
 """, staged_text(b, b["summary"]), banner=stage_banner(b), overrides=book_seo, og_type="book", page_type="ItemPage",
          crumbs=[("Catalog", "catalog.html"), (b["title"], path)],
          main_entity=book_schema(b, absolute_url(path)),
@@ -734,8 +763,9 @@ def machine_readable_block(b):
     stage = stage_of(b)
     stage_line = f'<p>{e(stage["label"])}: {e(stage["short"].lower())}.</p>' if stage else ""
     files = "".join(machine_readable_item(key, url) for key, url in b["machine_readable"].items())
+    files = f"<ul>{files}</ul>" if files else "<p>It publishes no machine-readable files yet.</p>"
     return (f'<div class="card"><h3><a href="books/{e(b["slug"])}.html">{e(b["title"])}: {e(b["subtitle"])}</a></h3>'
-            f'{stage_line}<ul>{files}</ul></div>')
+            f'{stage_line}{files}</div>')
 
 
 llms_txt_contents = [
@@ -784,12 +814,15 @@ def org_title(repository):
 
 
 def org_chart():
-    """The chart in catalog.json, with each repository's main agent added under the box named in its reports_to."""
+    """The chart in catalog.json, with each repository's main agent added under the box named in its reports_to.
+    A box marked "branch" heads a branch of its own: it comes last, after those main agents."""
     def with_repositories(node):
         mains = [{"name": org_title(r), "kind": "agent", "role": "main", "does": r["main"].get("does"),
                   "decides": r["main"].get("decides"), "links": r["main"].get("links", []), "repository": r}
                  for r in ORGANIZATION["repositories"] if r["main"]["reports_to"] == node["name"]]
-        return {**node, "reports": [with_repositories(report) for report in node.get("reports", []) + mains]}
+        staff = node.get("reports", [])
+        ordered = [r for r in staff if not r.get("branch")] + mains + [r for r in staff if r.get("branch")]
+        return {**node, "reports": [with_repositories(report) for report in ordered]}
     chart = with_repositories(ORGANIZATION["chart"])
     def names(node):
         return [node["name"]] + [name for report in node.get("reports", []) for name in names(report)]
@@ -828,7 +861,7 @@ def org_details(does, rows):
 
 def org_item(classes, name, after, details, below="", anchor=""):
     return (f'<li class="{classes}"{f" id={chr(34)}{e(anchor)}{chr(34)}" if anchor else ""}><div class="row">'
-            f'<strong class="name">{e(name)}</strong> {after}</div>{details}' + (f"<ul>{below}</ul>" if below else "") + "</li>")
+            f'<strong class="name">{e(name).replace(".", ".<wbr>")}</strong> {after}</div>{details}' + (f"<ul>{below}</ul>" if below else "") + "</li>")
 
 
 def org_group(group, titles, main):
@@ -840,6 +873,15 @@ def org_group(group, titles, main):
     count = f'{len(titles)} sub-agent{"" if len(titles) == 1 else "s"}'
     return org_item("group", group["label"], f'<span class="count">({len(titles)})</span>',
                     org_details(f"{count} of the {main}.", []), "".join(sub_agent(title) for title in titles))
+
+
+def org_pair(pair, members):
+    """Main agents whose repositories name the same "pair", under one line: the tools and the handbook about them.
+    Those without a pair stand as they are."""
+    if not pair:
+        return "".join(members)
+    return org_item("pair", pair, f'<span class="count">({len(members)})</span>',
+                    org_details("One main agent builds the tools, and one writes the handbook about them.", []), "".join(members))
 
 
 def org_node(node, boss=None, charted=None):
@@ -868,20 +910,11 @@ def org_node(node, boss=None, charted=None):
     details = org_details(node.get("does"), [("Decides", e(node.get("decides") or "")), ("Reports to", e(boss or "")),
                                              ("Repository", home), ("Work", org_links(node.get("links", []))),
                                              ("Sub-agents", sub_agents)])
-    below = ("".join(org_node(report, node["name"], charted) for report in node.get("reports", []))
+    below = ("".join(org_pair(pair, [org_node(report, node["name"], charted) for report in members])
+                     for pair, members in groupby(node.get("reports", []), lambda report: report.get("repository", {}).get("pair")))
              + "".join(org_group(group, titles, node["name"]) for group, titles in groups))
-    return org_item(org_role(node), node["name"], org_tag(org_role(node)), details, below,
+    return org_item(org_role(node) + (" branch" if node.get("branch") else ""), node["name"], org_tag(org_role(node)), details, below,
                     org_anchor(repository) if repository else "")
-
-
-def org_branches(chart):
-    """One sentence that names the chart's branches: the roles directly under the first one, which are equals.
-    With one branch there is nothing to say."""
-    if len(chart["reports"]) < 2:
-        return ""
-    names = [f'<strong>{e(report["name"])}</strong>' for report in chart["reports"]]
-    return (f'<p>{number_word(len(names)).capitalize()} branches report to {e(chart["name"])}, side by side as equals: '
-            f'the {" and the ".join([", the ".join(names[:-1]), names[-1]])}.</p>')
 
 
 def org_decision(decision):
@@ -900,7 +933,6 @@ if ORGANIZATION:
 <div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
 <h2>Who reports to whom</h2>
 <p>{e(ORGANIZATION['reporting_rule'])}</p>
-{org_branches(ORGANIZATION_CHART)}
 <div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
 <p>{e(ORGANIZATION['note'])}</p>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
@@ -1047,6 +1079,7 @@ page("factory/index.html", "Factory tour | " + PUB["name"], f"""
 
 <section id="books"><h2>The books: what leaves the factory</h2>
 <p>The programs go out with cookbooks, and the cookbooks are made the same way. A recipe is a program that runs. It prints what happened next to what the book says will happen, so you can check the book yourself.</p>
+{f'<p>{e(BOOK_TYPES["upcoming"])}</p>' if BOOK_TYPES and any(unpublished(b) for b in BOOKS) else ""}
 <div class="grid">{"".join(card(b, "../") for b in BOOKS)}</div></section>
 
 <section id="people"><h2>Where the people are</h2>
@@ -1185,6 +1218,11 @@ for b in BOOKS:
         lines.append(f"  - facts_as_of: {b['facts_as_of']}")
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
+    if b.get("builds"):
+        lines.append(f"  - planned builds, none written yet (as of {b['builds']['as_of']}, from {b['builds']['source']}):")
+        lines += [f"    - {build['build']}: {build['tool']} {build['state']}" for build in b["builds"]["items"]]
+    if unpublished(b):
+        lines += [f"  - {link['label']}: {link['url']}" for link in b["links"]]
 if BOOK_TYPES:
     lines += ["", "## Book types", "", *(f"- {kind['name']}: {kind['does']}"
                                         + (f" Titles: {len(books_of(kind))}. On the home page: {BASE_URL}#{kind['key']}" if kind in CATEGORIES else "")

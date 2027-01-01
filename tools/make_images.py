@@ -124,11 +124,13 @@ def book_card(b):
         f'<div style="margin-right:44px"><div style="font-weight:800;font-size:40px;line-height:1">{e(f["value"])}</div>'
         f'<div class="muted" style="font-weight:600;font-size:18px;line-height:1.4;text-transform:uppercase;letter-spacing:.08em">{e(f["label"])}</div></div>'
         for f in b.get("facts", [])[:3])
+    # The title has 606px: a long one, such as AgentJiggy.Claude, is set smaller so that it is not cut off.
+    title_size = min(92, int(606 / (len(b["title"]) * 0.56)))
     return card_page(f"""{stage_strip(b)}
 <img src="{(SITE / b['cover']).as_uri()}" style="position:absolute;left:72px;top:52px;height:508px;box-shadow:0 20px 50px rgba(0,0,0,.3)">
 <div style="position:absolute;left:530px;top:72px;right:64px">
   {brand()}
-  <h1 style="font-size:92px;line-height:1;margin-top:44px">{e(b['title'])}</h1>
+  <h1 style="font-size:{title_size}px;line-height:1;margin-top:44px">{e(b['title'])}</h1>
   <p style="font-weight:700;font-size:32px;line-height:1.2;margin:14px 0 0">{e(b['subtitle'])}</p>
   <p class="muted" style="font-weight:500;font-size:24px;line-height:1.35;margin:18px 0 0">{e(b['tagline'])}</p>
   <div style="display:flex;margin-top:40px">{facts}</div>
