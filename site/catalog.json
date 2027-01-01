@@ -262,16 +262,16 @@
           31.5
         ]
       },
-      "summary": "97 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
+      "summary": "104 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
       "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
       "credits": "Palantir showed many businesses what an ontology can do as the foundation of a software platform, and its work is an influence on this book. ScOWL is built on open standards from the World Wide Web Consortium (W3C). ScOWLy is not connected with or endorsed by Palantir.",
       "facts": [
         {
-          "value": "97",
+          "value": "104",
           "label": "recipes"
         },
         {
-          "value": "985",
+          "value": "1,048",
           "label": "checked claims"
         }
       ],
