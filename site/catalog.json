@@ -540,6 +540,15 @@
                       "label": "Website changes",
                       "url": "https://github.com/StewartScottRogers/ohreallymedia/commits/main"
                     }
+                  ],
+                  "reports": [
+                    {
+                      "name": "Artist",
+                      "kind": "agent",
+                      "role": "sub",
+                      "does": "Draws covers and art for all the books, and keeps the asset register.",
+                      "decides": "Nothing: it hands its drawings over, changes no website or book, and never publishes."
+                    }
                   ]
                 }
               ]

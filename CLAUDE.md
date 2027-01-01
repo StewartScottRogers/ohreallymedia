@@ -48,7 +48,7 @@ by broadcast with the rest), whichever computer each is on.
   Staff. No engineer reports to Stewart.
 - Every agent has a professional title and uses it exactly: Chief of Staff, Book Quality Editor, Marketing Manager,
   Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor, Delivery Manager (Stewart, 2026-12-31),
-  Operations Manager (Stewart, 2027-01-01).
+  Operations Manager (Stewart, 2027-01-01), Artist (Stewart, 2027-01-01; reports to the Web Developer).
 - Every agent, the Chief of Staff included, improves its job skills; notes are in the public repository
   `BookIdeas-Public`, beside this one, `notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
 - A new cookbook always starts with our own open-source GitHub project, new or a port of an existing one, and is about

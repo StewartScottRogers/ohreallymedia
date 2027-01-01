@@ -78,6 +78,7 @@
     - Book Quality Editor: AI agent, sub-agent; Reviews the books, one at a time.; decides: Nothing: it is read only and reports what it found.
     - Marketing Manager: AI agent, sub-agent; Presents the company: messaging, page wording, search text.; decides: The Web Developer's tasks. It proposes wording and outreach, and publishes nothing.
       - Web Developer: AI agent, sub-agent; Edits, builds and tests this website.; decides: Nothing: it never commits or publishes.
+        - Artist: AI agent, sub-agent; Draws covers and art for all the books, and keeps the asset register.; decides: Nothing: it hands its drawings over, changes no website or book, and never publishes.
     - Publishing Business Development Manager: AI agent, sub-agent; Proposes concepts for new books.; decides: The Cookbook Acquisitions Editor's direction. It starts no book.
       - Cookbook Acquisitions Editor: AI agent, sub-agent; Creates, sorts and records ideas for new cookbooks.; decides: Which ideas to recommend. It starts no book.
     - Delivery Manager: AI agent, sub-agent; Finds what is stuck across the repositories and chases it.; decides: Which blockers to chase, with its own messages. It approves nothing.
