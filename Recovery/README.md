@@ -29,7 +29,7 @@ always safe.
 When Claude starts, sign in and type `Recover the dark factory`.
 
 ## Stopping the factory
-In `C:\\repos\\ohreallymedia\\Recovery`:
+In `C:\repos\ohreallymedia\Recovery`:
 
 - `Close-Factory.cmd`: every session saves and pushes, everything is backed up, then they stop. If anything is not
   saved, they are left running and you are told why.
