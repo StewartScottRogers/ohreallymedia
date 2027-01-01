@@ -432,7 +432,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). Two main agents are outside that chain: Stewart Rogers directs the AgentJig Software Engineer and the AgentJiggy Handbook Author from inside their repositories. The Chief of Staff is always informed and may question them, but does not assign or approve their work (Stewart, 2027-01-01).",
+    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). Four main agents are outside that chain: Stewart Rogers directs the AgentJig Software Engineer and the AgentJiggy Handbook Author of each pair of repositories, AgentJig.Claude with AgentJiggy.Claude and AgentJig.Herdr with AgentJiggy.Herdr, from inside their repositories. The Chief of Staff is always informed and may question them, but does not assign or approve their work (Stewart, 2027-01-01).",
     "key": [
       {
         "tag": "Person",
@@ -1046,6 +1046,40 @@
           ]
         },
         "groups": []
+      },
+      {
+        "name": "AgentJig.Herdr",
+        "family": "AgentJiggy.Herdr",
+        "main": {
+          "title": "AgentJig Software Engineer",
+          "reports_to": "Stewart Rogers",
+          "does": "Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. The repository has just been set up, and nothing is built or released yet.",
+          "decides": "Its work is directed by Stewart Rogers from inside its repository. It is outside the Chief of Staff's chain: the Chief of Staff is always informed and may question it, but does not assign or approve its work.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/AgentJig.Herdr"
+            }
+          ]
+        },
+        "groups": []
+      },
+      {
+        "name": "AgentJiggy.Herdr",
+        "family": "AgentJiggy.Herdr",
+        "main": {
+          "title": "AgentJiggy Handbook Author",
+          "reports_to": "Stewart Rogers",
+          "does": "Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, about AgentJig.Herdr. The repository has just been set up, and no book is published yet.",
+          "decides": "Its work is directed by Stewart Rogers from inside its repository. It is outside the Chief of Staff's chain: the Chief of Staff is always informed and may question it, but does not assign or approve its work.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/AgentJiggy.Herdr"
+            }
+          ]
+        },
+        "groups": []
       }
     ]
   },
@@ -1070,14 +1104,22 @@
         "headline": "Make your own tools.",
         "lede": "A Toolsmith's Handbook helps you build, fit and keep your own tools. Like a cookbook, it starts with an open-source project of ours.",
         "sample": "build",
-        "placeholder": {
-          "title": "Jiggy",
-          "status": "Being started"
-        }
+        "placeholders": [
+          {
+            "title": "AgentJiggy.Claude",
+            "subtitle": "A Toolsmith's Handbook for Claude Code",
+            "status": "Being started"
+          },
+          {
+            "title": "AgentJiggy.Herdr",
+            "subtitle": "A Toolsmith's Handbook for herdr",
+            "status": "Being started"
+          }
+        ]
       }
     ],
     "rule": "Both start with an open-source project of ours.",
-    "upcoming": "The first Toolsmith's Handbook, about Claude Code, is being started. Nothing of it is published yet."
+    "upcoming": "Two Toolsmith's Handbooks are being started: one for Claude Code, and one for herdr, a terminal workspace manager for AI coding agents that others make. Nothing of either is published yet."
   },
   "pages": {
     "index.html": {

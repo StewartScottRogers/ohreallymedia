@@ -125,7 +125,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .placeholder-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--cover) * .06);
                      aspect-ratio: 3 / 4; padding: 8%; text-align: center; background: var(--paper); border: 2px dashed var(--muted);
                      color: var(--muted); font: 600 calc(var(--cover) * .075)/1.25 var(--font-heading); }
-.placeholder-cover strong { color: var(--ink); font: 800 calc(var(--cover) * .17)/1 var(--font-heading); letter-spacing: -.02em; }
+.placeholder-cover strong { color: var(--ink); font: 800 calc(var(--cover) * .13)/1.05 var(--font-heading); letter-spacing: -.02em; }
+.placeholder-cover .status { text-transform: uppercase; letter-spacing: .06em; font-size: calc(var(--cover) * .06); }
 .caption { display: block; padding-top: 20px; text-align: center; font: 700 17px/1.25 var(--font-heading); }
 .caption strong { display: block; }
 .caption .tagline { display: block; margin-top: 6px; font: 400 15px/1.35 var(--font-heading); color: var(--muted); }

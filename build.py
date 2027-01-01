@@ -432,7 +432,7 @@ def book_type_of(b):
     return next((kind["name"] for kind in CATEGORIES if b in books_of(kind)), None)
 
 
-NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen")
 
 
 def number_word(count):
@@ -483,18 +483,21 @@ def shelf_book(b):
 
 
 def shelf_placeholder(placeholder):
-    """The plain cover that stands on the shelf of a category without a book: a title and a word on where it is.
-    It is no book yet, so it has no link, no stage and no picture."""
+    """A plain cover that stands on the shelf of a category without a book: a title, what it will be (subtitle,
+    optional) and a word on where it is. It is no book yet, so it has no link, no stage and no picture. A title with
+    a full stop in it may break there."""
+    subtitle = f'<span>{e(placeholder["subtitle"])}</span>' if placeholder.get("subtitle") else ""
     return (f'<li data-title="{e(placeholder["title"])}"><span class="placeholder-cover">'
-            f'<strong>{e(placeholder["title"])}</strong><span>{e(placeholder["status"])}</span></span></li>')
+            f'<strong>{e(placeholder["title"]).replace(".", ".<wbr>")}</strong>{subtitle}'
+            f'<span class="status">{e(placeholder["status"])}</span></span></li>')
 
 
-def shelf(label, books, placeholder=None, turns=False):
+def shelf(label, books, placeholders=(), turns=False):
     """A shelf of books. Without JavaScript it is a row of covers that scrolls sideways. shelf.js turns it into a
     carousel, one cover in front and its neighbours behind it, and shows the buttons and dots, which do nothing
     without it. With turns the books also take turns in front, and shelf.js adds a Pause button. Every shelf on a
-    page works by itself. Without a book, the shelf shows the category's placeholder; without that, there is no shelf."""
-    covers = "".join(shelf_book(b) for b in books) or (shelf_placeholder(placeholder) if placeholder else "")
+    page works by itself. Without a book, the shelf shows the category's placeholders; without those, there is no shelf."""
+    covers = "".join(shelf_book(b) for b in books) or "".join(shelf_placeholder(p) for p in placeholders)
     if not covers:
         return ""
     return f"""<section class="carousel" aria-roledescription="carousel" aria-label="{e(label)}"{" data-turns" if turns else ""}>
@@ -520,7 +523,7 @@ def home_shelf(kind, turns):
 <p class="lede">{e(kind['line'])}</p>
 <p class="cta"><a class="alt" href="catalog.html#{e(kind['key'])}" data-tab="{e(kind['key'])}">More about {e(kind['plural'])}</a></p>
 </div>
-{shelf(kind['plural'], books_of(kind), kind.get('placeholder'), turns)}
+{shelf(kind['plural'], books_of(kind), kind.get('placeholders', ()), turns)}
 </section>"""
 
 
@@ -550,14 +553,14 @@ def category_tab(kind):
     noun = kind.get("sample", "recipe")
     samples = [b for b in books if b.get("sample_recipe")]
     sample_link = f'<a class="alt" href="#recipe-{e(samples[0]["slug"])}">Read a sample {e(noun)}</a>' if samples else ""
-    upcoming = f'<p class="notice">{e(BOOK_TYPES["upcoming"])}</p>' if not books and kind.get("placeholder") and BOOK_TYPES.get("upcoming") else ""
+    upcoming = f'<p class="notice">{e(BOOK_TYPES["upcoming"])}</p>' if not books and kind.get("placeholders") and BOOK_TYPES.get("upcoming") else ""
     return f"""<section class="shelf">
 <div class="shelf-text">
 <h1>{e(kind['headline'])}</h1>
 <p class="lede">{e(kind['lede'])}</p>
 {upcoming}<p class="cta"><a href="catalog.html#{e(kind['key'])}">Browse the catalog</a>{sample_link}<a class="alt" href="agents.html">For AI agents</a></p>
 </div>
-{shelf(kind['plural'], books, kind.get('placeholder'), turns=True)}
+{shelf(kind['plural'], books, kind.get('placeholders', ()), turns=True)}
 </section>
 {chr(10).join(sample_recipe_html(b, noun=noun) for b in samples)}"""
 
@@ -603,7 +606,7 @@ def catalog_section(kind):
     if books:
         below = '<div class="grid">' + "".join(card(b, with_summary=True) for b in books) + "</div>"
     else:
-        below = f'<p>{e(BOOK_TYPES["upcoming"])}</p>' if kind.get("placeholder") and BOOK_TYPES.get("upcoming") else "<p>None is published yet.</p>"
+        below = f'<p>{e(BOOK_TYPES["upcoming"])}</p>' if kind.get("placeholders") and BOOK_TYPES.get("upcoming") else "<p>None is published yet.</p>"
     return f'<section id="{e(kind["key"])}">\n<h2>{e(kind["plural"])}</h2>\n<p>{e(kind["line"])}</p>\n{below}\n</section>'
 
 
@@ -750,10 +753,18 @@ def org_anchor(repository):
     return "repository-" + repository["name"].lower()
 
 
+def org_title(repository):
+    """A main agent's title as the chart shows it. Where two repositories give their main agents the same title, each
+    has its repository after it, so that they can be told apart."""
+    title = repository["main"]["title"]
+    shared = sum(r["main"]["title"] == title for r in ORGANIZATION["repositories"]) > 1
+    return f'{title} ({repository["name"]})' if shared else title
+
+
 def org_chart():
     """The chart in catalog.json, with each repository's main agent added under the box named in its reports_to."""
     def with_repositories(node):
-        mains = [{"name": r["main"]["title"], "kind": "agent", "role": "main", "does": r["main"].get("does"),
+        mains = [{"name": org_title(r), "kind": "agent", "role": "main", "does": r["main"].get("does"),
                   "decides": r["main"].get("decides"), "links": r["main"].get("links", []), "repository": r}
                  for r in ORGANIZATION["repositories"] if r["main"]["reports_to"] == node["name"]]
         return {**node, "reports": [with_repositories(report) for report in node.get("reports", []) + mains]}
@@ -761,7 +772,7 @@ def org_chart():
     def names(node):
         return [node["name"]] + [name for report in node.get("reports", []) for name in names(report)]
     for repository in ORGANIZATION["repositories"]:
-        if repository["main"]["title"] not in names(chart):
+        if org_title(repository) not in names(chart):
             raise SystemExit(f'organization: {repository["main"]["title"]} reports to {repository["main"]["reports_to"]!r}, '
                              'which is not a box of the chart')
     return chart
@@ -1158,7 +1169,7 @@ for f in FACTORIES:
 
 
 if ORGANIZATION:
-    repositories = "; ".join(r["main"]["title"] for r in ORGANIZATION["repositories"])
+    repositories = "; ".join(org_title(r) for r in ORGANIZATION["repositories"])
     lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION_CHART),
               f"- main agents of the repositories: {repositories}",
               f"- reporting rule: {ORGANIZATION['reporting_rule']}",
