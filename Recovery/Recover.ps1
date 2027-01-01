@@ -43,7 +43,9 @@ if (-not $NoInstall) {
 if (-not $NoInstall) {
     Step 'Your passwords'
     $chrome = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe"
-    if ((Read-Host 'Are your passwords in Google Chrome? Y installs and opens it [Y/n]') -notmatch '^\s*n') {
+    do { $answer = "$(Read-Host 'Are your passwords in Google Chrome? y installs and opens it, n skips [y/n]')".Trim() }
+    until ($answer -match '^[yn]')
+    if ($answer -match '^y') {
         if (-not (Test-Path $chrome)) { winget install -e --id Google.Chrome --silent --accept-package-agreements --accept-source-agreements }
         if (Test-Path $chrome) {
             $env:BROWSER = $chrome
