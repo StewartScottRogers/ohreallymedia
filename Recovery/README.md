@@ -28,6 +28,14 @@ always safe.
 ## 4. Tell Claude
 When Claude starts, sign in and type `Recover the dark factory`.
 
+## Stopping the factory
+In `C:\\repos\\ohreallymedia\\Recovery`:
+
+- `Close-Factory.cmd`: every session saves and pushes, everything is backed up, then they stop. If anything is not
+  saved, they are left running and you are told why.
+- `Panic-Stop.cmd`: for an emergency. Locks the screen at once, backs up, stops every session and signs out of
+  GitHub and Claude. It asks nothing. Nothing is erased. On a virtual machine, lock the physical computer too.
+
 ## If it stops
 Read the last message, fix that one thing and run `Recover.cmd` again.
 
