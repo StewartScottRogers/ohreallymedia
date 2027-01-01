@@ -1,7 +1,7 @@
 # Takes a new or out-of-date Windows computer as far as Claude, ready to recover the dark factory.
 # Safe to run again after any failure. Runs in Windows PowerShell 5.1.
 param(
-    [string]$Root = 'C:\repos',
+    [string]$Root,
     [string]$ClaudeHome = (Join-Path $env:USERPROFILE '.claude'),
     # For testing: leave out installing, the backup schedule and starting Claude.
     [switch]$NoInstall,
@@ -48,22 +48,23 @@ gh auth setup-git; Assert-Ok 'Setting up git for GitHub'
 $ErrorActionPreference = 'Stop'
 
 Step 'Download the publisher and the private notes'
-New-Item -ItemType Directory -Force $Root | Out-Null
-foreach ($name in 'ohreallymedia', 'BookIdeas') {
-    $dir = Join-Path $Root $name
-    $ErrorActionPreference = 'Continue'
-    if (Test-Path (Join-Path $dir '.git')) {
-        # An old checkout is only moved forward. Anything it holds that GitHub lacks stays where it is.
-        git -C $dir pull --ff-only --quiet
-        if ($LASTEXITCODE -ne 0) { "  $name was not updated; the recovery deals with it." }
-    }
-    else {
-        git clone --quiet "https://github.com/StewartScottRogers/$name.git" $dir
-        Assert-Ok "Downloading $name"
-    }
-    $ErrorActionPreference = 'Stop'
-    "  $dir"
+$common = Join-Path $PSScriptRoot 'Common.ps1'
+if (-not (Test-Path $common)) {
+    $common = Join-Path $env:TEMP 'DarkFactory-Common.ps1'
+    Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/Common.ps1 -OutFile $common
 }
+. $common
+if (-not $Root) { $Root = Select-ReposFolder }
+Assert-NoSession $Root
+New-Item -ItemType Directory -Force $Root | Out-Null
+$saved = Join-Path $Root "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
+$ErrorActionPreference = 'Continue'
+foreach ($name in 'ohreallymedia', 'BookIdeas') {
+    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Root $name) $saved)) {
+        throw "$name could not be downloaded. Fix what it says above, then run Recover.cmd again."
+    }
+}
+$ErrorActionPreference = 'Stop'
 $recovery = Join-Path $Root 'ohreallymedia\Recovery'
 if ($NoInstall) { $recovery = $PSScriptRoot }
 
@@ -82,7 +83,7 @@ if (-not $NoInstall) {
 }
 
 Step 'Restore memory, skills and settings'
-& (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome
+& (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome -ReposRoot $Root
 
 $skill = Join-Path $ClaudeHome 'skills\recover-dark-factory'
 New-Item -ItemType Directory -Force $skill | Out-Null

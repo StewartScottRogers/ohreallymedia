@@ -4,13 +4,15 @@
 # Files that look like secrets, and files over the size limit, are left out and reported in the status file.
 [CmdletBinding()]
 param(
-    [string]$Root = 'C:\repos',
+    [string]$Root,
     [string]$StateDir = (Join-Path $env:LOCALAPPDATA 'darkfactory'),
     [string]$ClaudeHome = (Join-Path $env:USERPROFILE '.claude'),
-    [string]$HomeRepo = 'C:\repos\BookIdeas',
+    [string]$HomeRepo,
     [long]$MaxBytes = 20MB
 )
 $ErrorActionPreference = 'Stop'
+if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
+if (-not $HomeRepo) { $HomeRepo = Join-Path $Root 'BookIdeas' }
 $PSNativeCommandUseErrorActionPreference = $false
 $env:GIT_TERMINAL_PROMPT = '0'
 $env:GCM_INTERACTIVE = 'never'

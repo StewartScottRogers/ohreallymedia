@@ -1,10 +1,11 @@
 # Says where each repository stopped. Changes nothing.
 param(
-    [string]$Root = 'C:\repos',
+    [string]$Root,
     [string]$Owner = 'StewartScottRogers',
     [string]$List = (Join-Path $PSScriptRoot '..\site\messages\repositories.json')
 )
 $ErrorActionPreference = 'Continue'
+if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
 foreach ($name in (Get-Content $List -Raw | ConvertFrom-Json).PSObject.Properties.Name) {
     $dir = Join-Path $Root $name
     "== $name"

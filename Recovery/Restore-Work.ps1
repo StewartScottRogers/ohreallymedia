@@ -2,12 +2,13 @@
 # has is put in <repository>.recovered\<folder>, on a branch recovered/<computer>/<folder>, for review.
 # Nothing existing is changed. Safe to run again.
 param(
-    [string]$Root = 'C:\repos',
+    [string]$Root,
     [string]$StateDir = (Join-Path $env:LOCALAPPDATA 'darkfactory'),
     [string]$OldComputer,
     [string]$List = (Join-Path $PSScriptRoot '..\site\messages\repositories.json')
 )
 $ErrorActionPreference = 'Continue'
+if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
 $names = @((Get-Content $List -Raw | ConvertFrom-Json).PSObject.Properties.Name) + 'BookIdeas'
 $idFile = Join-Path $StateDir 'computer-id'
 $mine = if (Test-Path $idFile) { (Get-Content $idFile -Raw).Trim() }

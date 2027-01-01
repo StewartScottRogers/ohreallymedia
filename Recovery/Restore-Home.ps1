@@ -2,10 +2,17 @@
 # first copied to <ClaudeHome>\backups\before-recovery-<time>. Paths to the old computer's .claude folder are
 # rewritten to this one's. Runs in Windows PowerShell 5.1.
 param(
-    [string]$HomeRepo = 'C:\repos\BookIdeas',
-    [string]$ClaudeHome = (Join-Path $env:USERPROFILE '.claude')
+    [string]$HomeRepo,
+    [string]$ClaudeHome = (Join-Path $env:USERPROFILE '.claude'),
+    # Where the Repos folder is on this computer.
+    [string]$ReposRoot
 )
 $ErrorActionPreference = 'Stop'
+if (-not $ReposRoot) { $ReposRoot = Split-Path (Split-Path $PSScriptRoot) }
+if (-not $HomeRepo) { $HomeRepo = Join-Path $ReposRoot 'BookIdeas' }
+$ReposRoot = $ReposRoot.TrimEnd('\')
+# Claude names a project's memory folder after its path, with everything but letters and digits as '-'.
+$slug = $ReposRoot -replace '[^A-Za-z0-9]', '-'
 
 git -C $HomeRepo fetch --quiet --force origin 'refs/backup/*:refs/backup/*'
 if ($LASTEXITCODE -ne 0) { throw 'Could not fetch the backups.' }
@@ -26,6 +33,7 @@ try {
     $count = 0
     foreach ($file in Get-ChildItem "$work\files" -Recurse -File -Force) {
         $relative = $file.FullName.Substring((Get-Item "$work\files").FullName.Length + 1)
+        $relative = $relative -replace '^(projects\\)[A-Za-z]--Repos?(?=-|\\)', ('${1}' + $slug)
         $to = Join-Path $ClaudeHome $relative
         if (Test-Path $to) {
             $keep = Join-Path $old $relative
@@ -38,6 +46,10 @@ try {
         foreach ($sep in '\', '\\', '/') {
             $pattern = '[A-Za-z]:' + [regex]::Escape($sep) + 'Users' + [regex]::Escape($sep) + '[^\\/"'']+' + [regex]::Escape($sep) + '\.claude'
             $text = [regex]::Replace($text, $pattern, $new.Replace('\', $sep).Replace('$', '$$'))
+        }
+        foreach ($sep in '\', '\\', '/') {
+            $pattern = '(?i)\b[A-Z]:' + [regex]::Escape($sep) + 'Repos?(?![A-Za-z0-9_])'
+            $text = [regex]::Replace($text, $pattern, $ReposRoot.Replace('\', $sep).Replace('$', '$$'))
         }
         [IO.File]::WriteAllText($to, $text, $utf8)
         $count++

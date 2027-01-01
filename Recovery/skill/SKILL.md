@@ -6,12 +6,15 @@ description: Use when Stewart says "recover the dark factory": the old computer 
 # Recover the dark factory
 
 The old computer is gone. This one is new, or old and out of date. Nothing is copied from the old one: everything
-comes from GitHub. The scripts are in `C:\repos\ohreallymedia\Recovery\`, and every step is safe to run again.
+comes from GitHub, which wins over anything already here. The repositories are in the `Repos` (or `Repo`) folder at the
+top of a permanent drive; call it `<Repos>`. The scripts are in `<Repos>\ohreallymedia\Recovery\`, and every step is
+safe to run again.
 
 Keep a record in `%LOCALAPPDATA%\darkfactory\recovery.md`: each stage as it finishes, with what it found. If the
 file is there, a recovery was interrupted: carry on from the first stage not in it.
 
-Never delete, reset, force-push or overwrite work during a recovery.
+Never delete or force-push. Only `Recover-Repos.ps1` overwrites a checkout, and it saves the old changes to
+`<Repos>\_saved` first.
 
 1. **Confirm, once.** Ask Stewart: is the old computer gone or switched off? Two factories on the same repositories
    would work against each other. If it was stolen, remind Stewart to sign its sessions out of GitHub and Claude.

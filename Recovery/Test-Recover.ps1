@@ -33,11 +33,12 @@ Set-Content "$back\a.txt" 'edited since'
 & "$PSScriptRoot\Restore-Work.ps1" @common
 Check 'running again overwrites nothing' ((Get-Content "$back\a.txt") -eq 'edited since')
 
-# An out-of-date computer: its own unsaved work must survive the update.
+# An out-of-date computer: GitHub wins, and its own unsaved work must be saved first.
 Set-Content "$t\new\other\a.txt" 'old leftovers'
 & "$PSScriptRoot\Recover-Repos.ps1" @common -ClaudeHome "$t\claude" -Remote "$t\remotes"
 $id = (Get-Content "$t\state-new\computer-id").Trim()
-Check 'leftover work is still there' ((Get-Content "$t\new\other\a.txt") -eq 'old leftovers')
+Check 'the checkout matches GitHub again' ((Get-Content "$t\new\other\a.txt") -eq 'one')
+Check 'leftover work is saved beside it' ((Get-Content "$t\new\_saved\*\other\files\a.txt") -eq 'old leftovers')
 Check 'leftover work is backed up' ((git -C "$t\remotes\other.git" show "refs/backup/$id/other:a.txt") -eq 'old leftovers')
 
 Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue

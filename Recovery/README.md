@@ -25,6 +25,11 @@ It signs you in to GitHub, asks for your git name and email, and installs what i
 administrator prompts. Docker may want a restart: restart, then run `Recover.cmd` again. Running it again is
 always safe.
 
+## Where it goes
+An existing `Repos` or `Repo` folder at the top of a permanent drive is used. Otherwise `Repos` is made, on the
+only suitable drive or on the one you pick from a numbered list (`C:` is the default). **GitHub wins:** checkouts
+already there are overwritten to match it, after their old changes are saved in `Repos\_saved`.
+
 ## 4. Tell Claude
 When Claude starts, sign in and type `Recover the dark factory`.
 

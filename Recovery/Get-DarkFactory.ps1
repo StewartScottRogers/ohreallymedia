@@ -1,7 +1,7 @@
-# Downloads every public repository of the dark factory into one folder. It only downloads: it starts nothing,
-# changes no settings and needs no GitHub account. Run it again to bring the copies up to date.
-# Runs in Windows PowerShell 5.1.
-param([string]$Folder = (Join-Path $env:USERPROFILE 'dark-factory'))
+# Downloads every public repository of the dark factory into the Repos folder. It only downloads: it starts
+# nothing, changes no settings and needs no GitHub account. GitHub wins: a copy that is already there is made to
+# match GitHub, after its old changes are saved to Repos\_saved. Runs in Windows PowerShell 5.1.
+param([string]$Folder)
 $ErrorActionPreference = 'Continue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
 $env:GIT_TERMINAL_PROMPT = '0'
@@ -18,18 +18,23 @@ $list = 'https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main
 try { $names = (Invoke-RestMethod -UseBasicParsing $list).PSObject.Properties.Name }
 catch { "Could not read the list of repositories: $_"; exit 1 }
 
+$common = Join-Path $PSScriptRoot 'Common.ps1'
+if (-not $PSScriptRoot -or -not (Test-Path $common)) {
+    $common = Join-Path $env:TEMP 'DarkFactory-Common.ps1'
+    Invoke-WebRequest -UseBasicParsing https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/Common.ps1 -OutFile $common -ErrorAction Stop
+}
+. $common
+try {
+    if (-not $Folder) { $Folder = Select-ReposFolder }
+    Assert-NoSession $Folder
+}
+catch { "$_"; exit 1 }
+
 New-Item -ItemType Directory -Force $Folder | Out-Null
+$saved = Join-Path $Folder "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $failed = 0
 foreach ($name in $names) {
-    $dir = Join-Path $Folder $name
-    if (Test-Path (Join-Path $dir '.git')) {
-        git -C $dir pull --ff-only --quiet
-        if ($LASTEXITCODE -eq 0) { "updated     $name" } else { "left as is  $name (it has changes of its own)" }
-    }
-    else {
-        git -c core.longpaths=true clone --quiet "https://github.com/StewartScottRogers/$name.git" $dir
-        if ($LASTEXITCODE -eq 0) { "downloaded  $name" } else { "FAILED      $name"; $failed++ }
-    }
+    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Folder $name) $saved)) { $failed++ }
 }
 ''
 "In $Folder. Each repository's README and LICENSE say what it is and what you may do with it."
