@@ -623,6 +623,8 @@ page("agents.html", "For AI agents | " + PUB["name"], f"""
 
 # The org chart: nested lists, so it reads in order without CSS or JavaScript. Every box says whether it is a person, a main
 # agent or a sub-agent, what it decides and where its work is. A repository's main agent is put under the box it reports to.
+# org-chart.js adds the buttons that expand and collapse the chart and the sub-agent lists, which do nothing without it;
+# without it the chart is whole and each sub-agent list, a details element, still opens by itself.
 ORGANIZATION_KINDS = {"person": "Person", "agent": "AI agent"}
 ORGANIZATION_ROLES = {"person": "Person", "main": "Main agent", "sub": "Sub-agent"}
 
@@ -735,6 +737,7 @@ if ORGANIZATION:
 <h2>Repositories and their sub-agents</h2>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
 {"".join(org_family(family) for family in families)}
+<script src="org-chart.js" defer></script>
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
 # Cookbook ideas: the few that were reviewed, then the whole idea bank. tools/copy_ideas.py writes ideas.json; ideas.js
