@@ -675,13 +675,18 @@ def org_decision(decision):
             f'<ul>{"".join(f"<li>{e(item)}</li>" for item in decision["items"])}</ul></div>')
 
 
+def org_sub_agent(entry):
+    """A sub-agent is its title, or a title and one line on what it does."""
+    return e(entry) if isinstance(entry, str) else f'<b>{e(entry["title"])}</b>: {e(entry["does"])}'
+
+
 def org_repository(repository):
     name = e(repository["name"])
     if repository.get("book"):
         name = f'<a href="books/{e(repository["book"])}.html">{name}</a>'
     main = repository["main"]
     groups = repository.get("groups", [])
-    listed = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{e(title)}</li>" for title in group["titles"])}</ul>'
+    listed = "".join(f'<h4>{e(group["label"])}</h4><ul>{"".join(f"<li>{org_sub_agent(title)}</li>" for title in group["titles"])}</ul>'
                      for group in groups)
     counts = " · ".join(f'{e(group["label"])} {len(group["titles"])}' for group in groups)
     return (f'<div class="card" id="{e(org_anchor(repository))}"><h3>{name}</h3>'

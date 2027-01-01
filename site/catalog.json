@@ -629,7 +629,7 @@
           "title": "Curl Software Engineer",
           "reports_to": "Surly Cookbook Author",
           "does": "Builds Curl, the curl command-line client rewritten in C#.",
-          "decides": "Routine work on the software. Approvals come from Stewart.",
+          "decides": "Routine work on the software. Takes routine approvals from the Chief of Staff.",
           "links": [
             {
               "label": "Source",
@@ -898,7 +898,36 @@
             }
           ]
         },
-        "groups": []
+        "groups": [
+          {
+            "label": "Helpers",
+            "titles": [
+              {"title": "ScOWL Query Engineer", "does": "Owns reading SPARQL, planning a question over the R2RML links, and the answers."},
+              {"title": "ScOWL Database Engineer", "does": "Owns the eight database providers, their SQL dialects and the contract tests."},
+              {"title": "ScOWL Ontology Engineer", "does": "Owns RDF terms, the Turtle, RDF/XML and OWL/XML readers, and what ScOWL concludes from RDFS and OWL."},
+              {"title": "ScOWL Host Engineer", "does": "Owns the scowl commands, the MCP server, the .NET API and the packages."},
+              {"title": "ScOWL Code Reviewer", "does": "Reads a change before it is merged. Reads and reports; never edits."}
+            ]
+          },
+          {
+            "label": "Audit office",
+            "titles": [
+              {"title": "ScOWL Auditor", "does": "Checks for wrong answers, security faults, tests that prove nothing and documents that are not true. Never edits."}
+            ]
+          },
+          {
+            "label": "Gap office",
+            "titles": [
+              {"title": "ScOWL Gap Analyst", "does": "Finds what SPARQL, R2RML, OWL or a database can do and ScOWL cannot yet. Never edits."}
+            ]
+          },
+          {
+            "label": "When stuck",
+            "titles": [
+              {"title": "ScOWL Troubleshooter", "does": "Started only when ScOWL is stuck. Finds the blocker and reports who has to clear the rest."}
+            ]
+          }
+        ]
       },
       {
         "name": "ScOWL-Nest",
