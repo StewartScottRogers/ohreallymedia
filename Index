@@ -376,3 +376,4 @@ Outbox	20270101T082436Z-ohreallymedia-to-all-Urgent-disk-nearly-full-and-memory-
 Outbox	20270101T083548Z-ohreallymedia-to-all-Disk-recovered-carry-on-gently-b2f85ac2-85517	ohreallymedia	all		info			2027-01-01T08:35:48Z	Disk recovered: carry on, gently
 Outbox	20270101T090318Z-ohreallymedia-to-ScOWLy-Accepted-publish-preview-7-and-the-nine-fixes-b2f85ac2-110131	ohreallymedia	ScOWLy		request			2027-01-01T09:03:19Z	Accepted: publish preview.7 and the nine fixes
 Outbox	20270101T090326Z-ohreallymedia-to-Surly-Curl-may-rerun-its-audit-b2f85ac2-110287	ohreallymedia	Surly		info			2027-01-01T09:03:26Z	Curl may rerun its audit
+Outbox	20270101T093518Z-ohreallymedia-to-ScOWLy-Accepted-describe-triplet-proposals-1-and-3-app-b2f85ac2-141435	ohreallymedia	ScOWLy		request			2027-01-01T09:35:18Z	Accepted: describe-triplet; proposals 1 and 3 approved
