@@ -27,7 +27,7 @@ Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-W
   2027-01-01: "make it a sub agent", replacing the peer arrangement of the same day). It runs the tools and handbooks of
   AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr, which report to this repository. It decides
   when a tool is ready; the Chief of Staff decides when it goes into the other repositories. Its records are in
-  `Engineering/`. The old `AgentJig` repository is to be deleted
+  `Engineering/`. The old `AgentJig` repository was deleted
   (Stewart, 2027-01-01: "delete AgentJig"); do not recreate it.
 
 ## Easter eggs (Stewart, 2027-01-01)
