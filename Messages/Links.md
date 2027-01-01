@@ -7,12 +7,11 @@
 | self | ohreallymedia | main | https://github.com/StewartScottRogers/ohreallymedia.git |  |
 | child | Surly | master | https://github.com/StewartScottRogers/Surly.git |  |
 | child | Snippy | master | https://github.com/StewartScottRogers/Snippy.git |  |
-| peer | AgentJig | master | https://github.com/StewartScottRogers/AgentJig.git |  |
 | child | ScOWLy | master | https://github.com/StewartScottRogers/ScOWLy.git |  |
-| descendant | AgentJig.Claude | master | https://github.com/StewartScottRogers/AgentJig.Claude.git |  |
-| descendant | AgentJiggy.Claude | master | https://github.com/StewartScottRogers/AgentJiggy.Claude.git |  |
-| descendant | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |
-| descendant | AgentJiggy.Herdr | master | https://github.com/StewartScottRogers/AgentJiggy.Herdr.git |  |
+| child | AgentJig.Claude | master | https://github.com/StewartScottRogers/AgentJig.Claude.git |  |
+| child | AgentJiggy.Claude | master | https://github.com/StewartScottRogers/AgentJiggy.Claude.git |  |
+| child | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |
+| child | AgentJiggy.Herdr | master | https://github.com/StewartScottRogers/AgentJiggy.Herdr.git |  |
 | descendant | Surl | master | https://github.com/StewartScottRogers/Surl.git |  |
 | descendant | Curl | master | https://github.com/StewartScottRogers/Curl.git |  |
 | descendant | Snip | master | https://github.com/StewartScottRogers/Snip.git |  |

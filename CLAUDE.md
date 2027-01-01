@@ -23,14 +23,11 @@ Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-W
 - Only Stewart's matters (above) reach Stewart. The answer comes back down the same chain and counts as Stewart's;
   for a release or a deletion it quotes the exact words and the date. Nothing is relayed that was not said.
 
-- **The Chief of Staff and the Engineering Manager are peers** (Stewart, 2027-01-01). Both report only to Stewart, and
-  neither gives the other orders or approval; each tells the other what affects it. The Chief of Staff runs the company,
-  the books and the factory. The Engineering Manager (repository `AgentJig`) runs the tools and handbooks, over
-  AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr.
-- A finished tool: the Engineering Manager decides it is ready, the Chief of Staff decides when it goes into the Chief of
-  Staff's repositories, and Stewart settles any disagreement.
-- The Artist and the Book Quality Editor stay with the Chief of Staff, as shared services the Engineering Manager may
-  ask directly for handbook work.
+- The Engineering Manager is a sub-agent of the Chief of Staff (`.claude/agents/engineering-manager.md`; Stewart,
+  2027-01-01: "make it a sub agent", replacing the peer arrangement of the same day). It runs the tools and handbooks of
+  AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr, which report to this repository. It decides
+  when a tool is ready; the Chief of Staff decides when it goes into the other repositories. Its records are in
+  `Engineering/`. Whether the `AgentJig` repository is removed is not yet decided.
 
 ## Easter eggs (Stewart, 2027-01-01)
 "THe url I gave you should be used as an easter egg. We will hide more eastereggs in the web site that link to slopcore

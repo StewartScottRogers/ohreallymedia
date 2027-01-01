@@ -62,8 +62,7 @@ for name in NAMES:
 | Relation | Repository | Branch | Address | Copy to |
 |---|---|---|---|---|
 | self | {name} | master | {URL.format(name)} |  |
-| parent | AgentJig | master | {URL.format('AgentJig')} |  |
-| ancestor | ohreallymedia | main | {URL.format('ohreallymedia')} |  |
+| parent | ohreallymedia | main | {URL.format('ohreallymedia')} |  |
 | sibling | {other} | master | {URL.format(other)} |  |
 """)
 
