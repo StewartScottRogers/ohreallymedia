@@ -41,7 +41,7 @@ WEBSITE_ID = BASE_URL + "#website"
 TODAY = date.today().isoformat()
 
 EDITOR = PUB.get("editor", {})  # {"name": ..., "url": ...}: the editor's public profile
-FOOTER = ("Copyright (c) 2026 Stewart Rogers. Book text is under "
+FOOTER = ("Copyright (c) 2027 Stewart Rogers. Book text is under "
           '<a href="https://creativecommons.org/licenses/by-nd/4.0/">Creative Commons Attribution-NoDerivatives 4.0</a>; '
           'example code under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>. '
           "Published by " + e(PUB["name"]) + "."
