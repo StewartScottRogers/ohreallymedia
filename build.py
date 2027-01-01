@@ -29,6 +29,12 @@ ORGANIZATION = DATA.get("organization")  # who is a person and who is an AI agen
 MESSAGE_REPOSITORIES = list(json.loads((ROOT / "messages" / "repositories.json").read_text(encoding="utf-8")))
 MACHINE_READABLE_KINDS = DATA.get("machine_readable_kinds", {})  # a label and one sentence for each key of books[].machine_readable
 BOOK_TYPES = DATA.get("book_types")  # the types of book, and what is being started: the About page and llms.txt
+# A type with a "key" is a category: a tab and a shelf on the home page and a section of the catalog. A book names its
+# category with "type"; without one it is in the first.
+CATEGORIES = [kind for kind in (BOOK_TYPES or {}).get("types", []) if kind.get("key")]
+for b in BOOKS:
+    if CATEGORIES and b.get("type", CATEGORIES[0]["key"]) not in [kind["key"] for kind in CATEGORIES]:
+        sys.exit(f"{b['slug']}: unknown type {b['type']!r}; catalog.json defines: {', '.join(kind['key'] for kind in CATEGORIES)}")
 STAGES = DATA.get("stages", {})  # a book picks one with "stage"; one with a "banner" is unfinished, and says so
 for b in BOOKS:
     if b.get("stage") and b["stage"] not in STAGES:  # a typo must not publish the book without its warning
@@ -416,7 +422,15 @@ def card(b, up="", with_summary=False):
             f'<p>{e(b["tagline"])}</p>{summary}</div></a>')
 
 
-grid = '<div class="grid">' + "".join(card(b, with_summary=True) for b in BOOKS) + "</div>"
+def books_of(kind):
+    """The books of one category, in the order of catalog.json."""
+    return [b for b in BOOKS if b.get("type", CATEGORIES[0]["key"]) == kind["key"]]
+
+
+def book_type_of(b):
+    """The name of the book's type, such as "Cookbook", or None when catalog.json has no categories."""
+    return next((kind["name"] for kind in CATEGORIES if b in books_of(kind)), None)
+
 
 NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve")
 
@@ -437,13 +451,14 @@ FACTORY_INVITATION = f"""<a class="factory-invitation" href="factory/">
 <script src="{asset("factory/factory.js")}" {FACTORY_DATA} defer></script>"""
 
 
-def sample_recipe_html(b):
-    """One recipe of a book (books[].sample_recipe), copied from the book's own site: what it says beside what was printed."""
+def sample_recipe_html(b, anchor=None, noun="recipe"):
+    """One recipe of a book (books[].sample_recipe), copied from the book's own site: what it says beside what was printed.
+    The home page shows one twice, in two tabs, so the second gets its own anchor."""
     recipe = b["sample_recipe"]
     server = f'<h3>The server</h3>\n<pre><code>{e(recipe["server"])}</code></pre>\n' if recipe.get("server") else ""
     status = f'<p class="notice">Status in {e(b["title"])}: {e(recipe["verified"])}</p>\n' if recipe.get("verified") else ""
-    return f"""<section class="sample-recipe" id="recipe-{e(b['slug'])}">
-<h2>A recipe from {e(b['title'])}: {e(recipe['title'])}</h2>
+    return f"""<section class="sample-recipe" id="{e(anchor or 'recipe-' + b['slug'])}">
+<h2>A {e(noun)} from {e(b['title'])}: {e(recipe['title'])}</h2>
 <p>What the book says, beside what the program printed when it ran.</p>
 <div class="card">
 {server}<h3>The command</h3>
@@ -454,52 +469,123 @@ def sample_recipe_html(b):
 <div><h3>What it printed</h3>
 <pre><code>{e(recipe['result'])}</code></pre></div>
 </div>
-{status}<p class="cta"><a href="{e(recipe['url'])}">Read the whole recipe in {e(b['title'])}</a></p>
+{status}<p class="cta"><a href="{e(recipe['url'])}">Read the whole {e(noun)} in {e(b['title'])}</a></p>
 </div>
 </section>"""
 
 
-sample_recipes = "\n".join(sample_recipe_html(b) for b in BOOKS if b.get("sample_recipe"))
-
 def shelf_book(b):
-    """One book on the home page's shelf: its cover, its title, its tagline and its stage, linking to its page."""
+    """One book on a shelf: its cover, its title, its tagline and its stage, linking to its page."""
     stage = stage_of(b)
     stage_tag = f'<span class="tag">{e(stage["label"])}: {e(stage["short"].lower())}</span>' if stage else ""
-    return (f'<li><a href="books/{e(b["slug"])}.html" data-title="{e(b["title"])}">' + cover_html(b, "")
+    return (f'<li data-title="{e(b["title"])}"><a href="books/{e(b["slug"])}.html">' + cover_html(b, "")
             + f'<span class="caption"><strong>{e(b["title"])}: {e(b["subtitle"])}</strong><span class="tagline">{e(b["tagline"])}</span>{stage_tag}</span></a></li>')
 
 
-# The shelf: without JavaScript a row of covers that scrolls sideways. shelf.js turns it into a carousel, one cover
-# in front and its neighbours behind it, shows the buttons and dots, which do nothing without it, and adds a Pause
-# button, because there the books take turns in front.
-SHELF = f"""<section class="carousel" aria-roledescription="carousel" aria-label="Our books">
-<ul class="shelf-books">{"".join(shelf_book(b) for b in BOOKS)}</ul>
+def shelf_placeholder(placeholder):
+    """The plain cover that stands on the shelf of a category without a book: a title and a word on where it is.
+    It is no book yet, so it has no link, no stage and no picture."""
+    return (f'<li data-title="{e(placeholder["title"])}"><span class="placeholder-cover">'
+            f'<strong>{e(placeholder["title"])}</strong><span>{e(placeholder["status"])}</span></span></li>')
+
+
+def shelf(label, books, placeholder=None, turns=False):
+    """A shelf of books. Without JavaScript it is a row of covers that scrolls sideways. shelf.js turns it into a
+    carousel, one cover in front and its neighbours behind it, and shows the buttons and dots, which do nothing
+    without it. With turns the books also take turns in front, and shelf.js adds a Pause button. Every shelf on a
+    page works by itself. Without a book, the shelf shows the category's placeholder; without that, there is no shelf."""
+    covers = "".join(shelf_book(b) for b in books) or (shelf_placeholder(placeholder) if placeholder else "")
+    if not covers:
+        return ""
+    return f"""<section class="carousel" aria-roledescription="carousel" aria-label="{e(label)}"{" data-turns" if turns else ""}>
+<ul class="shelf-books">{covers}</ul>
 <div class="carousel-controls" hidden>
 <button type="button" class="previous" aria-label="Previous book">&lsaquo;</button>
 <span class="dots"></span>
 <button type="button" class="next" aria-label="Next book">&rsaquo;</button>
 </div>
 <p class="visually-hidden" aria-live="polite"></p>
-</section>
-<script src="{asset("shelf.js")}"></script>"""
+</section>"""
+
 
 HOME = PAGE_OVERRIDES.get("index.html", {})  # "headline" and "lede" are the words at the top of the home page
 first_sample = next((b for b in BOOKS if b.get("sample_recipe")), None)
-sample_link = f'<a class="alt" href="#recipe-{e(first_sample["slug"])}">Read a sample recipe</a>' if first_sample else ""
 
-# Home. The tabs are radio buttons, so they work without JavaScript. To add a tab, add (id, label, HTML) here.
-# The first is always the one that opens: autocomplete="off" stops a reload from restoring another, and pageshow
-# covers coming back with the Back button.
-HOME_TABS = [("home", "Home", f"""<section class="shelf">
+
+def home_shelf(kind, turns):
+    """A category on the Home tab: its name, its line and the way to its tab, beside its shelf."""
+    return f"""<section class="shelf">
 <div class="shelf-text">
+<h2>{e(kind['plural'])}</h2>
+<p class="lede">{e(kind['line'])}</p>
+<p class="cta"><a class="alt" href="catalog.html#{e(kind['key'])}" data-tab="{e(kind['key'])}">More about {e(kind['plural'])}</a></p>
+</div>
+{shelf(kind['plural'], books_of(kind), kind.get('placeholder'), turns)}
+</section>"""
+
+
+def whats_new():
+    """What is new, from the dates catalog.json has: when a book was published, and when the short list of ideas was
+    kept. Newest first. Nothing is typed for this list, and with no dates there is no list."""
+    news = []
+    for b in BOOKS:
+        published = b.get("seo", {}).get("date_published")
+        if published:
+            news.append((published, f'<a href="books/{e(b["slug"])}.html">{e(b["title"])}: {e(b["subtitle"])}</a> was '
+                                    f'{"released" if b.get("stage") == "released" else "published"}.'))
+    shortlist = DATA.get("cookbook_shortlist")
+    if shortlist and DATA.get("cookbook_ideas") and (ROOT / "ideas.json").exists():
+        count = len(shortlist["ideas"])
+        news.append((shortlist["date"], f'{number_word(count).capitalize()} cookbook idea{"" if count == 1 else "s"} went on the '
+                                        '<a href="ideas.html#short-list">short list</a>.'))
+    if not news:
+        return ""
+    items = "".join(f'<li><time datetime="{e(day)}">{e(day)}</time> {text}</li>' for day, text in sorted(news, reverse=True)[:5])
+    return f'<section id="new">\n<h2>What’s new</h2>\n<ul class="news">{items}</ul>\n</section>'
+
+
+def category_tab(kind):
+    """The tab of one category: its headline, what it is, its shelf and a sample from each of its books that has one."""
+    books = books_of(kind)
+    noun = kind.get("sample", "recipe")
+    samples = [b for b in books if b.get("sample_recipe")]
+    sample_link = f'<a class="alt" href="#recipe-{e(samples[0]["slug"])}">Read a sample {e(noun)}</a>' if samples else ""
+    upcoming = f'<p class="notice">{e(BOOK_TYPES["upcoming"])}</p>' if not books and kind.get("placeholder") and BOOK_TYPES.get("upcoming") else ""
+    return f"""<section class="shelf">
+<div class="shelf-text">
+<h1>{e(kind['headline'])}</h1>
+<p class="lede">{e(kind['lede'])}</p>
+{upcoming}<p class="cta"><a href="catalog.html#{e(kind['key'])}">Browse the catalog</a>{sample_link}<a class="alt" href="agents.html">For AI agents</a></p>
+</div>
+{shelf(kind['plural'], books, kind.get('placeholder'), turns=True)}
+</section>
+{chr(10).join(sample_recipe_html(b, noun=noun) for b in samples)}"""
+
+
+# Home. The tabs are radio buttons, so they work without JavaScript. The first tab is the company; then one tab for
+# each category of book_types, so a new category brings its own tab and shelf. To add another tab, add (id, label,
+# HTML) here. The first is the one that opens. shelf.js gives each tab its address, #<id>, and keeps to it on a
+# reload and with the Back button; autocomplete="off" stops a reload from restoring another tab by itself.
+# On the Home tab only the top shelf takes turns.
+HOME_TABS = [("home", "Home", f"""<section class="hero">
 <h1>{e(HOME.get('headline') or PUB['tagline'])}</h1>
 <p class="lede">{e(HOME.get('lede') or PUB['description'])}</p>
-<p class="cta"><a href="catalog.html">Browse the catalog</a>{sample_link}<a class="alt" href="agents.html">For AI agents</a></p>
-</div>
-{SHELF}
 </section>
+{chr(10).join(home_shelf(kind, turns=position == 0) for position, kind in enumerate(CATEGORIES))
+ or '<section class="shelf">' + shelf("Our books", BOOKS, turns=True) + "</section>"}
+{sample_recipe_html(first_sample, "sample") if first_sample else ""}
+<section id="made">
+<h2>How it is made</h2>
+<p>One person publishes {e(PUB['name'])}. AI agents build the software and the books: they write the work, test it and hand it on.</p>
 {FACTORY_INVITATION}
-{sample_recipes}""")]
+{'<p class="cta"><a class="alt" href="org-chart.html">See the org chart</a></p>' if ORGANIZATION else ""}
+</section>
+<section id="agents">
+<h2>For AI agents</h2>
+<p>Start from <code>llms.txt</code> or <code>catalog.json</code>. Both list every title and where its machine-readable files live.</p>
+<p class="cta"><a class="alt" href="agents.html">For AI agents</a></p>
+</section>
+{whats_new()}"""), *((kind["key"], kind["plural"], category_tab(kind)) for kind in CATEGORIES)]
 tabs = "\n".join(
     f'<input type="radio" name="home-tab" id="tab-{key}"{" checked" if key == HOME_TABS[0][0] else ""} autocomplete="off">'
     f'<label for="tab-{key}">{e(label)}</label>\n<div class="panel" id="panel-{key}">\n{body}\n</div>'
@@ -508,14 +594,25 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 <div class="tabs">
 {tabs}
 </div>
-<script>addEventListener('pageshow', () => {{ document.getElementById('tab-{HOME_TABS[0][0]}').checked = true; }});</script>
+<script src="{asset("shelf.js")}"></script>
 """, PUB["description"], main_entity=book_list_schema())
 
-# Catalog
+# Catalog: a section for each category, with its line. A category without a book says what is being started.
+def catalog_section(kind):
+    books = books_of(kind)
+    if books:
+        below = '<div class="grid">' + "".join(card(b, with_summary=True) for b in books) + "</div>"
+    else:
+        below = f'<p>{e(BOOK_TYPES["upcoming"])}</p>' if kind.get("placeholder") and BOOK_TYPES.get("upcoming") else "<p>None is published yet.</p>"
+    return f'<section id="{e(kind["key"])}">\n<h2>{e(kind["plural"])}</h2>\n<p>{e(kind["line"])}</p>\n{below}\n</section>'
+
+
+catalog_body = ("\n".join(catalog_section(kind) for kind in CATEGORIES)
+                or '<div class="grid">' + "".join(card(b, with_summary=True) for b in BOOKS) + "</div>")
 page("catalog.html", "Catalog | " + PUB["name"], f"""
-<section class="hero"><h1>Catalog of coding cookbooks</h1><p class="lede">Every title from {e(PUB['name'])}. Each is about open-source programs we build ourselves, with recipes that are run and checked.</p></section>
-{grid}
-""", "Catalog of coding cookbooks from " + PUB["name"], "catalog.html",
+<section class="hero"><h1>Catalog</h1><p class="lede">Every title from {e(PUB['name'])}. Each is about open-source programs we build ourselves, with examples that are run and checked.</p></section>
+{catalog_body}
+""", "Catalog of books from " + PUB["name"], "catalog.html",
      page_type="CollectionPage", crumbs=[("Catalog", "catalog.html")], main_entity=book_list_schema())
 
 # Book pages
@@ -1034,6 +1131,8 @@ page("404.html", "Page not found | " + PUB["name"], f"""
 lines = [f"# {PUB['name']}", "", f"> {PUB.get('llms_summary') or PUB['description']}", "", "## Titles", ""]
 for b in BOOKS:
     lines.append(f"- [{full_title(b)}]({absolute_url('books/' + b['slug'] + '.html')}): {staged_text(b, b['summary'])}")
+    if book_type_of(b):
+        lines.append(f"  - type: {book_type_of(b)}")
     if stage_of(b):
         lines.append(f"  - stage: {b['stage']} ({stage_of(b).get('banner') or stage_of(b)['short']})")
     if b.get("notice"):
@@ -1043,7 +1142,9 @@ for b in BOOKS:
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
 if BOOK_TYPES:
-    lines += ["", "## Book types", "", *(f"- {kind['name']}: {kind['does']}" for kind in BOOK_TYPES["types"]),
+    lines += ["", "## Book types", "", *(f"- {kind['name']}: {kind['does']}"
+                                        + (f" Titles: {len(books_of(kind))}. On the home page: {BASE_URL}#{kind['key']}" if kind in CATEGORIES else "")
+                                        for kind in BOOK_TYPES["types"]),
               f"- rule: {BOOK_TYPES['rule']}", f"- upcoming: {BOOK_TYPES['upcoming']}"]
 lines += ["", "## Dark factories", "", f"- tour (human): {absolute_url('factory/index.html')}",
           f"- messages (human): {absolute_url('messages/index.html')}"]

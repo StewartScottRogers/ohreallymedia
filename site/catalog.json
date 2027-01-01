@@ -3,7 +3,7 @@
     "name": "Oh Really Media",
     "tagline": "Coding cookbooks for people and AI agents.",
     "description": "Oh Really Media publishes coding cookbooks: reference books whose examples are executable and checked, written to be read by people and consumed by AI agents.",
-    "llms_summary": "Publisher of coding cookbooks. Recipes executable, output verified. Software and books built by AI agent factories.",
+    "llms_summary": "Publisher of Cookbooks and Toolsmith's Handbooks about its own open-source software. Examples executable, output verified. Software and books built by AI agent factories.",
     "email": "editor@ohreallymedia.com",
     "editor": {
       "name": "Stewart Rogers",
@@ -75,6 +75,7 @@
   "books": [
     {
       "slug": "surly",
+      "type": "cookbooks",
       "title": "Surly",
       "subtitle": "The Surl and Curl Cookbook",
       "stage": "released",
@@ -169,6 +170,7 @@
     },
     {
       "slug": "snippy",
+      "type": "cookbooks",
       "title": "Snippy",
       "subtitle": "The Snip Cookbook",
       "stage": "beta",
@@ -248,6 +250,7 @@
     },
     {
       "slug": "scowly",
+      "type": "cookbooks",
       "title": "ScOWLy",
       "subtitle": "The ScOWL Cookbook",
       "stage": "alpha",
@@ -1049,12 +1052,28 @@
   "book_types": {
     "types": [
       {
+        "key": "cookbooks",
         "name": "Cookbook",
-        "does": "Helps the reader use a program."
+        "plural": "Cookbooks",
+        "does": "Helps the reader use a program.",
+        "line": "Use a program to get a job done.",
+        "headline": "Coding cookbooks that run.",
+        "lede": "Every recipe is a program that runs, and prints what happened beside what the book says will happen. Each cookbook is about open-source programs we build ourselves, and is written to be read by people and consumed by AI agents.",
+        "sample": "recipe"
       },
       {
+        "key": "handbooks",
         "name": "Toolsmith's Handbook",
-        "does": "Helps the reader build, fit and keep their own tools."
+        "plural": "Toolsmith's Handbooks",
+        "does": "Helps the reader build, fit and keep their own tools.",
+        "line": "Build, fit and keep your own tools.",
+        "headline": "Make your own tools.",
+        "lede": "A Toolsmith's Handbook helps you build, fit and keep your own tools. Like a cookbook, it starts with an open-source project of ours.",
+        "sample": "build",
+        "placeholder": {
+          "title": "Jiggy",
+          "status": "Being started"
+        }
       }
     ],
     "rule": "Both start with an open-source project of ours.",
@@ -1062,13 +1081,14 @@
   },
   "pages": {
     "index.html": {
-      "headline": "Coding cookbooks that run.",
-      "lede": "Every recipe is a program that runs, and prints what happened beside what the book says will happen. Each cookbook is about open-source programs we build ourselves, and is written to be read by people and consumed by AI agents.",
-      "description": "Coding cookbooks with runnable, checked recipes for our own open-source .NET programs. For people and AI agents, built by AI agents you can watch working."
+      "title": "Oh Really Media: books about software we build ourselves",
+      "headline": "Oh really? Run it and see.",
+      "lede": "Every example in our books is run and checked, and every book is about software we build ourselves.",
+      "description": "Oh Really Media publishes Cookbooks and Toolsmith's Handbooks about our own open-source software. Every example is run and checked. AI agents build them."
     },
     "catalog.html": {
-      "title": "Catalog of coding cookbooks | Oh Really Media",
-      "description": "Every coding cookbook from Oh Really Media: runnable, checked recipes for our own open-source .NET programs, for people and AI agents."
+      "title": "Catalog: Cookbooks and Handbooks | Oh Really Media",
+      "description": "Every book from Oh Really Media: Cookbooks with runnable, checked recipes for our own open-source programs, and the Toolsmith's Handbooks now being started."
     },
     "about.html": {
       "title": "About Oh Really Media | Executable coding cookbooks",

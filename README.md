@@ -4,11 +4,21 @@ Plain static site. No .NET, no build output, no DLLs. The only tool is Python 3 
 
 - **Preview:** `python -m http.server 8000 -d site`, then open http://localhost:8000
 - **Rebrand:** edit `site/theme.css` only (colours, fonts, radius, width).
-- **Add a book:** add an entry to `site/catalog.json`, put its cover in `site/assets/`, run `python tools/make_images.py` (share card), then `python build.py`.
+- **Add a book:** add an entry to `site/catalog.json` with its `type` (the `key` of one of `book_types.types`; without one it is in the first), put its cover in `site/assets/`, run `python tools/make_images.py` (share card), then `python build.py`.
 - **Publish:** the contents of `site/` are the site. Pushing to `main` deploys it to GitHub Pages at https://www.ohreallymedia.com/.
 - **Caching:** `build.py` adds `?v=` and a short hash of the file to every stylesheet and script link (`asset()`), so a browser never uses the copy it kept of an older file with a newer page. Run `python build.py` after changing a `.css` or `.js` file.
 
 Design note: the layout uses generic web patterns only. No third-party logos, names, colours or artwork.
+
+### Home page
+
+`build.py` writes three tabs (`HOME_TABS`): **Home**, then one for each category of book, today **Cookbooks** and **Toolsmith's Handbooks**. A category is an entry of `book_types.types` in `site/catalog.json` that has a `key`; a new one brings its own tab, its shelf on the Home tab and its section of the catalog, and a new book appears on the shelf of its `type`.
+
+- The Home tab has the headline and sentence of `pages.index.html`, a shelf for each category with its `line`, one sample recipe (the first book that has a `sample_recipe`), how it is made, the way in for AI agents, and "What's new".
+- "What's new" is worked out by the build and never typed: a line for each book with `seo.date_published`, and one for the `date` of `cookbook_shortlist`, newest first, five at most. With no dates the section is left out.
+- A category's tab has its `headline` and `lede`, its shelf, and a sample from each of its books that has one.
+- A category without a book shows its `placeholder` (`title` and `status`) as a plain cover with no link, and `book_types.upcoming` on its tab and in the catalog. When its first book is added, the placeholder goes by itself.
+- The tabs are radio buttons and the shelves are rows of covers, so both work without JavaScript. `site/shelf.js` turns every shelf into a carousel of its own (arrows, dots, arrow keys, swipe) and gives each tab an address, `#home`, `#cookbooks`, `#handbooks`, which the Back button follows. Only a shelf marked `data-turns` turns by itself and has a Pause button: the top one on the Home tab, and the one on a category's own tab. A shelf waits while its tab is closed, and none turns for a reader who asks for less motion. A shelf with one cover has no buttons.
 
 ### [▦ Live message board](https://www.ohreallymedia.com/messages/)
 
@@ -55,13 +65,13 @@ Every indexable page gets: title, meta description, canonical URL, robots meta, 
 | | `noindex` | Page paths to keep out of search, e.g. `["agents.html"]`. |
 | | `robots_disallow` | Paths for `Disallow:` lines in `robots.txt`. |
 | `pages.<file>` | `title`, `description`, `image`, `image_alt`, `noindex`, `schema` | Overrides for one page. `schema` merges extra JSON-LD into the page entity. |
-| `pages.index.html` | `headline`, `lede` | The words at the top of the home page. Without them it shows the publisher's `tagline` and `description`. |
+| `pages.index.html` | `headline`, `lede` | The words at the top of the home page's Home tab. Without them it shows the publisher's `tagline` and `description`. |
 | `books[].seo` | `same_as` | Extra pages about the book (Open Library, Goodreads) added to its `sameAs` in the structured data, without showing as buttons. |
 | `books[]` | `notice`, `facts_as_of` | A short note shown under a book's facts and in `llms.txt`, and the date its counts were taken. Both optional. |
-| | `sample_recipe` | One recipe shown on the home page: `title`, `url`, `server`, `command`, `claim`, `result`, `verified` and `source`, taken from the recipe's Markdown file on the book's own site (`source`) by `tools/refresh_facts.py`; `url` is typed. Optional. |
+| | `sample_recipe` | One recipe shown on the home page, on the tab of the book's category (the first one also on the Home tab): `title`, `url`, `server`, `command`, `claim`, `result`, `verified` and `source`, taken from the recipe's Markdown file on the book's own site (`source`) by `tools/refresh_facts.py`; `url` is typed. Optional. |
 | `machine_readable_kinds.<key>` | `label`, `description` | The link text and one sentence for each kind of file in `books[].machine_readable`, shown on the "For AI agents" page. A kind without an entry shows only its link. |
 | `organization` | `intro`, `note`, `reporting_rule`, `key`, `decisions`, `chart`, `repositories_note`, `repositories` | The org chart page (`org-chart.html`) and the Organization section of `llms.txt`. Each role of `chart` has `name`, `kind` (`person` or `agent`), `role` (`main` or `sub`), `does`, `decides`, `links` (at most three) and `reports`. Each of `repositories` has `family` (the book it belongs with), `main` (`title`, `reports_to`, `does`, `decides`, `links`) and `groups` of sub-agent titles (each a title, or `title` with one line, `does`); the build puts its main agent in the chart under the role named in `reports_to`, with the id `repository-<name>`, and its sub-agents under it, in a folder for each group. `site/org-chart.js` turns the nested lists into a tree that works like a folder explorer: arrows that open and close (a double-click on a name does the same), the details of the chosen role in a panel (under its line on a narrow screen), "Expand all" and "Collapse all" (which leaves the first role open, so the next level stays on the page), the keys of the ARIA tree pattern, and an address such as `org-chart.html#repository-curl` that opens the tree at that role. Without it the page shows every role, its details and every sub-agent as plain nested lists. |
-| `book_types` | `types`, `rule`, `upcoming` | The types of book, on the About page and in `llms.txt`: each of `types` has `name` and one sentence, `does`; `rule` is what they share; `upcoming` says what is being started. A type needs no book: it makes no book page and no catalog entry. |
+| `book_types` | `types`, `rule`, `upcoming` | The types of book, on the About page and in `llms.txt`: each of `types` has `name` and one sentence, `does`; `rule` is what they share; `upcoming` says what is being started. A type needs no book: it makes no book page and no catalog card. A type with a `key` is a category of the home page and the catalog, and also has `plural`, `line` (one line under its name), `headline` and `lede` (the top of its tab), `sample` (what a sample is called: `recipe` or `build`) and, optionally, `placeholder` (`title`, `status`). An unknown `type` on a book stops the build. |
 | `books[].seo` | the same keys, plus `keywords`, `isbn`, `date_published` | Book page overrides. `schema` merges into the Book entity. Blank values are skipped. |
 
 ### A book that isn't finished
