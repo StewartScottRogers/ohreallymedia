@@ -206,6 +206,10 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .org-explorer:not(.tree) .listed > .details { margin-bottom: 0; }
 .org-explorer:not(.tree) .listed > .details dl { display: none; }
 .org li:target > .row { outline: 3px solid var(--accent); outline-offset: -3px; }
+/* The branches: each role directly under the first one starts under a heavy rule, with a larger name. */
+.org > li > ul > li { padding-top: 14px; }
+.org > li > ul > li > .row { border-top: 3px solid var(--ink); border-radius: 0; font-size: 18px; }
+.org > li > ul > li::before { height: 36px; }
 .org-panel { display: none; }
 @media (min-width: 900px) {
   .org-explorer { --indent: 24px; }

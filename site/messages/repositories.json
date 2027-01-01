@@ -9,8 +9,9 @@
   "ScOWL": "ScOWLy",
   "ScOWL-Nest": "ScOWLy",
   "ScOWL-Wisdom": "ScOWLy",
-  "AgentJig.Claude": "ohreallymedia",
-  "AgentJiggy.Claude": "ohreallymedia",
-  "AgentJig.Herdr": "ohreallymedia",
-  "AgentJiggy.Herdr": "ohreallymedia"
+  "AgentJig": "ohreallymedia",
+  "AgentJig.Claude": "AgentJig",
+  "AgentJiggy.Claude": "AgentJig",
+  "AgentJig.Herdr": "AgentJig",
+  "AgentJiggy.Herdr": "AgentJig"
 }

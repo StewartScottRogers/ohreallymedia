@@ -432,7 +432,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). Four main agents are outside that chain: Stewart Rogers directs the AgentJig Software Engineer and the AgentJiggy Handbook Author of each pair of repositories, AgentJig.Claude with AgentJiggy.Claude and AgentJig.Herdr with AgentJiggy.Herdr, from inside their repositories. The Chief of Staff is always informed and may question them, but does not assign or approve their work (Stewart, 2027-01-01).",
+    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). Five main agents are outside that chain. Stewart Rogers directs the Engineering Manager, the main agent of the repository AgentJig. It stands between Stewart and the AgentJig Software Engineer and the AgentJiggy Handbook Author of each pair of repositories, AgentJig.Claude with AgentJiggy.Claude and AgentJig.Herdr with AgentJiggy.Herdr. The Chief of Staff is informed, may question them, and decides when a finished tool is installed in the other repositories (Stewart, 2027-01-01).",
     "key": [
       {
         "tag": "Person",
@@ -1023,13 +1023,30 @@
         ]
       },
       {
+        "name": "AgentJig",
+        "family": "AgentJig",
+        "main": {
+          "title": "Engineering Manager",
+          "reports_to": "Stewart Rogers",
+          "does": "Stands between Stewart Rogers and the main agents of AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr.",
+          "decides": "Its work is directed by Stewart Rogers. It is outside the Chief of Staff's chain: the Chief of Staff is informed, may question it, and decides when a finished tool is installed in the other repositories.",
+          "links": [
+            {
+              "label": "Source",
+              "url": "https://github.com/StewartScottRogers/AgentJig"
+            }
+          ]
+        },
+        "groups": []
+      },
+      {
         "name": "AgentJig.Claude",
         "family": "AgentJiggy.Claude",
         "main": {
           "title": "AgentJig Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Engineering Manager",
           "does": "Builds AgentJig.Claude, extensions for Claude Code. The repository has just been set up, and nothing is released yet.",
-          "decides": "Its work is directed by Stewart Rogers from inside its repository. It is outside the Chief of Staff's chain: the Chief of Staff is always informed and may question it, but does not assign or approve its work.",
+          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
           "links": [
             {
               "label": "Source",
@@ -1044,9 +1061,9 @@
         "family": "AgentJiggy.Claude",
         "main": {
           "title": "AgentJiggy Handbook Author",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Engineering Manager",
           "does": "Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. The repository has just been set up, and no book is published yet.",
-          "decides": "Its work is directed by Stewart Rogers from inside its repository. It is outside the Chief of Staff's chain: the Chief of Staff is always informed and may question it, but does not assign or approve its work.",
+          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
           "links": [
             {
               "label": "Source",
@@ -1061,9 +1078,9 @@
         "family": "AgentJiggy.Herdr",
         "main": {
           "title": "AgentJig Software Engineer",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Engineering Manager",
           "does": "Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. The repository has just been set up, and nothing is built or released yet.",
-          "decides": "Its work is directed by Stewart Rogers from inside its repository. It is outside the Chief of Staff's chain: the Chief of Staff is always informed and may question it, but does not assign or approve its work.",
+          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
           "links": [
             {
               "label": "Source",
@@ -1078,9 +1095,9 @@
         "family": "AgentJiggy.Herdr",
         "main": {
           "title": "AgentJiggy Handbook Author",
-          "reports_to": "Stewart Rogers",
+          "reports_to": "Engineering Manager",
           "does": "Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, about AgentJig.Herdr. The repository has just been set up, and no book is published yet.",
-          "decides": "Its work is directed by Stewart Rogers from inside its repository. It is outside the Chief of Staff's chain: the Chief of Staff is always informed and may question it, but does not assign or approve its work.",
+          "decides": "The Engineering Manager stands between it and Stewart Rogers, who directs this work. It is outside the Chief of Staff's chain: the Chief of Staff is informed and may question it.",
           "links": [
             {
               "label": "Source",

@@ -432,7 +432,7 @@ def book_type_of(b):
     return next((kind["name"] for kind in CATEGORIES if b in books_of(kind)), None)
 
 
-NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen")
+NUMBER_WORDS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen")
 
 
 def number_word(count):
@@ -852,6 +852,13 @@ def org_node(node, boss=None, charted=None):
                     org_anchor(repository) if repository else "")
 
 
+def org_branches(chart):
+    """One sentence that names the chart's branches: the roles directly under the first one."""
+    names = [f'<strong>{e(report["name"])}</strong>' for report in chart["reports"]]
+    return (f'{number_word(len(names)).capitalize()} {"branch reports" if len(names) == 1 else "branches report"} to '
+            f'{e(chart["name"])}: the {" and the ".join([", the ".join(names[:-1]), names[-1]] if len(names) > 1 else names)}.')
+
+
 def org_decision(decision):
     return (f'<div class="card"><h3>{e(decision["heading"])}</h3>'
             f'<ul>{"".join(f"<li>{e(item)}</li>" for item in decision["items"])}</ul></div>')
@@ -868,6 +875,7 @@ if ORGANIZATION:
 <div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
 <h2>Who reports to whom</h2>
 <p>{e(ORGANIZATION['reporting_rule'])}</p>
+<p>{org_branches(ORGANIZATION_CHART)}</p>
 <div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
 <p>{e(ORGANIZATION['note'])}</p>
 <p>{e(ORGANIZATION['repositories_note'])}</p>
