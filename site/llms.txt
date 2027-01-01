@@ -7,18 +7,18 @@
 - [Surly: The Surl and Curl Cookbook](https://www.ohreallymedia.com/books/surly.html): 1,264 executable recipes for Curl, a C# port of curl on .NET 10, and Surl, the server that answers it. Each prints the observed result beside its claim.
   - stage: released (Finished and published)
   - volatile: true (autonomous AI agents maintain it; counts drift)
-  - facts_as_of: 2026-12-31
+  - facts_as_of: 2027-01-01
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
-- [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 348 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.
+- [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 371 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.
   - stage: beta (The recipes are here to use, but some are not yet verified on every platform, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)
-  - facts_as_of: 2026-12-31
+  - facts_as_of: 2027-01-01
   - llms_txt: https://snippy.ohreallymedia.com/llms.txt
   - index_json: https://snippy.ohreallymedia.com/index.json
   - schema: https://snippy.ohreallymedia.com/schema/recipe.schema.json
-- [ScOWLy: The ScOWL Cookbook (alpha)](https://www.ohreallymedia.com/books/scowly.html): Alpha, in the works: 104 executable recipes for ScOWL, a .NET program that puts a map of what your data means on top of the database you already have.
+- [ScOWLy: The ScOWL Cookbook (alpha)](https://www.ohreallymedia.com/books/scowly.html): Alpha, in the works: 105 executable recipes for ScOWL, a .NET program that puts a map of what your data means on top of the database you already have.
   - stage: alpha (This book is still being written. The recipes here run and are checked, but not every chapter is written yet, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)
   - facts_as_of: 2027-01-01
