@@ -74,7 +74,7 @@ Assert-NoSession $Root
 New-Item -ItemType Directory -Force $Root | Out-Null
 $saved = Join-Path $Root "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $ErrorActionPreference = 'Continue'
-foreach ($name in 'ohreallymedia', 'BookIdeas') {
+foreach ($name in 'ohreallymedia', 'BookIdeas-Public') {
     if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Root $name) $saved -UseGh)) {
         if ($name -eq 'ohreallymedia') { throw "$name could not be downloaded. Fix what it says above, then run Recover.cmd again." }
         "  The factory's notes are not open to this account; carrying on without them."
@@ -99,8 +99,8 @@ if (-not $NoInstall) {
 }
 
 Step 'Restore memory, skills and settings'
-if (Test-Path (Join-Path $Root 'BookIdeas\.git')) {
-    & (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas') -ClaudeHome $ClaudeHome -ReposRoot $Root
+if (Test-Path (Join-Path $Root 'BookIdeas-Public\.git')) {
+    & (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas-Public') -ClaudeHome $ClaudeHome -ReposRoot $Root
 }
 
 $skill = Join-Path $ClaudeHome 'skills\recover-dark-factory'

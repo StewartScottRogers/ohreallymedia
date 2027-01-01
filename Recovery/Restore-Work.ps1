@@ -9,7 +9,7 @@ param(
 )
 $ErrorActionPreference = 'Continue'
 if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
-$names = @((Get-Content $List -Raw | ConvertFrom-Json).PSObject.Properties.Name) + 'BookIdeas'
+$names = @((Get-Content $List -Raw | ConvertFrom-Json).PSObject.Properties.Name) + 'BookIdeas-Public'
 $idFile = Join-Path $StateDir 'computer-id'
 . "$PSScriptRoot\Common.ps1"
 $person = Get-Person $StateDir

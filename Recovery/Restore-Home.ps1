@@ -1,4 +1,4 @@
-# Puts back Claude's memory, skills and settings from the newest backup in BookIdeas. Whatever it replaces is
+# Puts back Claude's memory, skills and settings from the newest backup in BookIdeas-Public. Whatever it replaces is
 # first copied to <ClaudeHome>\backups\before-recovery-<time>. Paths to the old computer's .claude folder are
 # rewritten to this one's. Runs in Windows PowerShell 5.1.
 param(
@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if (-not $ReposRoot) { $ReposRoot = Split-Path (Split-Path $PSScriptRoot) }
-if (-not $HomeRepo) { $HomeRepo = Join-Path $ReposRoot 'BookIdeas' }
+if (-not $HomeRepo) { $HomeRepo = Join-Path $ReposRoot 'BookIdeas-Public' }
 $ReposRoot = $ReposRoot.TrimEnd('\')
 # Claude names a project's memory folder after its path, with everything but letters and digits as '-'.
 $slug = $ReposRoot -replace '[^A-Za-z0-9]', '-'

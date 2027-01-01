@@ -17,7 +17,7 @@ $failed = 0
 
 if (Get-ChildItem $Root -Directory | Where-Object { Test-Path (Join-Path $_.FullName '.git') }) {
     'Backing up what the old checkouts hold ...'
-    & "$PSScriptRoot\Backup.ps1" -Root $Root -StateDir $StateDir -ClaudeHome $ClaudeHome -HomeRepo (Join-Path $Root 'BookIdeas')
+    & "$PSScriptRoot\Backup.ps1" -Root $Root -StateDir $StateDir -ClaudeHome $ClaudeHome -HomeRepo (Join-Path $Root 'BookIdeas-Public')
     & "$PSScriptRoot\Check-Backup.ps1" -StateDir $StateDir
 }
 

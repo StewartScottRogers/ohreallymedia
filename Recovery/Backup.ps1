@@ -1,6 +1,6 @@
 # Backs up work that is not on GitHub yet, without touching any checkout.
 # Each checkout and worktree goes to refs/backup/<computer id>/<folder> in its own repository; stashes to
-# .../<folder>-stash<N>. Claude's memory, skills and settings go to .../home in the private BookIdeas repository.
+# .../<folder>-stash<N>. Claude's memory, skills and settings go to .../home in the BookIdeas-Public repository.
 # Files that look like secrets, and files over the size limit, are left out and reported in the status file.
 [CmdletBinding()]
 param(
@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
-if (-not $HomeRepo) { $HomeRepo = Join-Path $Root 'BookIdeas' }
+if (-not $HomeRepo) { $HomeRepo = Join-Path $Root 'BookIdeas-Public' }
 $PSNativeCommandUseErrorActionPreference = $false
 $env:GIT_TERMINAL_PROMPT = '0'
 $env:GCM_INTERACTIVE = 'never'
@@ -25,6 +25,10 @@ $id = "$(Get-Person $StateDir).$((Get-Content $idFile -Raw).Trim())"
 
 $secretNames = '(^|/)(\.env(\..*)?|credentials\.json|\.credentials\.json|id_rsa|id_ed25519)$|\.(pfx|p12|pem|key|snk)$'
 $secretText = 'BEGIN [A-Z ]*PRIVATE KEY|gh[pousr]_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{60}|sk-ant-[A-Za-z0-9_\-]{20}|AKIA[0-9A-Z]{16}|xox[abpr]-[0-9A-Za-z\-]{20}|oy2[a-z0-9]{43}'
+
+# Snapshots are pushed to public repositories, so they never carry the address git is set up with.
+$env:GIT_AUTHOR_NAME = $env:GIT_COMMITTER_NAME = 'Dark factory backup'
+$env:GIT_AUTHOR_EMAIL = $env:GIT_COMMITTER_EMAIL = "$($id.Split('.')[0])@users.noreply.github.com"
 
 $items = [System.Collections.Generic.List[object]]::new()
 function Add-Result($name, $state, $detail) { $items.Add([pscustomobject]@{ name = $name; state = $state; detail = $detail }) }
