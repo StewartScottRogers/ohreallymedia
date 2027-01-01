@@ -50,6 +50,8 @@ by broadcast with the rest), whichever computer each is on.
   propose secrecy for ideas or work. Credentials and personal data are still never published.
 - Only the Web Developer changes the website (`site/`, `build.py` and its content), however small the fix (Stewart,
   2026-12-31). The Chief of Staff or the Marketing Manager briefs the Web Developer; the Chief of Staff checks, commits and publishes.
+- Warn Stewart before anything that will raise a security alert on this computer, and get a yes (2027-01-01). Files
+  Defender detects, and variants of them, are built and tested in a container or on a CI runner.
 
 ## Disaster recovery (Stewart approved the plan, 2026-12-31)
 Assume the computer can be destroyed at any time; recovery must work on a new one with only what is online.
