@@ -29,8 +29,10 @@ Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-W
 
 ## Easter eggs (Stewart, 2027-01-01)
 "THe url I gave you should be used as an easter egg. We will hide more eastereggs in the web site that link to slopcore
-videos." The first is https://www.youtube.com/watch?v=vPZ7Ow742qI ("SlopCore Awesome Core"). How they are hidden is
-proposed to Stewart before the first is built.
+videos." The first is https://www.youtube.com/watch?v=vPZ7Ow742qI ("SlopCore Awesome Core"). Approved plan (Stewart,
+2027-01-01: "approved, hide the easter egg"): first a tiny Piggy in a corner of the home page; at most one egg a page;
+Stewart supplies each video link; links only, no embedded player; a screen reader is told it opens a YouTube video;
+the Artist draws the hiding spots and the Web Developer places them.
 
 ## Messages from the other repositories
 This repository exchanges messages with every linked repository, over GitHub (directly with its books,
