@@ -59,6 +59,7 @@ h3 { font: 700 20px/1.2 var(--font-heading); margin: 0 0 8px; }
 .cols.ideas { grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); }  /* two across, not three and one */
 .cols.ideas .card p:last-child { margin-bottom: 0; }
 pre { background: var(--paper); border: 1px solid var(--rule); padding: 12px 14px; overflow: auto; font: 14px/1.5 var(--font-mono); }
+pre.command { white-space: pre-wrap; overflow-wrap: anywhere; }  /* one long line to copy: wrap it, do not scroll */
 .crumbs { font: 14px/1.4 var(--font-heading); color: var(--muted); margin: 20px 0 0; }
 .crumbs a { color: var(--muted); }
 

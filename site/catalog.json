@@ -1027,6 +1027,10 @@
       "description": "Watch AI agents build software right now: the live task boards, the test results, the messages between repositories, and every commit on film.",
       "image": "assets/social/factory.png",
       "image_alt": "Tour the dark factory: AI agents build the software, and you can watch"
+    },
+    "recovery.html": {
+      "title": "Recovery: get or restore the dark factory | Oh Really Media",
+      "description": "Download every public repository of the Oh Really Media dark factory, see how its owner recovers it on a new computer, and what is tested so far."
     }
   }
 }

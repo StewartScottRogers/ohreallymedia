@@ -339,7 +339,8 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
     home = up or "./"
     nav = [("catalog.html", "Catalog"), *([("ideas.html", "Book ideas")] if DATA.get("cookbook_ideas") else []),
            ("factory/index.html", "Factory tour"), ("agents.html", "For AI agents"),
-           *([("org-chart.html", "Org chart")] if ORGANIZATION else []), ("about.html", "About")]
+           *([("org-chart.html", "Org chart")] if ORGANIZATION else []), ("recovery.html", "Recovery"),
+           ("about.html", "About")]
     links = "".join(
         f'<a href="{up}{href.removesuffix('index.html')}"{" aria-current=page" if href == current else ""}>{text}</a>' for href, text in nav)
 
@@ -869,6 +870,75 @@ page("factory/index.html", "Factory tour | " + PUB["name"], f"""
 <script src="factory.js" {FACTORY_DATA} data-senders="{e(" ".join(MESSAGE_REPOSITORIES))}" defer></script>
 """, "A tour of the dark factories that build the software and books of " + PUB["name"], "factory/index.html",
      crumbs=[("Factory tour", "factory/index.html")])
+
+# Recovery: a first version. Every claim is taken from the scripts in Recovery/ and its README; change them together.
+# Its title and description are pages.recovery.html in catalog.json.
+GITHUB_ACCOUNT = "https://github.com/StewartScottRogers/"
+RECOVERY_SOURCE = GITHUB_ACCOUNT + "ohreallymedia/blob/main/Recovery/"
+RECOVERY_RAW = "https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/"
+GET_FACTORY = RECOVERY_RAW + "Get-DarkFactory.cmd"
+# The ZIP of a repository's default branch: main here, master in the others.
+repository_zips = "".join(
+    f'<li><a href="{GITHUB_ACCOUNT}{e(name)}">{e(name)}</a>: '
+    f'<a href="{GITHUB_ACCOUNT}{e(name)}/archive/refs/heads/{"main" if name == "ohreallymedia" else "master"}.zip">ZIP</a></li>'
+    for name in MESSAGE_REPOSITORIES)
+recovery_built = [
+    "A backup every 30 minutes of work that is not on GitHub yet.",
+    "A check of what a computer needs, which installs what is missing.",
+    "The recovery download and the recovery command.",
+    "The close and the panic stop.",
+    "The public download on this page.",
+]
+recovery_open = [
+    "The recovery has not been tested on a clean computer.",
+    "The close and the panic stop have never been run for real.",
+    "A second copy away from GitHub is not built.",
+]
+page("recovery.html", "Recovery | " + PUB["name"], f"""
+<section class="hero"><h1>Recovery</h1>
+<p class="lede">Get a copy of the dark factory, or see how its owner puts it back on a new computer. This is a first version and it will grow.</p></section>
+
+<section id="get"><h2>Get the dark factory</h2>
+<p>The dark factory is the set of repositories in which AI agents write and test the software and books of {e(PUB['name'])}, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. Anyone can download a copy.</p>
+<p class="cta"><a href="{GET_FACTORY}">Get-DarkFactory.cmd</a></p>
+<p>Right-click the button, choose <em>Save link as</em>, then double-click the saved file. Or paste this line into PowerShell:</p>
+<pre class="command">irm {GET_FACTORY} -OutFile $HOME\\Get-DarkFactory.cmd; &amp; $HOME\\Get-DarkFactory.cmd</pre>
+<ul>
+<li>It copies all {number_word(len(MESSAGE_REPOSITORIES))} public repositories to <code>%USERPROFILE%\\dark-factory</code>. Run it again to bring the copies up to date.</li>
+<li>It needs Windows and about 3 GB of free disk space. It needs no GitHub account.</li>
+<li>If Git is missing, it installs Git with winget, or asks you to install Git when winget is missing too. It starts nothing and changes no other settings.</li>
+<li>It runs <a href="{RECOVERY_SOURCE}Get-DarkFactory.ps1">Get-DarkFactory.ps1</a>, which you can read first.</li>
+</ul>
+<h3>Or one repository at a time</h3>
+<p>Each ZIP holds the current files of one repository, without its history.</p>
+<ul>{repository_zips}</ul>
+<p>Each repository’s LICENSE file says what may be done with it. ohreallymedia has no licence file at present.</p>
+<p>Private notes, memory, settings and sign-ins are not included. Starting the factory is not covered here.</p></section>
+
+<section id="recover"><h2>Recover the factory</h2>
+<p>This part is for the owner, on a new Windows 10 or 11 computer, when the old one is lost or broken. It needs access to the owner’s private notes, so it does not work for other people.</p>
+<ol>
+<li>Have ready: the GitHub and Claude passwords and two-factor recovery codes, an administrator account and an internet connection.</li>
+<li>If the old computer was lost or stolen, sign out its sessions at GitHub and Claude first.</li>
+<li>Download <a href="{RECOVERY_RAW}Recover.cmd">Recover.cmd</a> (right-click, <em>Save link as</em>) and double-click it.</li>
+<li>Answer what it asks. It signs in to GitHub, installs what is missing and restores memory, skills and settings. Running it again is safe.</li>
+<li>When Claude starts, sign in and type <code>Recover the dark factory</code>.</li>
+</ol>
+<p>The full steps are in the <a href="{RECOVERY_SOURCE}README.md">recovery README on GitHub</a>.</p>
+<p>Two more commands, in the same folder, stop the factory:</p>
+<ul>
+<li><code>Close-Factory.cmd</code> asks every session to save and push, backs everything up, then stops the sessions. If anything is not saved, it leaves them running and says why.</li>
+<li><code>Panic-Stop.cmd</code> is for an emergency: it locks the screen, backs up and stops every session. It signs out of GitHub and Claude only after the backup has succeeded; if the backup never succeeds, it stays signed in. It asks nothing and erases nothing.</li>
+</ul></section>
+
+<section id="status"><h2>Where we are</h2>
+<p>Built:</p>
+<ul>{"".join(f"<li>{e(line)}</li>" for line in recovery_built)}</ul>
+<p>These have been tested only with throwaway repositories, with pretend commands, or on the owner’s own computer.</p>
+<p>Not done yet:</p>
+<ul>{"".join(f"<li>{e(line)}</li>" for line in recovery_open)}</ul></section>
+""", "How to download the dark factory of " + PUB["name"] + ", and how its owner recovers it", "recovery.html",
+     crumbs=[("Recovery", "recovery.html")])
 
 # The message board: messages/board.js reads the repositories' messages branches in the browser. Reached from their READMEs and the factory tour.
 # MESSAGE_REPOSITORIES, at the top, is messages/repositories.json; board.js reads the same file.
