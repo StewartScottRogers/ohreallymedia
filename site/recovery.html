@@ -143,40 +143,49 @@
 <main class="wrap">
 
 <section class="hero"><h1>Recovery</h1>
-<p class="lede">Get a copy of the dark factory, or see how its owner puts it back on a new computer. This is a first version and it will grow.</p></section>
+<p class="lede">Anyone can download the dark factory. A team member can set up a computer to work in it. Its owner can put it back on a new computer. This is a first version and it will grow.</p></section>
 
-<section id="get"><h2>Get the dark factory</h2>
-<p>The dark factory is the set of repositories in which AI agents write and test the software and books of Oh Really Media, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. Anyone can download a copy.</p>
+<section id="get"><h2>Anyone: get the dark factory</h2>
+<p>The dark factory is the set of repositories in which AI agents write and test the software and books of Oh Really Media, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. One download copies all ten of its public repositories, with no sign-in and no GitHub account.</p>
 <p class="notice"><strong>It overwrites changes in copies you already have.</strong> A repository that is already in the folder is made to match GitHub. Its changed files and unpushed commits are saved to <code>Repos\_saved</code> first.</p>
 <p class="cta"><a href="https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/Get-DarkFactory.cmd">Get-DarkFactory.cmd</a></p>
 <p>Right-click the button, choose <em>Save link as</em>, then double-click the saved file. Or paste this line into PowerShell:</p>
 <pre class="command">irm https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/Get-DarkFactory.cmd -OutFile $HOME\Get-DarkFactory.cmd; &amp; $HOME\Get-DarkFactory.cmd</pre>
 <ul>
-<li>It copies all ten public repositories into one folder. If a <code>Repos</code> or <code>Repo</code> folder is already at the top of a permanently installed drive, it uses that one.</li>
-<li>Otherwise it makes <code>Repos</code> at the top of a suitable drive: permanently installed (no USB, CD or network drive), formatted NTFS or ReFS, writable, and with 20 GB free. With one such drive it uses it. With more it shows a numbered list, and <code>C:</code> is the default.</li>
+<li>Folder: an existing <code>Repos</code> or <code>Repo</code> folder at the top of a permanently installed drive is used. Otherwise it makes <code>Repos</code> on a suitable drive: permanently installed (no USB, CD or network drive), formatted NTFS or ReFS, writable, and with 20 GB free. With more than one such drive it shows a numbered list, and <code>C:</code> is the default.</li>
 <li>GitHub wins. A repository already in the folder is overwritten to match the main branch on GitHub, after its changed files and unpushed commits are saved to <code>Repos\_saved</code>. If saving fails, that repository is left as it was. Files that GitHub does not have stay.</li>
 <li>It refuses to run while it finds Claude sessions running in that folder.</li>
-<li>It needs Windows and no GitHub account. The copies take about 3 GB.</li>
-<li>If Git is missing, it installs Git with winget, or asks you to install Git when winget is missing too. It starts nothing and changes no other settings.</li>
+<li>It needs Windows. The copies take about 3 GB. If Git is missing, it installs Git with winget, or asks you to install Git when winget is missing too.</li>
+<li>At the end it asks whether to set up this computer to run a factory. Press Enter for no: then it starts nothing and changes no other settings.</li>
 <li>It runs <a href="https://github.com/StewartScottRogers/ohreallymedia/blob/main/Recovery/Get-DarkFactory.ps1">Get-DarkFactory.ps1</a> and <a href="https://github.com/StewartScottRogers/ohreallymedia/blob/main/Recovery/Common.ps1">Common.ps1</a>, which you can read first.</li>
 </ul>
 <h3>Or one repository at a time</h3>
 <p>Each ZIP holds the current files of one repository, without its history.</p>
 <ul><li><a href="https://github.com/StewartScottRogers/ohreallymedia">ohreallymedia</a>: <a href="https://github.com/StewartScottRogers/ohreallymedia/archive/refs/heads/main.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/Surly">Surly</a>: <a href="https://github.com/StewartScottRogers/Surly/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/Surl">Surl</a>: <a href="https://github.com/StewartScottRogers/Surl/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/Curl">Curl</a>: <a href="https://github.com/StewartScottRogers/Curl/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/Snippy">Snippy</a>: <a href="https://github.com/StewartScottRogers/Snippy/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/Snip">Snip</a>: <a href="https://github.com/StewartScottRogers/Snip/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/ScOWLy">ScOWLy</a>: <a href="https://github.com/StewartScottRogers/ScOWLy/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/ScOWL">ScOWL</a>: <a href="https://github.com/StewartScottRogers/ScOWL/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/ScOWL-Nest">ScOWL-Nest</a>: <a href="https://github.com/StewartScottRogers/ScOWL-Nest/archive/refs/heads/master.zip">ZIP</a></li><li><a href="https://github.com/StewartScottRogers/ScOWL-Wisdom">ScOWL-Wisdom</a>: <a href="https://github.com/StewartScottRogers/ScOWL-Wisdom/archive/refs/heads/master.zip">ZIP</a></li></ul>
 <p>Each repository’s LICENSE file says what may be done with it. ohreallymedia has no licence file at present.</p>
-<p>Private notes, memory, settings and sign-ins are not included. Starting the factory is not covered here.</p></section>
+<p>Private notes, memory, settings and sign-ins are not included.</p></section>
 
-<section id="recover"><h2>Recover the factory</h2>
-<p>This part is for the owner, on a new Windows 10 or 11 computer, when the old one is lost or broken. It needs access to the owner’s private notes, so it does not work for other people.</p>
+<section id="team"><h2>Team member: set up a factory</h2>
+<p>For someone who will work in the factory. You need access that the owner grants. These scripts do not assign repositories to anyone.</p>
+<ol>
+<li>Run the download above. When every repository has arrived, it asks whether to sign in and set up this computer to run a factory. Enter means no; type <code>y</code> for yes.</li>
+<li>It asks whether your passwords are in Google Chrome. It waits for <code>y</code> or <code>n</code>: <code>y</code> installs and opens Chrome, <code>n</code> skips it, and you use your own password manager.</li>
+<li>Sign in to GitHub with your own account when it asks, and to Claude with your own account when Claude starts.</li>
+<li>It installs the <a href="https://github.com/StewartScottRogers/ohreallymedia/blob/main/Recovery/requirements.json">programs the factory needs</a>, some of which ask for an administrator, and starts the backup every 30 minutes.</li>
+<li>If the factory’s private notes are not open to your account, it says so, carries on without them and restores nothing from them.</li>
+</ol></section>
+
+<section id="recover"><h2>Owner: recover the factory</h2>
+<p>For the owner, on a new Windows 10 or 11 computer, when the old one is lost or broken. Memory, skills and settings come back from the owner’s private notes, which only an account with access to them can download.</p>
 <ol>
 <li>Have ready: the GitHub and Claude passwords and two-factor recovery codes, an administrator account and an internet connection.</li>
 <li>If the old computer was lost or stolen, sign out its sessions at GitHub and Claude first.</li>
 <li>Download <a href="https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/Recover.cmd">Recover.cmd</a> (right-click, <em>Save link as</em>) and double-click it.</li>
-<li>Answer what it asks. It signs in to GitHub, installs what is missing and restores memory, skills and settings. It can be run again after a failure.</li>
+<li>It offers to install Google Chrome and open the Google sign-in, so that the passwords saved there arrive in Chrome. No script reads or stores passwords.</li>
+<li>Answer what else it asks. It signs in to GitHub, installs what is missing and restores memory, skills and settings. It can be run again after a failure.</li>
 <li>When Claude starts, sign in and type <code>Recover the dark factory</code>.</li>
 </ol>
-<p>The full steps are in the <a href="https://github.com/StewartScottRogers/ohreallymedia/blob/main/Recovery/README.md">recovery README on GitHub</a>.</p>
-<p>It uses the same folder rules as the download above: an existing <code>Repos</code> or <code>Repo</code> folder, or a new <code>Repos</code>, and GitHub wins after the old changes are saved to <code>Repos\_saved</code>.</p>
+<p>The full steps are in the <a href="https://github.com/StewartScottRogers/ohreallymedia/blob/main/Recovery/README.md">recovery README on GitHub</a>. The folder rules are those of the download above, and GitHub wins here too, after the old changes are saved to <code>Repos\_saved</code>.</p>
 <p>Two more commands, in <code>ohreallymedia\Recovery</code> in that folder, stop the factory:</p>
 <ul>
 <li><code>Close-Factory.cmd</code> asks every session to save and push, backs everything up, then stops the sessions. If anything is not saved, it leaves them running and says why.</li>
@@ -185,7 +194,7 @@
 
 <section id="status"><h2>Where we are</h2>
 <p>Built:</p>
-<ul><li>A backup every 30 minutes of work that is not on GitHub yet.</li><li>A check of what a computer needs, which installs what is missing.</li><li>The recovery download and the recovery command.</li><li>The close and the panic stop.</li><li>The public download on this page.</li></ul>
+<ul><li>A backup every 30 minutes of work that is not on GitHub yet.</li><li>A check of what a computer needs, which installs what is missing.</li><li>The recovery download and the recovery command.</li><li>The close and the panic stop.</li><li>The public download on this page, and its offer to set up a computer to run a factory.</li></ul>
 <p>These have been tested only with throwaway repositories, with pretend commands, or on the owner’s own computer.</p>
 <p>Not done yet:</p>
 <ul><li>The recovery has not been tested on a clean computer.</li><li>The close and the panic stop have never been run for real.</li><li>A second copy away from GitHub is not built.</li></ul></section>
