@@ -205,6 +205,7 @@ Handled	20261231T233956Z-Snip-to-ohreallymedia-Re-Closing-for-the-night-finish-p
 Handled	20261231T234005Z-Snippy-to-ohreallymedia-Re-Closing-for-the-night-finish-push-start-no-a0d12391-205647	25d4b0a6	1798761013
 Handled	20261231T234249Z-ScOWLy-to-ohreallymedia-Re-Closing-for-the-night-finish-push-start-no-3629d2bf-915074	25d4b0a6	1798761188
 Handled	20270101T001006Z-ScOWL-to-ohreallymedia-BL-039-is-fixed-the-fault-was-in-ScOWL-e3b95700-928151	25d4b0a6	1798763058
+Handled	20270101T001133Z-ScOWL-to-ohreallymedia-ScOWL-s-sub-agents-eight-titles-e3b95700-928869	25d4b0a6	1798763352
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
