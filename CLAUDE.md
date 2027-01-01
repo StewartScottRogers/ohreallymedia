@@ -44,7 +44,8 @@ by broadcast with the rest), whichever computer each is on.
   Snippy Cookbook Author; ScOWL, ScOWL-Nest and ScOWL-Wisdom to the ScOWLy Cookbook Author; the authors to the Chief of
   Staff. No engineer reports to Stewart.
 - Every agent has a professional title and uses it exactly: Chief of Staff, Book Quality Editor, Marketing Manager,
-  Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor, Delivery Manager (Stewart, 2026-12-31).
+  Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor, Delivery Manager (Stewart, 2026-12-31),
+  Operations Manager (Stewart, 2027-01-01).
 - Every agent, the Chief of Staff included, improves its job skills; notes are in the public repository
   `BookIdeas-Public`, beside this one, `notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
 - A new cookbook always starts with our own open-source GitHub project, new or a port of an existing one, and is about
@@ -59,6 +60,9 @@ by broadcast with the rest), whichever computer each is on.
   2026-12-31). The Chief of Staff or the Marketing Manager briefs the Web Developer; the Chief of Staff checks, commits and publishes.
 - Warn Stewart before anything that will raise a security alert on this computer, and get a yes (2027-01-01). Files
   Defender detects, and variants of them, are built and tested in a container or on a CI runner.
+- Consoles (Stewart, 2027-01-01): only the Chief of Staff, and the Operations Manager for it, open console tabs here,
+  run commands in them and close them. Neither types an approval as Stewart, answers a question meant for Stewart, or
+  takes an administrator prompt, sign-in or password.
 
 ## Disaster recovery (Stewart approved the plan, 2026-12-31)
 Assume the computer can be destroyed at any time; recovery must work on a new one with only what is online.
