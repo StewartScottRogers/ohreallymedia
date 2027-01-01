@@ -262,16 +262,16 @@
           31.5
         ]
       },
-      "summary": "95 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
+      "summary": "97 executable recipes for ScOWL, which puts a map of what your data means on top of the database you already have.",
       "description": "ScOWLy is a cookbook for ScOWL, a C# program on .NET 10 that puts an ontology, a map of what the data means, on top of a database you already have. People and AI agents can then ask about customers and orders instead of tables and columns. ScOWL only reads: it never changes the database. The book is still being written. Every recipe is run and checked, as in its siblings, Surly and Snippy, and prints the observed result beside each claim. ScOWL is a separate program, available as a preview release.",
       "credits": "Palantir showed many businesses what an ontology can do as the foundation of a software platform, and its work is an influence on this book. ScOWL is built on open standards from the World Wide Web Consortium (W3C). ScOWLy is not connected with or endorsed by Palantir.",
       "facts": [
         {
-          "value": "95",
+          "value": "97",
           "label": "recipes"
         },
         {
-          "value": "970",
+          "value": "985",
           "label": "checked claims"
         }
       ],
@@ -327,7 +327,7 @@
         "same_as": [],
         "schema": {}
       },
-      "facts_as_of": "2026-12-31"
+      "facts_as_of": "2027-01-01"
     }
   ],
   "factories": [
@@ -902,29 +902,53 @@
           {
             "label": "Helpers",
             "titles": [
-              {"title": "ScOWL Query Engineer", "does": "Owns reading SPARQL, planning a question over the R2RML links, and the answers."},
-              {"title": "ScOWL Database Engineer", "does": "Owns the eight database providers, their SQL dialects and the contract tests."},
-              {"title": "ScOWL Ontology Engineer", "does": "Owns RDF terms, the Turtle, RDF/XML and OWL/XML readers, and what ScOWL concludes from RDFS and OWL."},
-              {"title": "ScOWL Host Engineer", "does": "Owns the scowl commands, the MCP server, the .NET API and the packages."},
-              {"title": "ScOWL Code Reviewer", "does": "Reads a change before it is merged. Reads and reports; never edits."}
+              {
+                "title": "ScOWL Query Engineer",
+                "does": "Owns reading SPARQL, planning a question over the R2RML links, and the answers."
+              },
+              {
+                "title": "ScOWL Database Engineer",
+                "does": "Owns the eight database providers, their SQL dialects and the contract tests."
+              },
+              {
+                "title": "ScOWL Ontology Engineer",
+                "does": "Owns RDF terms, the Turtle, RDF/XML and OWL/XML readers, and what ScOWL concludes from RDFS and OWL."
+              },
+              {
+                "title": "ScOWL Host Engineer",
+                "does": "Owns the scowl commands, the MCP server, the .NET API and the packages."
+              },
+              {
+                "title": "ScOWL Code Reviewer",
+                "does": "Reads a change before it is merged. Reads and reports; never edits."
+              }
             ]
           },
           {
             "label": "Audit office",
             "titles": [
-              {"title": "ScOWL Auditor", "does": "Checks for wrong answers, security faults, tests that prove nothing and documents that are not true. Never edits."}
+              {
+                "title": "ScOWL Auditor",
+                "does": "Checks for wrong answers, security faults, tests that prove nothing and documents that are not true. Never edits."
+              }
             ]
           },
           {
             "label": "Gap office",
             "titles": [
-              {"title": "ScOWL Gap Analyst", "does": "Finds what SPARQL, R2RML, OWL or a database can do and ScOWL cannot yet. Never edits."}
+              {
+                "title": "ScOWL Gap Analyst",
+                "does": "Finds what SPARQL, R2RML, OWL or a database can do and ScOWL cannot yet. Never edits."
+              }
             ]
           },
           {
             "label": "When stuck",
             "titles": [
-              {"title": "ScOWL Troubleshooter", "does": "Started only when ScOWL is stuck. Finds the blocker and reports who has to clear the rest."}
+              {
+                "title": "ScOWL Troubleshooter",
+                "does": "Started only when ScOWL is stuck. Finds the blocker and reports who has to clear the rest."
+              }
             ]
           }
         ]
