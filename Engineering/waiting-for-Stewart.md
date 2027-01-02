@@ -13,12 +13,9 @@ Type one of:
 - `Try Windows Hello first for the approval desk.`
 - `No to the approval desk.`
 
-## 2. Who accepts audit and gap findings in the Jig repositories
-Their rules say a finding waits for Stewart. Two wait now in AgentJig.Claude (GF-0001: the disk guard cannot stop a
-build already running; GF-0002: the test kit does not prove all of the standard). Advised: let the Engineering Manager
-accept them, as it already sets the backlog.
-
-Type: `The Engineering Manager accepts audit and gap findings in the Jig repositories.`
+## 2. Done: the Engineering Manager accepts audit and gap findings in the Jig repositories
+Stewart, 2027-01-01, exact words: "The Engineering Manager accepts audit and gap findings in the Jig repositories."
+GF-0001 and GF-0002 in AgentJig.Claude are accepted (see `order-of-work.md`).
 
 ## 3. Optional: use the session panel once
 The handbook's first chapter waits until the factory has used the panel. In a herdr pane:

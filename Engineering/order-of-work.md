@@ -13,8 +13,14 @@ not yet seen to act in a live session.
 1. A front door for the session-start sync hook, which every repository has, so that it meets the compatibility
    standard. It is built once, here; AgentJiggy.Claude tries it first.
 2. Get the disk guard ready for its second repository. The Chief of Staff decides when it is installed.
-3. The findings GF-0001 and GF-0002, once they are accepted.
-4. The approval desk (BL-004), only after Stewart's yes.
+3. GF-0002, accepted on 2027-01-01: the disk guard is already in a second repository, so prove it first. Now: the
+   supported host releases, a daily run on the newest that creates a task for a new release, a note on an untested newer
+   release, a check that old saved settings still read, and a live run by hand on this computer (no GitHub secret).
+   Tests for plugins, mods, MCP servers and herdr plugins come with the first tool of each kind, and going back a
+   release with the first release. Holding host updates (point 7) is not part of it.
+4. GF-0001, accepted on 2027-01-01: a build can still fill C: after it starts. Design first; the watcher ends only the
+   build it was started for, has the off switches, and passes the kit before it is tried.
+5. The approval desk (BL-004), only after Stewart's yes.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
