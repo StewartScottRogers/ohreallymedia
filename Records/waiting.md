@@ -76,6 +76,3 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
 
 ## Later: first Nest release from ScOWL (2027-01-01)
 On nuget.org (user StewartRogers86), add a trusted publishing policy for StewartScottRogers/ScOWL, workflow nest-release.yml (tags nest-v<version>). The package access for the merge is done.
-
-## Snip: may its CI download bsdtar to compare `archive` against? (2027-01-02)
-BSD tar 3.8 from MSYS2 (Windows) and Debian snapshot (Linux), each pinned by SHA-256, none on macOS. Advised: yes. It holds up testing of `archive`, not building.
