@@ -11,8 +11,8 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
    the tests run. Report: `work/Publishing Business Development Manager/2027-01-01 new book concepts.md`.
    - To go ahead, type to the Chief of Staff: `start the database roles cookbook, named <name>`
 22. **Surly: your foreword and commit signing.** The foreword file is empty and recent commits are unsigned.
-    - Write the foreword below the line in Surly `Book/front-matter/foreword.adoc`.
-    - Run the two signing commands in Surly `Book/build/README.md`.
+    - Foreword: done 2027-01-02, AI-drafted at your instruction; sent to Surly.
+    - Commit signing: on since 2027-01-02.
 
 42. **The approval desk** (money, administrator installs, safety checks). Advised: a FIDO2 security key. Choices in
     ohreallymedia `Engineering/waiting-for-Stewart.md`, item 1.
