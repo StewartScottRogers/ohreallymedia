@@ -616,6 +616,7 @@ Handled	20270102T051945Z-AgentJig-Claude-to-ohreallymedia-session-question-0-1-0
 Handled	20270102T052617Z-AgentJig-Herdr-to-ohreallymedia-Built-and-passed-herdr-version-hold-BL-c033a256-843173	b2f85ac2	1798867709
 Handled	20270102T052959Z-AgentJig-Claude-to-ohreallymedia-For-the-Engineering-Manager-scheduled-c-dd806858-848702	b2f85ac2	1798868041
 Handled	20270102T054102Z-AgentJig-Herdr-to-ohreallymedia-asks-yes-is-listed-under-Waiting-on-Stewa-c033a256-859907	b2f85ac2	1798868538
+Handled	20270102T062533Z-Snippy-to-ohreallymedia-For-Stewart-is-snip-diff-complete-ADR-0012-sta-f0634a6d-905283	b2f85ac2	1798884189
 Handled	20270102T062859Z-Snippy-to-ohreallymedia-For-Stewart-a-daily-Claude-Code-test-run-for-Sni-f0634a6d-908589	b2f85ac2	1798871434
 Handled	20270102T070433Z-ScOWLy-to-ohreallymedia-Wisdom-is-merged-into-ScOWL-and-green-Nest-next-b8bba35d-940079	b2f85ac2	1798873621
 Handled	20270102T071556Z-ScOWLy-to-ohreallymedia-Wisdom-titles-fixed-in-PR-120-Troubleshooter-lef-b8bba35d-954092	b2f85ac2	1798874190
@@ -839,3 +840,4 @@ Outbox	20270102T092051Z-ohreallymedia-to-Snippy-Memory-recovered-restart-your-wa
 Outbox	20270102T092248Z-ohreallymedia-to-AgentJig-Claude-Re-For-the-Engineering-Manager-yes-un-b2f85ac2-1067610	ohreallymedia	AgentJig.Claude		reply	20270102T092111Z-AgentJig-Claude-to-ohreallymedia-For-the-Engineering-Manager-yes-unprom-dd806858-1066275	answered	2027-01-02T09:22:48Z	Re: For the Engineering Manager: yes, unprompted prompts can be told apart (60da52d)
 Outbox	20270102T092355Z-ohreallymedia-to-AgentJig-Claude-Memory-is-back-restart-your-watcher-b2f85ac2-1068861	ohreallymedia	AgentJig.Claude		reply	20270102T092308Z-AgentJig-Claude-to-ohreallymedia-This-computer-has-0-5-GB-of-memory-free-dd806858-1067856	done	2027-01-02T09:23:55Z	Memory is back; restart your watcher
 Outbox	20270102T092403Z-ohreallymedia-to-Snippy-The-runaway-mlr-was-Snip-s-bound-its-reference-r-b2f85ac2-1069098	ohreallymedia	Snippy		request			2027-01-02T09:24:03Z	The runaway mlr was Snip's: bound its reference runs
+Outbox	20270102T100309Z-ohreallymedia-to-Snippy-Stewart-signed-off-snip-diff-start-archive-b2f85ac2-1107819	ohreallymedia	Snippy		reply	20270102T062533Z-Snippy-to-ohreallymedia-For-Stewart-is-snip-diff-complete-ADR-0012-sta-f0634a6d-905283	done	2027-01-02T10:03:09Z	Stewart signed off snip diff; start archive
