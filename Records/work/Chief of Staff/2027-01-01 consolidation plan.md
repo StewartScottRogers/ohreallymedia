@@ -56,3 +56,6 @@ Stewart, 2027-01-01: "approve data-2 and the Snip exception, and do all four mer
 Stewart, 2027-01-01, later: "finish merge 2, tidy up, then stop before the ScOWL merges". Merges 3 and 4 wait for Stewart.
 
 Stewart, 2027-01-01, later: "Just complete all the merges". Merges 3 and 4 go now; 4 no longer waits for a release.
+
+## Done
+All four merges finished 2027-01-02: 10 repositories. ScOWL still downloads datasets from releases on the archived ScOWL-Nest, so that repository must not be deleted.
