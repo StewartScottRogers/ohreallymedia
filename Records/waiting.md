@@ -77,7 +77,7 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
 - The company name against O'Reilly's trademarks, and copyright registration: "Maybe I will do it some day."
 
 ## Later: first Nest release from ScOWL (2027-01-01)
-A nuget.org trusted publishing policy for ScOWL and its release workflow. The package access for the merge is done.
+On nuget.org (user StewartRogers86), add a trusted publishing policy for StewartScottRogers/ScOWL, workflow nest-release.yml (tags nest-v<version>). The package access for the merge is done.
 
 ## Snip: is `snip diff` complete? (2027-01-01)
 Your sign-off (stage 8 of the new-command line). Advised: yes. Released in preview.11, 396 recipes pass on Linux, macOS and Windows. Gap: wanted job 94 is only partly answered. A yes opens the next question, whether to start `archive`.
