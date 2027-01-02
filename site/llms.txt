@@ -16,7 +16,7 @@
   - type: Cookbook
   - stage: beta (The recipes are here to use, but some checks or the program itself are not final, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)
-  - facts_as_of: 2027-01-01
+  - facts_as_of: 2027-01-02
   - llms_txt: https://snippy.ohreallymedia.com/llms.txt
   - index_json: https://snippy.ohreallymedia.com/index.json
   - schema: https://snippy.ohreallymedia.com/schema/recipe.schema.json

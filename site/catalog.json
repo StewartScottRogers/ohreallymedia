@@ -204,11 +204,11 @@
           "label": "recipes"
         },
         {
-          "value": "3,746",
+          "value": "3,747",
           "label": "checked claims"
         }
       ],
-      "facts_as_of": "2027-01-01",
+      "facts_as_of": "2027-01-02",
       "notice": "Snip, its NuGet packages, Snippy and its website are created, maintained and extended in dark factories, unattended production lines operated by Claude agents, so they change at the speed of AI, and the details on this page may be behind.",
       "links": [
         {
