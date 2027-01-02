@@ -10,8 +10,8 @@ All four have claimed and answered the broadcast.
 |---|---|---|---|
 | AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | disk-guard 0.2.1, ready | GF-0004, then the container note |
 | AgentJiggy.Claude | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, unblocked by the ruling below |
-| AgentJig.Herdr | BL-001, BL-002, BL-006 | BL-003 done (3f1c5f2) | Record the panel use below, then AF-0001, AF-0002 and BL-004 |
-| AgentJiggy.Herdr | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, chapter 1, unblocked by the use below |
+| AgentJig.Herdr | BL-001, BL-002, BL-006 | Findings closed, handbook merged in | BL-005, then the finished-and-unseen list |
+| AgentJiggy.Herdr | Chapter 1 written | Merged into AgentJig.Herdr as `Handbook/` | None of its own |
 
 ## Ruling on 2027-01-01: what counts as use
 The kit and the disk guard are in factory use: the guard has run on every shell command in AgentJig.Claude and
@@ -53,11 +53,20 @@ GF-0001 stays open for containers.
 | AgentJig.Claude | AF-0001, AF-0002, AF-0003, GF-0003, GF-0004 | GF-0003 does not hold back 0.2.1; it is stated in the README, and GF-0001 stays open for it |
 | AgentJig.Herdr | AF-0001, AF-0002, AF-0003, GF-0001, GF-0002, GF-0003 | GF-0002 for a design only. The audit was by the code's own engineer, so it is not independent |
 
+## Decisions on 2027-01-01: AgentJig.Herdr's two designs
+- Version hold (BL-005): herdr only, now. The start script reads GitHub's public API without signing in; no
+  `contents: write`, no `gh`. A release has passed only if a daily run succeeded and started after it was published.
+  Any doubt skips the update and the start carries on. Only AgentJig.Herdr's script changes; herdr is one install per
+  computer, so the rollout to every start script is the Chief of Staff's. Claude Code is not held yet.
+- Question at an idle prompt: list finished and unseen sessions now, apart from "Waiting on Stewart" and without a
+  notification. Later the agent marks itself blocked (AgentJig.Claude, design first). Screens are not read.
+
 ## AgentJig.Claude
 1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
 2. GF-0004: a missing program and a failing network call in the test kit.
 3. The container note in the watcher (BL-016), then close BL-016.
 4. The approval desk (BL-004), only after Stewart's yes.
+5. A design for the agent to mark itself blocked when it asks a question (AgentJig.Herdr's GF-0002), sent before any build.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
@@ -66,16 +75,11 @@ The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 2. Build 2 of the outline, the session-start sync behind the front door, from what was run.
 
 ## AgentJig.Herdr
-1. Record the panel use above, and each later one.
-2. AF-0001 (a missing drive takes the panel off line), then AF-0002 (no time limit on "open").
-3. BL-004: the notification.
-4. GF-0001 (subfolder tasks), then AF-0003 (a task listed before it can be done).
-5. GF-0003: the current herdr release and the two before it, with a daily run, in its own tests.
-6. BL-005: holding the last herdr and Claude Code versions that worked.
-7. GF-0002 (a question at an idle prompt): a design only, accepted before any build.
-
-## AgentJiggy.Herdr
-1. BL-004: chapter 1, from AgentJig.Herdr commit 54c76d4, with its herdr commands run again.
+AF-0001 to AF-0003, GF-0001 and GF-0003 are closed (BL-007 to BL-011). The handbook is now its `Handbook/` folder.
+1. BL-005: hold herdr, as decided below.
+2. List finished and unseen sessions under their own heading (GF-0002, choice C).
+3. Record each real use of the panel.
+4. The handbook: chapter 1 is written (BL-017). Later chapters wait for real use.
 
 ## The herdr handbook outline (AgentJiggy.Herdr's three questions)
 1. Yes to the order, after the change in answer 2.
