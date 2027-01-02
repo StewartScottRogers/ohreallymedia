@@ -29,6 +29,8 @@ so each one costs memory and attention.
   `site/messages/repositories.json`, which recovery also reads.
 - Website: org chart, factory tour, book pages and live boards point at the new places.
 - Web pages of the old repository: they stop being updated. Move each board first, then archive.
+- Licences: each handbook has its own `LICENSE.txt` and `LICENSE-CODE.txt`, unlike its tool's `LICENSE`. They move with
+  the folder unchanged, and the top README says which covers what. Any change of wording is Stewart's.
 - History comes along (as with `Records/`). The old repository is archived, not deleted, so old links still open.
 
 ## Order
