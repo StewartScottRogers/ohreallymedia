@@ -9,7 +9,6 @@
 | child | Snippy | master | https://github.com/StewartScottRogers/Snippy.git |  |
 | child | ScOWLy | master | https://github.com/StewartScottRogers/ScOWLy.git |  |
 | child | AgentJig.Claude | master | https://github.com/StewartScottRogers/AgentJig.Claude.git |  |
-| child | AgentJiggy.Claude | master | https://github.com/StewartScottRogers/AgentJiggy.Claude.git |  |
 | child | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |
 | descendant | Surl | master | https://github.com/StewartScottRogers/Surl.git |  |
 | descendant | Curl | master | https://github.com/StewartScottRogers/Curl.git |  |

@@ -359,7 +359,7 @@
       "facts": [],
       "builds": {
         "as_of": "2027-01-01",
-        "source": "https://github.com/StewartScottRogers/AgentJiggy.Claude/blob/master/Book/outline.md",
+        "source": "https://github.com/StewartScottRogers/AgentJig.Claude/blob/master/Handbook/Book/outline.md",
         "intro": "The first build carries the front door and the test kit, which keep our tools from taking Claude Code down. Later builds use them and do not explain them again.",
         "progress": "Chapters 1 and 2 are written; the third is not.",
         "items": [
@@ -388,15 +388,15 @@
       "links": [
         {
           "label": "Read the outline",
-          "url": "https://github.com/StewartScottRogers/AgentJiggy.Claude/blob/master/Book/outline.md"
+          "url": "https://github.com/StewartScottRogers/AgentJig.Claude/blob/master/Handbook/Book/outline.md"
         },
         {
           "label": "Source on GitHub",
-          "url": "https://github.com/StewartScottRogers/AgentJiggy.Claude"
+          "url": "https://github.com/StewartScottRogers/AgentJig.Claude/tree/master/Handbook"
         },
         {
           "label": "Task board",
-          "url": "https://stewartscottrogers.github.io/AgentJiggy.Claude/"
+          "url": "https://stewartscottrogers.github.io/AgentJig.Claude/"
         },
         {
           "label": "The tools: AgentJig.Claude",
@@ -599,7 +599,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: the AgentJig Software Engineer and the AgentJiggy Handbook Author for Claude Code, and the AgentJig Software Engineer for herdr, whose sub-agent, the AgentJiggy Handbook Author, writes that handbook in the same repository. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.",
+    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: an AgentJig Software Engineer for Claude Code and one for herdr. Each has a sub-agent, the AgentJiggy Handbook Author, who writes the handbook in the same repository. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.",
     "key": [
       {
         "tag": "Person",
@@ -775,7 +775,7 @@
               "kind": "agent",
               "role": "sub",
               "branch": true,
-              "does": "Heads the tools and the handbooks: AgentJig.Claude and AgentJiggy.Claude for Claude Code, AgentJig.Herdr and AgentJiggy.Herdr for herdr.",
+              "does": "Heads the tools and the handbooks about them: AgentJig.Claude with its handbook AgentJiggy.Claude for Claude Code, and AgentJig.Herdr with its handbook AgentJiggy.Herdr for herdr.",
               "decides": "The backlog and its order, tool designs, handbook outlines, and when a tool is ready. The Chief of Staff decides when a ready tool goes into the other repositories. It sends no approvals: those come from the Chief of Staff."
             }
           ]
@@ -1264,12 +1264,12 @@
       },
       {
         "name": "AgentJig.Claude",
+        "book": "agentjiggy-claude",
         "family": "AgentJiggy.Claude",
-        "pair": "For Claude Code",
         "main": {
           "title": "AgentJig Software Engineer",
           "reports_to": "Engineering Manager",
-          "does": "Builds AgentJig.Claude, extensions for Claude Code. Nothing is released yet.",
+          "does": "Builds AgentJig.Claude, extensions for Claude Code. The handbook about them, AgentJiggy.Claude, is written in the same repository. Nothing is released yet.",
           "decides": "Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.",
           "links": [
             {
@@ -1282,30 +1282,17 @@
             }
           ]
         },
-        "groups": []
-      },
-      {
-        "name": "AgentJiggy.Claude",
-        "book": "agentjiggy-claude",
-        "family": "AgentJiggy.Claude",
-        "pair": "For Claude Code",
-        "main": {
-          "title": "AgentJiggy Handbook Author",
-          "reports_to": "Engineering Manager",
-          "does": "Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Chapters 1 and 2 are written; nothing is released yet.",
-          "decides": "Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.",
-          "links": [
-            {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/AgentJiggy.Claude"
-            },
-            {
-              "label": "Task board",
-              "url": "https://stewartscottrogers.github.io/AgentJiggy.Claude/"
-            }
-          ]
-        },
-        "groups": []
+        "groups": [
+          {
+            "label": "Handbook",
+            "titles": [
+              {
+                "title": "AgentJiggy Handbook Author",
+                "does": "Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, in the repository's Handbook folder. Chapters 1 and 2 are written; nothing is released yet."
+              }
+            ]
+          }
+        ]
       },
       {
         "name": "AgentJig.Herdr",
