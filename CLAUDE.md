@@ -26,7 +26,8 @@ Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-W
 - The Engineering Manager is a sub-agent of the Chief of Staff (`.claude/agents/engineering-manager.md`; Stewart,
   2027-01-01: "make it a sub agent", replacing the peer arrangement of the same day). It runs the tools and handbooks of
   AgentJig.Claude, AgentJiggy.Claude, AgentJig.Herdr and AgentJiggy.Herdr, which report to this repository; the org chart shows
-  them under the Engineering Manager, and their approvals still come from the Chief of Staff. It decides
+  them under the Engineering Manager, and their approvals still come from the Chief of Staff. Stewart, 2027-01-01: "The Chief of Staff
+  approves routine matters in the four Jig repositories." It decides
   when a tool is ready; the Chief of Staff decides when it goes into the other repositories. Its records are in
   `Engineering/`. The old `AgentJig` repository was deleted
   (Stewart, 2027-01-01: "delete AgentJig"); do not recreate it.
