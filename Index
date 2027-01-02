@@ -631,3 +631,4 @@ Outbox	20270102T020358Z-ohreallymedia-to-Surly-Surl-s-tools-off-change-stands-b2
 Outbox	20270102T021930Z-ohreallymedia-to-all-Everyone-to-work-Stewart-2027-01-01-b2f85ac2-584495	ohreallymedia	all		request			2027-01-02T02:19:30Z	Everyone to work (Stewart, 2027-01-01)
 Outbox	20270102T022817Z-ohreallymedia-to-AgentJig-Claude-disk-guard-0-2-0-is-not-ready-fix-in-0-b2f85ac2-610255	ohreallymedia	AgentJig.Claude		request			2027-01-02T02:28:17Z	disk-guard 0.2.0 is not ready: fix in 0.2.1
 Outbox	20270102T022830Z-ohreallymedia-to-AgentJiggy-Claude-Write-BL-004-now-the-kit-and-disk-gua-b2f85ac2-611232	ohreallymedia	AgentJiggy.Claude		request			2027-01-02T02:28:30Z	Write BL-004 now: the kit and disk guard are in factory use
+Outbox	20270102T022844Z-ohreallymedia-to-AgentJig-Herdr-Record-the-session-panel-s-first-real-use-b2f85ac2-611614	ohreallymedia	AgentJig.Herdr		request			2027-01-02T02:28:44Z	Record the session panel's first real use
