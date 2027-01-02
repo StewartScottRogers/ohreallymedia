@@ -305,7 +305,7 @@
         },
         {
           "label": "ScOWL-Wisdom: ontologies",
-          "url": "https://github.com/StewartScottRogers/ScOWL-Wisdom"
+          "url": "https://github.com/StewartScottRogers/ScOWL/tree/master/Wisdom"
         },
         {
           "label": "For AI agents (llms.txt)",
@@ -1110,7 +1110,7 @@
         "main": {
           "title": "ScOWL Software Engineer",
           "reports_to": "ScOWLy Cookbook Author",
-          "does": "Builds ScOWL, answers about your data by what it means.",
+          "does": "Builds ScOWL, answers about your data by what it means. ScOWL-Wisdom, its ontologies, is the Wisdom folder of the same repository.",
           "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
           "links": [
             {
@@ -1175,6 +1175,23 @@
                 "does": "Started only when ScOWL is stuck. Finds the blocker and reports who has to clear the rest."
               }
             ]
+          },
+          {
+            "label": "Wisdom",
+            "titles": [
+              {
+                "title": "ScOWL-Wisdom Software Engineer",
+                "does": "Builds ScOWL-Wisdom, the ontologies for ScOWL, in the repository's Wisdom folder."
+              },
+              {
+                "title": "ScOWL-Wisdom Answer Checker",
+                "does": "Reviews the ontologies and their checked questions against plain SQL or the raw data. Reads only."
+              },
+              {
+                "title": "ScOWL-Wisdom Database Tester",
+                "does": "Runs the ontologies' tests on chosen databases and finds the cause of each failure."
+              }
+            ]
           }
         ]
       },
@@ -1217,46 +1234,6 @@
               {
                 "title": "ScOWL-Nest Troubleshooter",
                 "does": "Started only when ScOWL-Nest is stuck."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "ScOWL-Wisdom",
-        "family": "ScOWLy",
-        "main": {
-          "title": "ScOWL-Wisdom Software Engineer",
-          "reports_to": "ScOWLy Cookbook Author",
-          "does": "Builds ScOWL-Wisdom, the ontologies for ScOWL.",
-          "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
-          "links": [
-            {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/ScOWL-Wisdom"
-            }
-          ]
-        },
-        "groups": [
-          {
-            "label": "Helpers",
-            "titles": [
-              {
-                "title": "ScOWL-Wisdom Answer Checker",
-                "does": "Reviews the ontologies and their checked questions against plain SQL or the raw data. Reads only."
-              },
-              {
-                "title": "ScOWL-Wisdom Database Tester",
-                "does": "Runs the ontologies' tests on chosen databases and finds the cause of each failure."
-              }
-            ]
-          },
-          {
-            "label": "When stuck",
-            "titles": [
-              {
-                "title": "ScOWL-Wisdom Troubleshooter",
-                "does": "Started only when ScOWL-Wisdom is stuck."
               }
             ]
           }
