@@ -9,7 +9,9 @@
      Left closes or goes to the role above, Home and End, Enter or Space choose, * opens the whole branch, and a letter
      goes to the next name that starts with it;
    - an address that ends in the id of a role (#repository-curl) opens the tree down to that role and chooses it.
-   The page opens with every reporting level open and the folders of sub-agents closed. */
+   The page opens at the reporting lines: every role that has a role under it is open, and a role that has only
+   folders of sub-agents under it, like each folder, is closed. Each item says its level and its place among those
+   beside it (aria-level, aria-posinset, aria-setsize), so a screen reader can follow who is under whom. */
 (() => {
   'use strict';
   const tree = document.querySelector('ul.org');
@@ -46,10 +48,16 @@
     item.setAttribute('aria-labelledby', row.id);
     item.setAttribute('aria-selected', 'false');
     item.tabIndex = -1;
+    const beside = [...item.parentElement.children];
+    let level = 1;
+    for (let parent = above(item); parent; parent = above(parent)) level += 1;
+    item.setAttribute('aria-level', String(level));
+    item.setAttribute('aria-posinset', String(beside.indexOf(item) + 1));
+    item.setAttribute('aria-setsize', String(beside.length));
     const list = item.querySelector(':scope > ul');
     if (list) {
       list.setAttribute('role', 'group');
-      item.setAttribute('aria-expanded', String(!item.classList.contains('group')));
+      item.setAttribute('aria-expanded', String(!item.classList.contains('group') && !!list.querySelector(':scope > li:not(.group)')));
       const arrow = made('span', 'twisty');
       arrow.setAttribute('aria-hidden', 'true');
       row.prepend(arrow);
@@ -185,8 +193,7 @@
       status.textContent = `Every branch under ${nameOf(root)} is closed.`;
     }));
   const hint = made('p', 'org-hint',
-    'Choose a name to see its details. Its arrow, or a double-click on the name, opens or closes what is under it; '
-    + 'Shift-click on an arrow, or the * key, opens the whole branch.');
+    'Choose a name to see what it does and where its work is. An arrow opens or closes what is under it.');
 
   explorer.before(controls, hint, status);
   explorer.append(panel);

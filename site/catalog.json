@@ -599,7 +599,12 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: an AgentJig Software Engineer for Claude Code and one for herdr. Each has a sub-agent, the AgentJiggy Handbook Author, who writes the handbook in the same repository. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.",
+    "reporting_rule": [
+      "The chart is the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01).",
+      "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31).",
+      "The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: an AgentJig Software Engineer for Claude Code and one for herdr. Each has a sub-agent, the AgentJiggy Handbook Author, who writes the handbook in the same repository.",
+      "The Engineering Manager decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none."
+    ],
     "key": [
       {
         "tag": "Person",
@@ -674,11 +679,17 @@
           ],
           "reports": [
             {
-              "name": "Book Quality Editor",
+              "name": "Engineering Manager",
               "kind": "agent",
               "role": "sub",
-              "does": "Reviews the books, one at a time.",
-              "decides": "Nothing: it is read only and reports what it found."
+              "does": "Heads the tools and the handbooks about them: AgentJig.Claude with its handbook AgentJiggy.Claude for Claude Code, and AgentJig.Herdr with its handbook AgentJiggy.Herdr for herdr.",
+              "decides": "The backlog and its order, tool designs, handbook outlines, and when a tool is ready. The Chief of Staff decides when a ready tool goes into the other repositories. It sends no approvals: those come from the Chief of Staff.",
+              "links": [
+                {
+                  "label": "Order of work",
+                  "url": "https://github.com/StewartScottRogers/ohreallymedia/blob/main/Engineering/order-of-work.md"
+                }
+              ]
             },
             {
               "name": "Marketing Manager",
@@ -688,12 +699,12 @@
               "decides": "The Web Developer's and the Outreach Secretary's tasks. It proposes wording, and publishes nothing.",
               "links": [
                 {
-                  "label": "Home page",
-                  "url": "index.html"
-                },
-                {
                   "label": "About",
                   "url": "about.html"
+                },
+                {
+                  "label": "Home page",
+                  "url": "index.html"
                 }
               ],
               "reports": [
@@ -715,7 +726,13 @@
                       "kind": "agent",
                       "role": "sub",
                       "does": "Draws covers and art for all the books, and keeps the asset register.",
-                      "decides": "Nothing: it hands its drawings over, changes no website or book, and never publishes."
+                      "decides": "Nothing: it hands its drawings over, changes no website or book, and never publishes.",
+                      "links": [
+                        {
+                          "label": "Asset register",
+                          "url": "https://github.com/StewartScottRogers/ohreallymedia/blob/main/Records/work/Artist/assets.md"
+                        }
+                      ]
                     }
                   ]
                 },
@@ -724,7 +741,17 @@
                   "kind": "agent",
                   "role": "sub",
                   "does": "Writes what goes outside the dark factory: press releases, pitches, listings, posts and replies.",
-                  "decides": "Nothing: it writes drafts only, and Stewart sends them. It holds no account and sends, posts and submits nothing."
+                  "decides": "Nothing: it writes drafts only, and Stewart sends them. It holds no account and sends, posts and submits nothing.",
+                  "links": [
+                    {
+                      "label": "Drafts",
+                      "url": "https://github.com/StewartScottRogers/ohreallymedia/tree/main/Outreach/drafts"
+                    },
+                    {
+                      "label": "Calendar",
+                      "url": "https://github.com/StewartScottRogers/ohreallymedia/blob/main/Outreach/calendar.md"
+                    }
+                  ]
                 }
               ]
             },
@@ -734,6 +761,12 @@
               "role": "sub",
               "does": "Proposes concepts for new books.",
               "decides": "The Cookbook Acquisitions Editor's direction. It starts no book.",
+              "links": [
+                {
+                  "label": "Book concepts",
+                  "url": "https://github.com/StewartScottRogers/ohreallymedia/tree/main/Records/work/Publishing%20Business%20Development%20Manager"
+                }
+              ],
               "reports": [
                 {
                   "name": "Cookbook Acquisitions Editor",
@@ -751,6 +784,19 @@
               ]
             },
             {
+              "name": "Book Quality Editor",
+              "kind": "agent",
+              "role": "sub",
+              "does": "Reviews the books, one at a time.",
+              "decides": "Nothing: it is read only and reports what it found.",
+              "links": [
+                {
+                  "label": "Reviews",
+                  "url": "https://github.com/StewartScottRogers/ohreallymedia/tree/main/Records/work/Book%20Quality%20Editor"
+                }
+              ]
+            },
+            {
               "name": "Delivery Manager",
               "kind": "agent",
               "role": "sub",
@@ -760,6 +806,10 @@
                 {
                   "label": "Messages",
                   "url": "messages/"
+                },
+                {
+                  "label": "Waiting list",
+                  "url": "https://github.com/StewartScottRogers/ohreallymedia/blob/main/Records/waiting.md"
                 }
               ]
             },
@@ -769,14 +819,6 @@
               "role": "sub",
               "does": "Opens console tabs on the computer for the Chief of Staff and runs commands in them.",
               "decides": "Nothing: it never types an approval as Stewart or signs in anywhere."
-            },
-            {
-              "name": "Engineering Manager",
-              "kind": "agent",
-              "role": "sub",
-              "branch": true,
-              "does": "Heads the tools and the handbooks about them: AgentJig.Claude with its handbook AgentJiggy.Claude for Claude Code, and AgentJig.Herdr with its handbook AgentJiggy.Herdr for herdr.",
-              "decides": "The backlog and its order, tool designs, handbook outlines, and when a tool is ready. The Chief of Staff decides when a ready tool goes into the other repositories. It sends no approvals: those come from the Chief of Staff."
             }
           ]
         }
@@ -1180,10 +1222,6 @@
             "label": "Nest",
             "titles": [
               {
-                "title": "ScOWL-Nest Software Engineer",
-                "does": "Builds ScOWL-Nest, throwaway test databases for AI programming agents, in the repository's Nest folder."
-              },
-              {
                 "title": "ScOWL-Nest Dataset Engineer",
                 "does": "Adds or changes a dataset or a database engine."
               },
@@ -1196,10 +1234,6 @@
           {
             "label": "Wisdom",
             "titles": [
-              {
-                "title": "ScOWL-Wisdom Software Engineer",
-                "does": "Builds ScOWL-Wisdom, the ontologies for ScOWL, in the repository's Wisdom folder."
-              },
               {
                 "title": "ScOWL-Wisdom Answer Checker",
                 "does": "Reviews the ontologies and their checked questions against plain SQL or the raw data. Reads only."
@@ -1271,6 +1305,24 @@
               {
                 "title": "AgentJiggy Handbook Author",
                 "does": "Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, in the repository's Handbook folder. Chapter 1 is written; nothing is released yet."
+              }
+            ]
+          },
+          {
+            "label": "Audit office",
+            "titles": [
+              {
+                "title": "AgentJig.Herdr Auditor",
+                "does": "Looks for wrong answers, security faults, tests that prove nothing and documents that are not true. Reports; never edits."
+              }
+            ]
+          },
+          {
+            "label": "Gap office",
+            "titles": [
+              {
+                "title": "AgentJig.Herdr Gap Analyst",
+                "does": "Finds what the tools do not do yet. Reports; never edits."
               }
             ]
           }

@@ -219,10 +219,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 64px; padding: 24px 0 40
 .org-explorer:not(.tree) .listed > .details { margin-bottom: 0; }
 .org-explorer:not(.tree) .listed > .details dl { display: none; }
 .org li:target > .row { outline: 3px solid var(--accent); outline-offset: -3px; }
-/* The head of a branch of its own (a role marked "branch"): under a heavy rule, with a larger name. */
-.org li.branch { padding-top: 14px; }
-.org li.branch > .row { border-top: 3px solid var(--ink); border-radius: 0; font-size: 18px; }
-.org li.branch::before { height: 36px; }
+.org-rules { margin: 0 0 28px; padding-left: 20px; }
+.org-rules li { margin: 0 0 8px; }
 .org-panel { display: none; }
 @media (min-width: 900px) {
   .org-explorer { --indent: 24px; }

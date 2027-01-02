@@ -825,15 +825,13 @@ def org_title(repository):
 
 
 def org_chart():
-    """The chart in catalog.json, with each repository's main agent added under the box named in its reports_to.
-    A box marked "branch" heads a branch of its own: it comes last, after those main agents."""
+    """The chart in catalog.json, with each repository's main agent added under the box named in its reports_to,
+    before that box's own staff."""
     def with_repositories(node):
         mains = [{"name": org_title(r), "kind": "agent", "role": "main", "does": r["main"].get("does"),
                   "decides": r["main"].get("decides"), "links": r["main"].get("links", []), "repository": r}
                  for r in ORGANIZATION["repositories"] if r["main"]["reports_to"] == node["name"]]
-        staff = node.get("reports", [])
-        ordered = [r for r in staff if not r.get("branch")] + mains + [r for r in staff if r.get("branch")]
-        return {**node, "reports": [with_repositories(report) for report in ordered]}
+        return {**node, "reports": [with_repositories(report) for report in mains + node.get("reports", [])]}
     chart = with_repositories(ORGANIZATION["chart"])
     def names(node):
         return [node["name"]] + [name for report in node.get("reports", []) for name in names(report)]
@@ -924,7 +922,7 @@ def org_node(node, boss=None, charted=None):
     below = ("".join(org_pair(pair, [org_node(report, node["name"], charted) for report in members])
                      for pair, members in groupby(node.get("reports", []), lambda report: report.get("repository", {}).get("pair")))
              + "".join(org_group(group, titles, node["name"]) for group, titles in groups))
-    return org_item(org_role(node) + (" branch" if node.get("branch") else ""), node["name"], org_tag(org_role(node)), details, below,
+    return org_item(org_role(node), node["name"], org_tag(org_role(node)), details, below,
                     org_anchor(repository) if repository else "")
 
 
@@ -940,13 +938,14 @@ if ORGANIZATION:
 <section class="hero"><h1>Org chart</h1>
 <p class="lede">{e(ORGANIZATION['intro'])}</p>
 <ul class="org-key">{key}</ul></section>
+<h2>Who reports to whom</h2>
+<div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
+<p>{e(ORGANIZATION['repositories_note'])}</p>
+<p>{e(ORGANIZATION['note'])}</p>
+<h2>The chain of command</h2>
+<ul class="org-rules">{"".join(f"<li>{e(rule)}</li>" for rule in ORGANIZATION['reporting_rule'])}</ul>
 <h2>Who decides what</h2>
 <div class="cols org-decisions">{"".join(org_decision(decision) for decision in ORGANIZATION['decisions'])}</div>
-<h2>Who reports to whom</h2>
-<p>{e(ORGANIZATION['reporting_rule'])}</p>
-<div class="org-explorer"><ul class="org">{org_node(ORGANIZATION_CHART)}</ul></div>
-<p>{e(ORGANIZATION['note'])}</p>
-<p>{e(ORGANIZATION['repositories_note'])}</p>
 <script src="{asset("org-chart.js")}" defer></script>
 """, ORGANIZATION["intro"], "org-chart.html", crumbs=[("Org chart", "org-chart.html")])
 
@@ -1260,7 +1259,7 @@ if ORGANIZATION:
     repositories = "; ".join(org_title(r) for r in ORGANIZATION["repositories"])
     lines += ["", "## Organization", "", f"- org chart (human): {absolute_url('org-chart.html')}", *org_lines(ORGANIZATION_CHART),
               f"- main agents of the repositories: {repositories}",
-              f"- reporting rule: {ORGANIZATION['reporting_rule']}",
+              f"- reporting rule: {' '.join(ORGANIZATION['reporting_rule'])}",
               f"- note: {ORGANIZATION['note']}"]
 if PUB.get("email"):
     lines += ["", "## Contact", "", f"- Editorial: {PUB['email']}"]
