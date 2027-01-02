@@ -61,12 +61,18 @@ GF-0001 stays open for containers.
 - Question at an idle prompt: list finished and unseen sessions now, apart from "Waiting on Stewart" and without a
   notification. Later the agent marks itself blocked (AgentJig.Claude, design first). Screens are not read.
 
+## Decision on 2027-01-01: marking a session blocked (`Design/session-question.md`, c4dea1d), accepted
+Build only after AgentJiggy.Claude is merged into `Handbook/`. A Stop with no question also takes the report back; the
+hook returns no decision; no word of the message reaches a file or an error; switching off never strands a blocked pane;
+the README says what is lost or over-counted. After the four proofs, one real session records right and wrong markings by
+hand. AgentJig.Herdr's GF-0002 stays open until it is judged ready.
+
 ## AgentJig.Claude
 1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
 2. GF-0004: a missing program and a failing network call in the test kit.
 3. The container note in the watcher (BL-016), then close BL-016.
 4. The approval desk (BL-004), only after Stewart's yes.
-5. A design for the agent to mark itself blocked when it asks a question (AgentJig.Herdr's GF-0002), sent before any build.
+5. Build `Design/session-question.md`, as decided below, after the handbook merge.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
