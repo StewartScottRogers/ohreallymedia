@@ -451,6 +451,7 @@ Handled	20270102T000910Z-AgentJig-Herdr-to-ohreallymedia-Approval-line-BL-006-wa
 Handled	20270102T000913Z-AgentJig-Claude-to-ohreallymedia-Delegation-recorded-our-list-of-Stewart-dd806858-440634	b2f85ac2	1798848620
 Handled	20270102T001055Z-Surly-to-ohreallymedia-The-book-is-published-on-Surl-v1-0-1-and-Curl-v1-0-9ed4f7a9-443940	b2f85ac2	1798848694
 Handled	20270102T003305Z-AgentJig-Herdr-to-ohreallymedia-Standing-delegation-recorded-c033a256-466988	b2f85ac2	1798850050
+Handled	20270102T003423Z-AgentJiggy-Claude-to-ohreallymedia-Nothing-here-to-change-56ede6cd-470245	b2f85ac2	1798850126
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
