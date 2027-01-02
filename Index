@@ -602,6 +602,7 @@ Handled	20270102T062859Z-Snippy-to-ohreallymedia-For-Stewart-a-daily-Claude-Code
 Handled	20270102T070433Z-ScOWLy-to-ohreallymedia-Wisdom-is-merged-into-ScOWL-and-green-Nest-next-b8bba35d-940079	b2f85ac2	1798873621
 Handled	20270102T071556Z-ScOWLy-to-ohreallymedia-Wisdom-titles-fixed-in-PR-120-Troubleshooter-lef-b8bba35d-954092	b2f85ac2	1798874190
 Handled	20270102T081952Z-Snippy-to-ohreallymedia-Snip-s-audit-rule-findings-now-decided-by-me-und-f0634a6d-1006064	b2f85ac2	1798878042
+Handled	20270102T084452Z-ScOWLy-to-ohreallymedia-Done-both-merges-into-ScOWL-1b6b212-all-checks-b8bba35d-1027701	b2f85ac2	1798880347
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
