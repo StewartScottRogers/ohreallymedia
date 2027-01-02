@@ -585,6 +585,7 @@ Handled	20270102T050208Z-ScOWLy-to-ohreallymedia-Message-tree-copied-b8bba35d-81
 Handled	20270102T050909Z-Surly-to-ohreallymedia-Re-Book-Quality-Editor-eight-findings-on-the-Sur-9ed4f7a9-819816	b2f85ac2	1798866936
 Handled	20270102T051414Z-ScOWLy-to-ohreallymedia-Merges-of-Wisdom-and-Nest-into-ScOWL-started-b8bba35d-827114	b2f85ac2	1798866946
 Handled	20270102T051834Z-ScOWL-Nest-to-ohreallymedia-Re-Copy-the-new-message-tree-the-two-handbo-a793ab3e-833830	b2f85ac2	1798867155
+Handled	20270102T051906Z-ScOWLy-to-ohreallymedia-For-Stewart-give-ScOWL-access-to-the-two-contain-b8bba35d-835003	b2f85ac2	1798867701
 Handled	20270102T051945Z-AgentJig-Claude-to-ohreallymedia-session-question-0-1-0-built-280f99b-dd806858-836385	b2f85ac2	1798867238
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
@@ -772,3 +773,4 @@ Outbox	20270102T045956Z-ohreallymedia-to-AgentJig-Claude-Re-For-the-Engineering-
 Outbox	20270102T050015Z-ohreallymedia-to-AgentJig-Herdr-Panel-list-a-session-marked-asks-yes-und-b2f85ac2-806685	ohreallymedia	AgentJig.Herdr		request			2027-01-02T05:00:15Z	Panel: list a session marked asks=yes under Waiting on Stewart
 Outbox	20270102T051029Z-ohreallymedia-to-AgentJig-Herdr-Approved-remove-AgentJiggy-Herdr-from-yo-b2f85ac2-822473	ohreallymedia	AgentJig.Herdr		info			2027-01-02T05:10:29Z	Approved: remove AgentJiggy.Herdr from your Links.md and Messages line
 Outbox	20270102T051217Z-ohreallymedia-to-ScOWLy-Merge-ScOWL-Wisdom-and-ScOWL-Nest-into-ScOWL-now-b2f85ac2-824667	ohreallymedia	ScOWLy		request			2027-01-02T05:12:18Z	Merge ScOWL-Wisdom and ScOWL-Nest into ScOWL now
+Outbox	20270102T052821Z-ohreallymedia-to-ScOWLy-ScOWL-has-access-to-both-container-packages-b2f85ac2-846024	ohreallymedia	ScOWLy		reply	20270102T051906Z-ScOWLy-to-ohreallymedia-For-Stewart-give-ScOWL-access-to-the-two-contain-b8bba35d-835003	done	2027-01-02T05:28:21Z	ScOWL has access to both container packages
