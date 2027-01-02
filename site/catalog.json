@@ -301,7 +301,7 @@
         },
         {
           "label": "ScOWL-Nest: test databases",
-          "url": "https://github.com/StewartScottRogers/ScOWL-Nest"
+          "url": "https://github.com/StewartScottRogers/ScOWL/tree/master/Nest"
         },
         {
           "label": "ScOWL-Wisdom: ontologies",
@@ -526,13 +526,13 @@
       "name": "ScOWL",
       "makes": "Answers about your data by what it means, not by its tables",
       "pages": "https://stewartscottrogers.github.io/ScOWL/",
-      "account": "work-on-it-with-claude-code"
-    },
-    {
-      "name": "ScOWL-Nest",
-      "makes": "Loaded, throwaway test databases for AI programming agents",
-      "pages": "https://stewartscottrogers.github.io/ScOWL-Nest/",
-      "account": "readme"
+      "account": "work-on-it-with-claude-code",
+      "coverage_parts": [
+        {
+          "name": "ScOWL-Nest",
+          "path": "coverage/nest/"
+        }
+      ]
     }
   ],
   "machine_readable_kinds": {
@@ -1110,7 +1110,7 @@
         "main": {
           "title": "ScOWL Software Engineer",
           "reports_to": "ScOWLy Cookbook Author",
-          "does": "Builds ScOWL, answers about your data by what it means. ScOWL-Wisdom, its ontologies, is the Wisdom folder of the same repository.",
+          "does": "Builds ScOWL, answers about your data by what it means. ScOWL-Nest, its throwaway test databases, and ScOWL-Wisdom, its ontologies, are the Nest and Wisdom folders of the same repository.",
           "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
           "links": [
             {
@@ -1177,6 +1177,23 @@
             ]
           },
           {
+            "label": "Nest",
+            "titles": [
+              {
+                "title": "ScOWL-Nest Software Engineer",
+                "does": "Builds ScOWL-Nest, throwaway test databases for AI programming agents, in the repository's Nest folder."
+              },
+              {
+                "title": "ScOWL-Nest Dataset Engineer",
+                "does": "Adds or changes a dataset or a database engine."
+              },
+              {
+                "title": "ScOWL-Nest Verifier",
+                "does": "Checks that the databases still prepare, start and hold what their files say. Changes no code."
+              }
+            ]
+          },
+          {
             "label": "Wisdom",
             "titles": [
               {
@@ -1190,50 +1207,6 @@
               {
                 "title": "ScOWL-Wisdom Database Tester",
                 "does": "Runs the ontologies' tests on chosen databases and finds the cause of each failure."
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "name": "ScOWL-Nest",
-        "family": "ScOWLy",
-        "main": {
-          "title": "ScOWL-Nest Software Engineer",
-          "reports_to": "ScOWLy Cookbook Author",
-          "does": "Builds ScOWL-Nest, throwaway test databases for AI programming agents.",
-          "decides": "Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.",
-          "links": [
-            {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/ScOWL-Nest"
-            },
-            {
-              "label": "Task board",
-              "url": "https://stewartscottrogers.github.io/ScOWL-Nest/board/"
-            }
-          ]
-        },
-        "groups": [
-          {
-            "label": "Helpers",
-            "titles": [
-              {
-                "title": "ScOWL-Nest Dataset Engineer",
-                "does": "Adds or changes a dataset or a database engine."
-              },
-              {
-                "title": "ScOWL-Nest Verifier",
-                "does": "Checks that the databases still prepare, start and hold what their files say. Changes no code."
-              }
-            ]
-          },
-          {
-            "label": "When stuck",
-            "titles": [
-              {
-                "title": "ScOWL-Nest Troubleshooter",
-                "does": "Started only when ScOWL-Nest is stuck."
               }
             ]
           }

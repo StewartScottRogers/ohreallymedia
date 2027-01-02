@@ -22,7 +22,7 @@ The main session here. You run the company for Stewart and own the outcome. Wher
 
 ## Chain of command (Stewart, 2027-01-01)
 The org chart is the chain of command: Stewart, then the Chief of Staff, then the Cookbook Authors, then the Software
-Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL, ScOWL-Nest and ScOWL-Wisdom to ScOWLy).
+Engineers (Curl and Surl to Surly, Snip to Snippy, ScOWL to ScOWLy).
 - Each takes approval from the one directly above. What a level cannot decide goes up one level.
 - Only Stewart's matters (above) reach Stewart. The answer comes back down the same chain and counts as Stewart's;
   for a release or a deletion it quotes the exact words and the date. Nothing is relayed that was not said.
@@ -66,7 +66,7 @@ by broadcast with the rest), whichever computer each is on.
   chasing messages, signed `— Delivery Manager, Oh Really Media`; only the Chief of Staff approves anything.
 - If a reply to a question is unclear, ask.
 - Reporting (Stewart, 2026-12-31): Surl and Curl Software Engineers report to the Surly Cookbook Author; Snip to the
-  Snippy Cookbook Author; ScOWL, ScOWL-Nest and ScOWL-Wisdom to the ScOWLy Cookbook Author; the authors to the Chief of
+  Snippy Cookbook Author; ScOWL to the ScOWLy Cookbook Author; the authors to the Chief of
   Staff. No engineer reports to Stewart.
 - Every agent has a professional title and uses it exactly: Chief of Staff, Book Quality Editor, Marketing Manager,
   Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor, Delivery Manager (Stewart, 2026-12-31),

@@ -86,12 +86,7 @@
   - board: https://stewartscottrogers.github.io/ScOWL/board/
   - stats: https://stewartscottrogers.github.io/ScOWL/stats.json
   - coverage: https://stewartscottrogers.github.io/ScOWL/coverage/
-- ScOWL-Nest: Loaded, throwaway test databases for AI programming agents
-  - live lanes: https://raw.githubusercontent.com/StewartScottRogers/ScOWL-Nest/board/status.json
-  - messages: https://raw.githubusercontent.com/StewartScottRogers/ScOWL-Nest/messages/Index
-  - board: https://stewartscottrogers.github.io/ScOWL-Nest/board/
-  - stats: https://stewartscottrogers.github.io/ScOWL-Nest/stats.json
-  - coverage: https://stewartscottrogers.github.io/ScOWL-Nest/coverage/
+  - coverage of ScOWL-Nest: https://stewartscottrogers.github.io/ScOWL/coverage/nest/
 
 ## Organization
 
@@ -113,12 +108,11 @@
     - Snippy Cookbook Author: AI agent, main agent; Writes Snippy, the cookbook for Snip.; decides: Routine work on the book, and routine approvals for its Software Engineer. Takes its own approvals from the Chief of Staff.
       - Snip Software Engineer: AI agent, main agent; Builds Snip, ten file and data tools behind one command.; decides: Routine work on the software. Takes routine approvals from the Snippy Cookbook Author.
     - ScOWLy Cookbook Author: AI agent, main agent; Writes ScOWLy, the cookbook for ScOWL.; decides: Routine work on the book, and routine approvals for its Software Engineers. Takes its own approvals from the Chief of Staff.
-      - ScOWL Software Engineer: AI agent, main agent; Builds ScOWL, answers about your data by what it means. ScOWL-Wisdom, its ontologies, is the Wisdom folder of the same repository.; decides: Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.
-      - ScOWL-Nest Software Engineer: AI agent, main agent; Builds ScOWL-Nest, throwaway test databases for AI programming agents.; decides: Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.
+      - ScOWL Software Engineer: AI agent, main agent; Builds ScOWL, answers about your data by what it means. ScOWL-Nest, its throwaway test databases, and ScOWL-Wisdom, its ontologies, are the Nest and Wisdom folders of the same repository.; decides: Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.
     - Engineering Manager: AI agent, sub-agent; Heads the tools and the handbooks about them: AgentJig.Claude with its handbook AgentJiggy.Claude for Claude Code, and AgentJig.Herdr with its handbook AgentJiggy.Herdr for herdr.; decides: The backlog and its order, tool designs, handbook outlines, and when a tool is ready. The Chief of Staff decides when a ready tool goes into the other repositories. It sends no approvals: those come from the Chief of Staff.
       - AgentJig Software Engineer (AgentJig.Claude): AI agent, main agent; Builds AgentJig.Claude, extensions for Claude Code. The handbook about them, AgentJiggy.Claude, is written in the same repository. Nothing is released yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
       - AgentJig Software Engineer (AgentJig.Herdr): AI agent, main agent; Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. The handbook about them, AgentJiggy.Herdr, is written in the same repository. Nothing is released yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
-- main agents of the repositories: Surly Cookbook Author; Curl Software Engineer; Surl Software Engineer; Snippy Cookbook Author; Snip Software Engineer; ScOWLy Cookbook Author; ScOWL Software Engineer; ScOWL-Nest Software Engineer; AgentJig Software Engineer (AgentJig.Claude); AgentJig Software Engineer (AgentJig.Herdr)
+- main agents of the repositories: Surly Cookbook Author; Curl Software Engineer; Surl Software Engineer; Snippy Cookbook Author; Snip Software Engineer; ScOWLy Cookbook Author; ScOWL Software Engineer; AgentJig Software Engineer (AgentJig.Claude); AgentJig Software Engineer (AgentJig.Herdr)
 - reporting rule: Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: an AgentJig Software Engineer for Claude Code and one for herdr. Each has a sub-agent, the AgentJiggy Handbook Author, who writes the handbook in the same repository. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.
 - note: The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.
 

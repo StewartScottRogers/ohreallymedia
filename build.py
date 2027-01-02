@@ -1051,8 +1051,12 @@ floor_lines = "".join(f"""<section class="line" id="line-{e(f['name'])}"><h2>{e(
 <ul class="lanes"><li class="lane-note">{board_note(f)}</li></ul></section>"""
                       for f in FACTORIES)
 board_buttons = "".join(f'<a class="alt" href="{e(f["pages"])}board/">{e(f["name"])} board</a>' for f in FACTORIES)
-gates = "".join(f"""<a class="gate" id="gate-{e(f['name'])}" href="{e(f['pages'])}coverage/"><h3>{e(f['name'])}</h3>
-<b class="gate-lines">Test coverage</b><span class="gate-detail">Open the latest measurement.</span></a>""" for f in FACTORIES)
+# A gate for each factory, and for each part of one that has a coverage page of its own ("coverage_parts": name, path).
+gates = "".join(f"""<a class="gate" id="gate-{e(name)}" href="{e(address)}"><h3>{e(name)}</h3>
+<b class="gate-lines">Test coverage</b><span class="gate-detail">Open the latest measurement.</span></a>"""
+                for f in FACTORIES
+                for name, address in [(f["name"], f["pages"] + "coverage/")]
+                + [(part["name"], f["pages"] + part["path"]) for part in f.get("coverage_parts", [])])
 films = "".join(f"""<figure><video controls preload="none" playsinline poster="{e(f['pages'])}poster.jpg" aria-label="Film of every commit to {e(f['name'])}">
 <source src="{e(f['pages'])}gource.mp4" type="video/mp4"></video>
 <figcaption><strong>{e(f['name'])}</strong> <span id="film-{e(f['name'])}">Every commit, from the first day.</span>
@@ -1249,6 +1253,7 @@ for f in FACTORIES:
         lines += [f"  - live lanes: {raw}/board/status.json"]
     lines += [f"  - messages: {raw}/messages/Index", f"  - board: {f['pages']}board/"]
     lines += [f"  - stats: {f['pages']}stats.json", f"  - coverage: {f['pages']}coverage/"]
+    lines += [f"  - coverage of {part['name']}: {f['pages']}{part['path']}" for part in f.get("coverage_parts", [])]
 
 
 if ORGANIZATION:

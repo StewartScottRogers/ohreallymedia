@@ -94,8 +94,10 @@ async function refreshFloor() {
 /* Inspection: the coverage page's own summary cards, such as "100%" over "lines covered (10 of 10)",
    or the row "Total" of a page without cards, which says nothing about its libraries. */
 async function showInspection() {
-  const summaries = await readEach(FACTORIES, async factory => {
-    const coverage = new DOMParser().parseFromString(await (await read(pagesAddress(factory, 'coverage/'))).text(), 'text/html');
+  // One gate for each coverage page: a factory's, or that of a part of it. Its link is the page to read.
+  const gates = [...document.querySelectorAll('.gate')].map(gate => gate.id.replace('gate-', ''));
+  const summaries = await readEach(gates, async factory => {
+    const coverage = new DOMParser().parseFromString(await (await read(byId(`gate-${factory}`).href)).text(), 'text/html');
     const cards = [...coverage.querySelectorAll('.card')].map(card =>
       ({ value: card.querySelector('.n')?.textContent.trim(), label: card.querySelector('.l')?.textContent.trim() || '' }));
     const lines = cards.find(card => card.label.startsWith('lines covered'))?.label.match(/([\d,]+) of ([\d,]+)/);
