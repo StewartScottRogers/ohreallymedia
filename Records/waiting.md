@@ -76,3 +76,6 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
 
 ## Later: first Nest release from ScOWL (2027-01-01)
 On nuget.org (user StewartRogers86), add a trusted publishing policy for StewartScottRogers/ScOWL, workflow nest-release.yml (tags nest-v<version>). The package access for the merge is done.
+
+## Surly: two legal wordings the AI-drafted foreword affects (2027-01-02)
+For the attorney hour: ADR-0003 still says the foreword is copyright Stewart Rogers, all rights reserved, and the registration form still says "human-authored text" under New material included. Neither was changed.
