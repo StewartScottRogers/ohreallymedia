@@ -73,6 +73,18 @@ marks the pane with `report-metadata` (token `asks=yes`), for 24 hours. The six 
 herdr 0.9.3, 0.9.4 and 0.9.5; no popup yet. The handbook merge is done, so it may be built. AgentJig.Herdr's panel lists
 a marked session that is idle or done under "Waiting on Stewart".
 
+## Decision on 2027-01-01: scheduled checks clear the question mark
+(a) for now: in its own session AgentJig.Claude ends each message with `Waiting on you:` while something really waits. A
+real wait that drops off counts as wrong in the trial; after the first, it looks into telling a typed prompt from a
+scheduled one (look only). No other repository is asked to add the line. The tool is not ready while a mark depends on an
+agent remembering it.
+
+## Judged on 2027-01-01 (AgentJig.Herdr at 73516ae)
+- Finished, unseen sessions (BL-022): ready. 43 panel checks pass and the list shows on the real herdr; no pane is read.
+- herdr version hold (BL-005): built as decided; 12 checks pass, and run by hand here it read GitHub and herdr.dev and
+  allowed 0.9.5. Not ready for other repositories until one real start of AgentJig.Herdr has run it. A rollout also has
+  to carry the `version-hold/` folder, and protects the computer only once every start script asks.
+
 ## AgentJig.Claude
 1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
 2. GF-0004: a missing program and a failing network call in the test kit.
@@ -89,6 +101,7 @@ The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 ## AgentJig.Herdr
 AF-0001 to AF-0003, GF-0001 and GF-0003 are closed (BL-007 to BL-011). The handbook is now its `Handbook/` folder.
 1. Done: herdr is held (BL-005, 817a4ab) and finished, unseen sessions are listed (BL-022, panel 0.4.0).
+   Record the first real start that runs the version check.
 2. GF-0002: list a marked session under "Waiting on Stewart", as decided below.
 3. Record each real use of the panel.
 4. The handbook: chapter 1 is written (BL-017). Later chapters wait for real use.
