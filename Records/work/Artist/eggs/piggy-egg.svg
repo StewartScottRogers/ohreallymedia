@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="A small pig's face">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. An original drawing by the Artist of Oh Really Media.
+       A placeholder Piggy for the website's easter egg, until Stewart picks the cover pig. One colour: it takes the
+       colour of the text around it (currentColor), and its eyes and snout are holes, so it works on light and dark. -->
+  <g fill="currentColor">
+    <!-- ears -->
+    <path d="M3 3 C8 2.5 12.5 4.5 14 8.5 L7 13 C4 10.5 2.6 7 3 3 Z"/>
+    <path d="M29 3 C24 2.5 19.5 4.5 18 8.5 L25 13 C28 10.5 29.4 7 29 3 Z"/>
+    <!-- head, with holes for the eyes and the snout -->
+    <path fill-rule="evenodd" d="M16 6 C23.5 6 29 11 29 17.5 C29 24.5 23.5 29.5 16 29.5 C8.500 29.5 3 24.5 3 17.5 C3 11 8.500 6 16 6 Z
+      M10.600 12.200 a2 2.200 0 1 0 0.010 0 Z M21.400 12.200 a2 2.200 0 1 0 0.010 0 Z
+      M16 16.400 C20.200 16.400 23 18.400 23 21.200 C23 24 20.200 26 16 26 C11.800 26 9 24 9 21.200 C9 18.400 11.800 16.400 16 16.400 Z"/>
+    <!-- nostrils -->
+    <ellipse cx="13.300" cy="21.200" rx="1.500" ry="2.100"/>
+    <ellipse cx="18.700" cy="21.200" rx="1.500" ry="2.100"/>
+  </g>
+</svg>

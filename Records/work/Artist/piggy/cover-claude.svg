@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600" role="img" aria-label="Draft cover of AgentJiggy: A Toolsmith's Handbook for Claude Code, with PIGGY.CLAUDE written across a dancing pig">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. A DRAFT by the Artist of Oh Really Media, not in use.
+       The layout is the cookbooks' (Surly, Snippy, ScOWLy images/cover.svg). The top panel is where a cookbook shows its
+       film; these books have no film yet, so it is plain. The pig is drawn in here so the draft stands alone; a book's
+       own cover would place piggy.svg as the cookbooks place their animals. -->
+  <defs>
+    <linearGradient id="film-veil" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1C1A17" stop-opacity="0.72"/>
+      <stop offset="0.7" stop-color="#1C1A17" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#1C1A17" stop-opacity="0.1"/>
+    </linearGradient>
+    <filter id="film-glow" x="-5%" y="-400%" width="110%" height="900%"><feGaussianBlur stdDeviation="7"/></filter>
+    <filter id="crayon" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="1600" fill="#F3E6D0"/>
+  <rect id="film-backing" x="36" y="36" width="1128" height="504" fill="#1C1A17"/>
+  <rect x="36" y="533" width="1128" height="10" fill="#E8752A" filter="url(#film-glow)"/>
+  <rect x="36" y="534" width="1128" height="6" fill="#E8752A"/>
+  <rect x="0" y="1572" width="1200" height="28" fill="#1C1A17"/>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#F3E6D0">
+    <text x="90" y="280" font-size="164" font-weight="800" letter-spacing="-6">AgentJiggy</text>
+    <text x="96" y="400" font-size="52" font-weight="500">A Toolsmith's Handbook for Claude Code</text>
+    <text x="96" y="462" font-size="34" fill="#D9C7A8">About AgentJig.Claude</text>
+  </g>
+  <g transform="translate(250 560) scale(1.17)">
+  <defs>
+    <clipPath id="p-torso"><path d="M300 245 C392 245 432 322 427 402 C422 482 372 528 300 528 C228 528 178 482 173 402 C168 322 208 245 300 245 Z"/></clipPath>
+    <clipPath id="p-head"><path d="M300 70 C372 70 420 118 420 176 C420 238 368 274 300 274 C232 274 180 238 180 176 C180 118 228 70 300 70 Z"/></clipPath>
+    <clipPath id="p-torso-shade"><path clip-rule="evenodd" d="M0 0H600V640H0Z M152 350 a118 140 0 1 0 236 0 a118 140 0 1 0 -236 0 Z"/></clipPath>
+    <clipPath id="p-head-shade"><path clip-rule="evenodd" d="M0 0H600V640H0Z M166 150 a112 100 0 1 0 224 0 a112 100 0 1 0 -224 0 Z"/></clipPath>
+    <clipPath id="p-ear-l"><path d="M212 128 C166 112 138 72 150 38 C198 42 240 66 258 100 Z"/></clipPath>
+    <clipPath id="p-ear-r"><path d="M388 128 C434 112 462 72 450 38 C402 42 360 66 342 100 Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round">
+    <!-- the floor -->
+    <path d="M70 606 C200 600 420 612 540 604" stroke-width="6" opacity="0.5"/>
+    <g transform="rotate(-5 300 420)">
+      <!-- tail -->
+      <path d="M420 440 C470 436 488 392 460 380 C438 372 426 396 444 406 C462 414 482 400 486 380" stroke-width="9"/>
+      <!-- legs: one planted, one kicked across -->
+      <path d="M262 500 C258 540 268 566 262 590" stroke-width="48"/>
+      <path d="M262 500 C258 540 268 566 262 590" stroke="#F2A7B8" stroke-width="36"/>
+      <path d="M239 586 L287 586 L289 606 L237 606 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M263 588 L263 605" stroke="#F2A7B8" stroke-width="3"/>
+      <path d="M340 496 L412 532 L338 566" stroke-width="46"/>
+      <path d="M340 496 L412 532 L338 566" stroke="#F2A7B8" stroke-width="34"/>
+      <path d="M346 542 L324 546 L318 590 L340 588 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M322 568 L342 566" stroke="#F2A7B8" stroke-width="3"/>
+      <!-- arms: one on the hip, one thrown up -->
+      <path d="M196 318 C140 336 112 372 124 402 C134 424 160 428 182 420" stroke-width="42"/>
+      <path d="M196 318 C140 336 112 372 124 402 C134 424 160 428 182 420" stroke="#F2A7B8" stroke-width="30"/>
+      <path d="M404 318 C452 306 486 270 492 214" stroke-width="42"/>
+      <path d="M404 318 C452 306 486 270 492 214" stroke="#F2A7B8" stroke-width="30"/>
+      <path d="M500 250 L478 118" stroke-width="17"/>
+      <path d="M500 250 L478 118" stroke="#F3E6D0" stroke-width="6"/>
+      <path d="M432 92 L520 78 L526 116 L438 130 Z" fill="#1C1A17" stroke-width="6"/>
+      <path d="M446 100 L508 90" stroke="#F3E6D0" stroke-width="3"/>
+      <path d="M470 214 L514 212 L512 190 L472 192 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M492 193 L492 212" stroke="#F2A7B8" stroke-width="3"/>
+      <!-- torso -->
+      <path d="M300 245 C392 245 432 322 427 402 C422 482 372 528 300 528 C228 528 178 482 173 402 C168 322 208 245 300 245 Z" fill="#F2A7B8" stroke-width="8"/>
+      <g clip-path="url(#p-torso)"><g clip-path="url(#p-torso-shade)">
+        <path d="M160 251 Q300 285 440 251" stroke-width="3.1"/>
+        <path d="M160 261.9 Q300 295.9 440 261.9" stroke-width="2.2"/>
+        <path d="M160 272.2 Q300 306.2 440 272.2" stroke-width="2.5"/>
+        <path d="M160 283.1 Q300 317.1 440 283.1" stroke-width="2.2"/>
+        <path d="M160 293.3 Q300 327.3 440 293.3" stroke-width="2.5"/>
+        <path d="M160 304.3 Q300 338.3 440 304.3" stroke-width="2.6"/>
+        <path d="M160 314.9 Q300 348.9 440 314.9" stroke-width="2.2"/>
+        <path d="M160 327.5 Q300 361.5 440 327.5" stroke-width="2.5"/>
+        <path d="M160 338 Q300 372 440 338" stroke-width="2.8"/>
+        <path d="M160 348.7 Q300 382.7 440 348.7" stroke-width="2.1"/>
+        <path d="M160 360.7 Q300 394.7 440 360.7" stroke-width="2.7"/>
+        <path d="M160 371.4 Q300 405.4 440 371.4" stroke-width="2.7"/>
+        <path d="M160 383.1 Q300 417.1 440 383.1" stroke-width="2.5"/>
+        <path d="M160 393.6 Q300 427.6 440 393.6" stroke-width="2.5"/>
+        <path d="M160 404.2 Q300 438.2 440 404.2" stroke-width="2.8"/>
+        <path d="M160 414.6 Q300 448.6 440 414.6" stroke-width="2.2"/>
+        <path d="M160 425.9 Q300 459.9 440 425.9" stroke-width="2.8"/>
+        <path d="M160 437.2 Q300 471.2 440 437.2" stroke-width="2.5"/>
+        <path d="M160 448.3 Q300 482.3 440 448.3" stroke-width="2.3"/>
+        <path d="M160 458.2 Q300 492.2 440 458.2" stroke-width="2.4"/>
+        <path d="M160 470.8 Q300 504.8 440 470.8" stroke-width="2.3"/>
+        <path d="M160 480.1 Q300 514.1 440 480.1" stroke-width="2.2"/>
+        <path d="M160 490.9 Q300 524.9 440 490.9" stroke-width="2.4"/>
+        <path d="M160 503.2 Q300 537.2 440 503.2" stroke-width="2.9"/>
+        <path d="M160 513.6 Q300 547.6 440 513.6" stroke-width="2.5"/>
+        <path d="M160 524.5 Q300 558.5 440 524.5" stroke-width="2.4"/>
+        <path d="M160 536.7 Q300 570.7 440 536.7" stroke-width="2.7"/>
+      </g></g>
+      <path d="M296 432 q6 8 0 14" stroke-width="4"/>
+      <!-- the trotter on the hip -->
+      <path d="M168 400 L196 412 L188 436 L160 424 Z" fill="#1C1A17" stroke-width="3"/>
+      <!-- neckerchief -->
+      <path d="M214 262 C260 292 340 292 386 262 L376 290 C340 310 260 310 224 290 Z" fill="#E8752A" stroke-width="6"/>
+      <path d="M300 300 L276 352 L300 338 L322 356 Z" fill="#E8752A" stroke-width="6"/>
+      <!-- ears -->
+      <path d="M212 128 C166 112 138 72 150 38 C198 42 240 66 258 100 Z" fill="#E58BA2" stroke-width="8"/>
+      <path d="M388 128 C434 112 462 72 450 38 C402 42 360 66 342 100 Z" fill="#E58BA2" stroke-width="8"/>
+      <g clip-path="url(#p-ear-l)">
+        <path d="M150 30 L110 140" stroke-width="2.2"/>
+        <path d="M160 30 L120 140" stroke-width="2"/>
+        <path d="M170 30 L130 140" stroke-width="2.7"/>
+        <path d="M180 30 L140 140" stroke-width="2.6"/>
+        <path d="M190 30 L150 140" stroke-width="2.7"/>
+        <path d="M200 30 L160 140" stroke-width="2.1"/>
+        <path d="M210 30 L170 140" stroke-width="2.4"/>
+        <path d="M220 30 L180 140" stroke-width="2.8"/>
+        <path d="M230 30 L190 140" stroke-width="2.5"/>
+        <path d="M240 30 L200 140" stroke-width="2.8"/>
+        <path d="M250 30 L210 140" stroke-width="2.1"/>
+        <path d="M260 30 L220 140" stroke-width="2.9"/>
+        <path d="M270 30 L230 140" stroke-width="2"/>
+        <path d="M280 30 L240 140" stroke-width="2.3"/>
+        <path d="M290 30 L250 140" stroke-width="1.9"/>
+        <path d="M300 30 L260 140" stroke-width="2.7"/>
+      </g>
+      <g clip-path="url(#p-ear-r)">
+        <path d="M380 30 L340 140" stroke-width="2.6"/>
+        <path d="M390 30 L350 140" stroke-width="2.9"/>
+        <path d="M400 30 L360 140" stroke-width="2.7"/>
+        <path d="M410 30 L370 140" stroke-width="2.8"/>
+        <path d="M420 30 L380 140" stroke-width="2.4"/>
+        <path d="M430 30 L390 140" stroke-width="2.9"/>
+        <path d="M440 30 L400 140" stroke-width="2.6"/>
+        <path d="M450 30 L410 140" stroke-width="2.3"/>
+        <path d="M460 30 L420 140" stroke-width="2.9"/>
+        <path d="M470 30 L430 140" stroke-width="2.3"/>
+        <path d="M480 30 L440 140" stroke-width="2.1"/>
+        <path d="M490 30 L450 140" stroke-width="2"/>
+        <path d="M500 30 L460 140" stroke-width="2.4"/>
+        <path d="M510 30 L470 140" stroke-width="2.1"/>
+        <path d="M520 30 L480 140" stroke-width="2.8"/>
+      </g>
+      <!-- head -->
+      <path d="M300 70 C372 70 420 118 420 176 C420 238 368 274 300 274 C232 274 180 238 180 176 C180 118 228 70 300 70 Z" fill="#F2A7B8" stroke-width="8"/>
+      <g clip-path="url(#p-head)"><g clip-path="url(#p-head-shade)">
+        <path d="M170 81.1 Q300 107.1 430 81.1" stroke-width="2.1"/>
+        <path d="M170 89 Q300 115 430 89" stroke-width="2.4"/>
+        <path d="M170 99.2 Q300 125.2 430 99.2" stroke-width="2.4"/>
+        <path d="M170 110.8 Q300 136.8 430 110.8" stroke-width="2.2"/>
+        <path d="M170 119.8 Q300 145.8 430 119.8" stroke-width="2.8"/>
+        <path d="M170 129.9 Q300 155.9 430 129.9" stroke-width="2.2"/>
+        <path d="M170 140.9 Q300 166.9 430 140.9" stroke-width="2.7"/>
+        <path d="M170 150.9 Q300 176.9 430 150.9" stroke-width="2.6"/>
+        <path d="M170 159.8 Q300 185.8 430 159.8" stroke-width="2.6"/>
+        <path d="M170 170.8 Q300 196.8 430 170.8" stroke-width="2.5"/>
+        <path d="M170 179.4 Q300 205.4 430 179.4" stroke-width="2.2"/>
+        <path d="M170 189.8 Q300 215.8 430 189.8" stroke-width="2.7"/>
+        <path d="M170 200.1 Q300 226.1 430 200.1" stroke-width="2.4"/>
+        <path d="M170 210.8 Q300 236.8 430 210.8" stroke-width="2"/>
+        <path d="M170 220.3 Q300 246.3 430 220.3" stroke-width="2.2"/>
+        <path d="M170 230.1 Q300 256.1 430 230.1" stroke-width="2.7"/>
+        <path d="M170 239.4 Q300 265.4 430 239.4" stroke-width="2.8"/>
+        <path d="M170 249 Q300 275 430 249" stroke-width="2.5"/>
+        <path d="M170 260.1 Q300 286.1 430 260.1" stroke-width="2.1"/>
+        <path d="M170 270.1 Q300 296.1 430 270.1" stroke-width="2.4"/>
+        <path d="M170 279.9 Q300 305.9 430 279.9" stroke-width="2.6"/>
+      </g></g>
+      <!-- brows, eyes -->
+      <path d="M232 128 Q252 112 274 124 M326 124 Q348 112 368 128" stroke-width="6"/>
+      <circle cx="254" cy="150" r="10" fill="#1C1A17" stroke="none"/>
+      <circle cx="346" cy="150" r="10" fill="#1C1A17" stroke="none"/>
+      <circle cx="251" cy="147" r="3" fill="#F3E6D0" stroke="none"/>
+      <circle cx="343" cy="147" r="3" fill="#F3E6D0" stroke="none"/>
+      <!-- snout -->
+      <ellipse cx="300" cy="200" rx="50" ry="35" fill="#E58BA2" stroke-width="7"/>
+      <ellipse cx="282" cy="200" rx="8" ry="12.5" fill="#1C1A17" stroke="none"/>
+      <ellipse cx="318" cy="200" rx="8" ry="12.5" fill="#1C1A17" stroke="none"/>
+      <!-- grin -->
+      <path d="M252 236 Q300 270 348 236" stroke-width="6"/>
+      <path d="M246 230 q4 6 10 8 M354 230 q-4 6 -10 8" stroke-width="4"/>
+    </g>
+    <!-- the step -->
+    <path d="M462 548 l24 6 M458 528 l26 -6 M452 572 l20 16" stroke="#E8752A" stroke-width="5"/>
+    
+  </g>
+  </g>
+  <g id="animal-name" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)">
+   <g transform="rotate(-12 610 1040)">
+    <g stroke="#1C1A17" stroke-width="19">
+      <path transform="translate(448 979.5) scale(0.67) rotate(2.9 30 45)" d="M11 85 L11 5 L32 5 C56 5 56 46 32 46 L11 46"/>
+      <path transform="translate(494 981.5) scale(0.67) rotate(5.3 30 45)" d="M30 5 L30 85 M15 5 L45 5 M15 85 L45 85"/>
+      <path transform="translate(540 980.9) scale(0.67) rotate(5.1 30 45)" d="M52 18 C44 4 16 4 9 26 C2 48 6 74 24 85 C40 92 55 82 56 64 L56 54 L36 54"/>
+      <path transform="translate(586 972.3) scale(0.67) rotate(-0.4 30 45)" d="M52 18 C44 4 16 4 9 26 C2 48 6 74 24 85 C40 92 55 82 56 64 L56 54 L36 54"/>
+      <path transform="translate(632 983.3) scale(0.67) rotate(1.8 30 45)" d="M7 5 L30 46 L53 5 M30 46 L30 85"/>
+      <path transform="translate(678 982.8) scale(0.67) rotate(-4.6 30 45)" d="M26 80 L34 80"/>
+      <path transform="translate(496 1045.6) scale(0.67) rotate(-3 30 45)" d="M52 20 C44 4 16 4 9 26 C2 48 6 74 24 85 C38 91 50 84 54 70"/>
+      <path transform="translate(542 1046.5) scale(0.67) rotate(0.9 30 45)" d="M13 5 L13 85 L52 85"/>
+      <path transform="translate(588 1040.2) scale(0.67) rotate(-3.4 30 45)" d="M7 85 L30 5 L53 85 M17 57 L43 57"/>
+      <path transform="translate(634 1043.4) scale(0.67) rotate(5 30 45)" d="M9 5 L9 58 C9 94 51 94 51 58 L51 5"/>
+      <path transform="translate(680 1049.2) scale(0.67) rotate(-4.1 30 45)" d="M11 5 L11 85 L26 85 C62 85 62 5 26 5 Z"/>
+      <path transform="translate(726 1049.6) scale(0.67) rotate(-4.3 30 45)" d="M50 5 L11 5 L11 85 L51 85 M11 45 L42 45"/>
+    </g>
+    <g stroke-width="8">
+      <path transform="translate(448 979.5) scale(0.67) rotate(2.9 30 45)" d="M11 85 L11 5 L32 5 C56 5 56 46 32 46 L11 46" stroke="#E8752A"/>
+      <path transform="translate(494 981.5) scale(0.67) rotate(5.3 30 45)" d="M30 5 L30 85 M15 5 L45 5 M15 85 L45 85" stroke="#F5C94C"/>
+      <path transform="translate(540 980.9) scale(0.67) rotate(5.1 30 45)" d="M52 18 C44 4 16 4 9 26 C2 48 6 74 24 85 C40 92 55 82 56 64 L56 54 L36 54" stroke="#7FB8D8"/>
+      <path transform="translate(586 972.3) scale(0.67) rotate(-0.4 30 45)" d="M52 18 C44 4 16 4 9 26 C2 48 6 74 24 85 C40 92 55 82 56 64 L56 54 L36 54" stroke="#F3E6D0"/>
+      <path transform="translate(632 983.3) scale(0.67) rotate(1.8 30 45)" d="M7 5 L30 46 L53 5 M30 46 L30 85" stroke="#8CC084"/>
+      <path transform="translate(678 982.8) scale(0.67) rotate(-4.6 30 45)" d="M26 80 L34 80" stroke="#E8752A"/>
+      <path transform="translate(496 1045.6) scale(0.67) rotate(-3 30 45)" d="M52 20 C44 4 16 4 9 26 C2 48 6 74 24 85 C38 91 50 84 54 70" stroke="#F5C94C"/>
+      <path transform="translate(542 1046.5) scale(0.67) rotate(0.9 30 45)" d="M13 5 L13 85 L52 85" stroke="#7FB8D8"/>
+      <path transform="translate(588 1040.2) scale(0.67) rotate(-3.4 30 45)" d="M7 85 L30 5 L53 85 M17 57 L43 57" stroke="#F3E6D0"/>
+      <path transform="translate(634 1043.4) scale(0.67) rotate(5 30 45)" d="M9 5 L9 58 C9 94 51 94 51 58 L51 5" stroke="#8CC084"/>
+      <path transform="translate(680 1049.2) scale(0.67) rotate(-4.1 30 45)" d="M11 5 L11 85 L26 85 C62 85 62 5 26 5 Z" stroke="#E8752A"/>
+      <path transform="translate(726 1049.6) scale(0.67) rotate(-4.3 30 45)" d="M50 5 L11 5 L11 85 L51 85 M11 45 L42 45" stroke="#F5C94C"/>
+    </g>
+   </g>
+  </g>
+  <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1C1A17">
+    <text x="96" y="1420" font-size="54" font-weight="700">Stewart Rogers</text>
+    <text x="96" y="1470" font-size="30" fill="#6B5E4D">Build, fit and keep your own tools</text>
+  </g>
+  <text x="1104" y="1520" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="30" font-weight="700" fill="#E8752A" text-anchor="end">Oh Really Media</text>
+</svg>

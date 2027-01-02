@@ -1,0 +1,217 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" role="img" aria-label="Pig B, the jig: a black-and-white front view of a pig upright on its hind trotters, dancing a jig">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. An original drawing by the Artist of Oh Really Media;
+       a candidate for Piggy, the pig of the Jiggy handbooks. Not approved: the cover animal is Stewart's pick. -->
+  <defs>
+    <clipPath id="pb-torso"><path d="M300 245 C392 245 432 322 427 402 C422 482 372 528 300 528 C228 528 178 482 173 402 C168 322 208 245 300 245 Z"/></clipPath>
+    <clipPath id="pb-head"><path d="M300 70 C372 70 420 118 420 176 C420 238 368 274 300 274 C232 274 180 238 180 176 C180 118 228 70 300 70 Z"/></clipPath>
+    <clipPath id="pb-torso-shade"><path clip-rule="evenodd" d="M0 0H600V640H0Z M152 350 a118 140 0 1 0 236 0 a118 140 0 1 0 -236 0 Z"/></clipPath>
+    <clipPath id="pb-torso-deep"><path clip-rule="evenodd" d="M0 0H600V640H0Z M112 338 a150 168 0 1 0 300 0 a150 168 0 1 0 -300 0 Z"/></clipPath>
+    <clipPath id="pb-head-shade"><path clip-rule="evenodd" d="M0 0H600V640H0Z M166 150 a112 100 0 1 0 224 0 a112 100 0 1 0 -224 0 Z"/></clipPath>
+    <clipPath id="pb-ear-l"><path d="M212 128 C166 112 138 72 150 38 C198 42 240 66 258 100 Z"/></clipPath>
+    <clipPath id="pb-ear-r"><path d="M388 128 C434 112 462 72 450 38 C402 42 360 66 342 100 Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round">
+    <!-- the floor, and the shadow of one planted trotter -->
+    <path d="M70 606 C200 600 420 612 540 604" stroke-width="4"/>
+    <path d="M150 616 L360 617 M180 624 L330 625 M205 632 L300 632" stroke-width="2.2"/>
+    <g transform="rotate(-5 300 420)">
+      <!-- tail -->
+      <path d="M420 440 C470 436 488 392 460 380 C438 372 426 396 444 406 C462 414 482 400 486 380" stroke-width="7"/>
+      <!-- legs: one planted, one kicked across -->
+      <path d="M262 500 C258 540 268 566 262 590" stroke="#1C1A17" stroke-width="46" />
+    <path d="M262 500 C258 540 268 566 262 590" stroke="#F3E6D0" stroke-width="35" />
+      <path d="M239 586 L287 586 L289 606 L237 606 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M263 588 L263 605" stroke="#F3E6D0" stroke-width="3"/>
+      <path d="M340 496 L412 532 L338 566" stroke="#1C1A17" stroke-width="44" />
+    <path d="M340 496 L412 532 L338 566" stroke="#F3E6D0" stroke-width="33" />
+      <path d="M346 542 L324 546 L318 590 L340 588 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M322 568 L342 566" stroke="#F3E6D0" stroke-width="3"/>
+      <!-- arms: one on the hip, one thrown up -->
+      <path d="M196 318 C140 336 112 372 124 402 C134 424 160 428 182 420" stroke="#1C1A17" stroke-width="40" />
+    <path d="M196 318 C140 336 112 372 124 402 C134 424 160 428 182 420" stroke="#F3E6D0" stroke-width="29" />
+      <path d="M404 318 C452 306 486 270 492 214" stroke="#1C1A17" stroke-width="40" />
+    <path d="M404 318 C452 306 486 270 492 214" stroke="#F3E6D0" stroke-width="29" />
+      <path d="M470 214 L514 212 L512 190 L472 192 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M492 193 L492 212" stroke="#F3E6D0" stroke-width="3"/>
+      <!-- torso -->
+      <path d="M300 245 C392 245 432 322 427 402 C422 482 372 528 300 528 C228 528 178 482 173 402 C168 322 208 245 300 245 Z" fill="#F3E6D0" stroke-width="6"/>
+      <g clip-path="url(#pb-torso)">
+        <g clip-path="url(#pb-torso-shade)">
+      <path d="M160 251 Q300 285 440 251" stroke-width="2.6"/>
+      <path d="M160 259.9 Q300 293.9 440 259.9" stroke-width="1.8"/>
+      <path d="M160 268.2 Q300 302.2 440 268.2" stroke-width="2.1"/>
+      <path d="M160 277.1 Q300 311.1 440 277.1" stroke-width="1.9"/>
+      <path d="M160 285.3 Q300 319.3 440 285.3" stroke-width="2.2"/>
+      <path d="M160 294.3 Q300 328.3 440 294.3" stroke-width="2.2"/>
+      <path d="M160 302.9 Q300 336.9 440 302.9" stroke-width="1.8"/>
+      <path d="M160 313.5 Q300 347.5 440 313.5" stroke-width="2.1"/>
+      <path d="M160 322 Q300 356 440 322" stroke-width="2.4"/>
+      <path d="M160 330.7 Q300 364.7 440 330.7" stroke-width="1.8"/>
+      <path d="M160 340.7 Q300 374.7 440 340.7" stroke-width="2.3"/>
+      <path d="M160 349.4 Q300 383.4 440 349.4" stroke-width="2.3"/>
+      <path d="M160 359.1 Q300 393.1 440 359.1" stroke-width="2.1"/>
+      <path d="M160 367.6 Q300 401.6 440 367.6" stroke-width="2.1"/>
+      <path d="M160 376.2 Q300 410.2 440 376.2" stroke-width="2.3"/>
+      <path d="M160 384.6 Q300 418.6 440 384.6" stroke-width="1.8"/>
+      <path d="M160 393.9 Q300 427.9 440 393.9" stroke-width="2.4"/>
+      <path d="M160 403.2 Q300 437.2 440 403.2" stroke-width="2.2"/>
+      <path d="M160 412.3 Q300 446.3 440 412.3" stroke-width="1.9"/>
+      <path d="M160 420.2 Q300 454.2 440 420.2" stroke-width="2"/>
+      <path d="M160 430.8 Q300 464.8 440 430.8" stroke-width="1.9"/>
+      <path d="M160 438.1 Q300 472.1 440 438.1" stroke-width="1.8"/>
+      <path d="M160 446.9 Q300 480.9 440 446.9" stroke-width="2"/>
+      <path d="M160 457.2 Q300 491.2 440 457.2" stroke-width="2.5"/>
+      <path d="M160 465.6 Q300 499.6 440 465.6" stroke-width="2.1"/>
+      <path d="M160 474.5 Q300 508.5 440 474.5" stroke-width="2"/>
+      <path d="M160 484.7 Q300 518.7 440 484.7" stroke-width="2.2"/>
+      <path d="M160 492.4 Q300 526.4 440 492.4" stroke-width="1.9"/>
+      <path d="M160 502.7 Q300 536.7 440 502.7" stroke-width="2.4"/>
+      <path d="M160 511.8 Q300 545.8 440 511.8" stroke-width="2"/>
+      <path d="M160 520.1 Q300 554.1 440 520.1" stroke-width="2.6"/>
+      <path d="M160 529.2 Q300 563.2 440 529.2" stroke-width="2.6"/>
+      <path d="M160 537.2 Q300 571.2 440 537.2" stroke-width="2.6"/>
+        </g>
+        <g clip-path="url(#pb-torso-deep)">
+      <path d="M200 300 L110 540" stroke-width="1.5"/>
+      <path d="M210 300 L120 540" stroke-width="1.7"/>
+      <path d="M220 300 L130 540" stroke-width="1.5"/>
+      <path d="M230 300 L140 540" stroke-width="2"/>
+      <path d="M240 300 L150 540" stroke-width="1.9"/>
+      <path d="M250 300 L160 540" stroke-width="2.1"/>
+      <path d="M260 300 L170 540" stroke-width="2"/>
+      <path d="M270 300 L180 540" stroke-width="2.1"/>
+      <path d="M280 300 L190 540" stroke-width="1.8"/>
+      <path d="M290 300 L200 540" stroke-width="2.2"/>
+      <path d="M300 300 L210 540" stroke-width="2"/>
+      <path d="M310 300 L220 540" stroke-width="1.7"/>
+      <path d="M320 300 L230 540" stroke-width="2.1"/>
+      <path d="M330 300 L240 540" stroke-width="1.7"/>
+      <path d="M340 300 L250 540" stroke-width="1.6"/>
+      <path d="M350 300 L260 540" stroke-width="1.5"/>
+      <path d="M360 300 L270 540" stroke-width="1.8"/>
+      <path d="M370 300 L280 540" stroke-width="1.6"/>
+      <path d="M380 300 L290 540" stroke-width="2.1"/>
+      <path d="M390 300 L300 540" stroke-width="2.1"/>
+      <path d="M400 300 L310 540" stroke-width="1.6"/>
+      <path d="M410 300 L320 540" stroke-width="1.5"/>
+      <path d="M420 300 L330 540" stroke-width="1.8"/>
+      <path d="M430 300 L340 540" stroke-width="1.6"/>
+      <path d="M440 300 L350 540" stroke-width="1.8"/>
+      <path d="M450 300 L360 540" stroke-width="2"/>
+      <path d="M460 300 L370 540" stroke-width="1.6"/>
+      <path d="M470 300 L380 540" stroke-width="1.7"/>
+      <path d="M480 300 L390 540" stroke-width="2.1"/>
+      <path d="M490 300 L400 540" stroke-width="1.8"/>
+      <path d="M500 300 L410 540" stroke-width="1.7"/>
+      <path d="M510 300 L420 540" stroke-width="2.1"/>
+      <path d="M520 300 L430 540" stroke-width="2"/>
+        </g>
+      </g>
+      <path d="M296 432 q6 8 0 14" stroke-width="3"/>
+      <!-- the trotter on the hip, over the torso -->
+      <path d="M168 400 L196 412 L188 436 L160 424 Z" fill="#1C1A17" stroke-width="3"/>
+      <!-- neckerchief -->
+      <path d="M214 262 C260 292 340 292 386 262 L376 290 C340 310 260 310 224 290 Z" fill="#1C1A17" stroke-width="3"/>
+      <path d="M300 300 L276 352 L300 338 L322 356 Z" fill="#1C1A17" stroke-width="3"/>
+      <!-- ears -->
+      <path d="M212 128 C166 112 138 72 150 38 C198 42 240 66 258 100 Z" fill="#F3E6D0" stroke-width="6"/>
+      <path d="M388 128 C434 112 462 72 450 38 C402 42 360 66 342 100 Z" fill="#F3E6D0" stroke-width="6"/>
+      <g clip-path="url(#pb-ear-l)">
+      <path d="M150 30 L110 140" stroke-width="2.3"/>
+      <path d="M157 30 L117 140" stroke-width="2.2"/>
+      <path d="M164 30 L124 140" stroke-width="1.9"/>
+      <path d="M171 30 L131 140" stroke-width="2.2"/>
+      <path d="M178 30 L138 140" stroke-width="2.3"/>
+      <path d="M185 30 L145 140" stroke-width="2.1"/>
+      <path d="M192 30 L152 140" stroke-width="1.8"/>
+      <path d="M199 30 L159 140" stroke-width="1.8"/>
+      <path d="M206 30 L166 140" stroke-width="1.9"/>
+      <path d="M213 30 L173 140" stroke-width="2.2"/>
+      <path d="M220 30 L180 140" stroke-width="2"/>
+      <path d="M227 30 L187 140" stroke-width="2"/>
+      <path d="M234 30 L194 140" stroke-width="2.3"/>
+      <path d="M241 30 L201 140" stroke-width="1.7"/>
+      <path d="M248 30 L208 140" stroke-width="2.1"/>
+      <path d="M255 30 L215 140" stroke-width="1.9"/>
+      <path d="M262 30 L222 140" stroke-width="2"/>
+      <path d="M269 30 L229 140" stroke-width="2.3"/>
+      <path d="M276 30 L236 140" stroke-width="1.8"/>
+      <path d="M283 30 L243 140" stroke-width="2.4"/>
+      <path d="M290 30 L250 140" stroke-width="1.7"/>
+      <path d="M297 30 L257 140" stroke-width="2"/>
+      </g>
+      <g clip-path="url(#pb-ear-r)">
+      <path d="M380 30 L340 140" stroke-width="2"/>
+      <path d="M387 30 L347 140" stroke-width="1.8"/>
+      <path d="M394 30 L354 140" stroke-width="2"/>
+      <path d="M401 30 L361 140" stroke-width="2"/>
+      <path d="M408 30 L368 140" stroke-width="2"/>
+      <path d="M415 30 L375 140" stroke-width="2.2"/>
+      <path d="M422 30 L382 140" stroke-width="1.6"/>
+      <path d="M429 30 L389 140" stroke-width="1.9"/>
+      <path d="M436 30 L396 140" stroke-width="2.2"/>
+      <path d="M443 30 L403 140" stroke-width="1.7"/>
+      <path d="M450 30 L410 140" stroke-width="2.3"/>
+      <path d="M457 30 L417 140" stroke-width="1.8"/>
+      <path d="M464 30 L424 140" stroke-width="2.1"/>
+      <path d="M471 30 L431 140" stroke-width="1.7"/>
+      <path d="M478 30 L438 140" stroke-width="2"/>
+      <path d="M485 30 L445 140" stroke-width="1.9"/>
+      <path d="M492 30 L452 140" stroke-width="1.7"/>
+      <path d="M499 30 L459 140" stroke-width="2.2"/>
+      <path d="M506 30 L466 140" stroke-width="2"/>
+      <path d="M513 30 L473 140" stroke-width="2.2"/>
+      <path d="M520 30 L480 140" stroke-width="2"/>
+      </g>
+      <!-- head -->
+      <path d="M300 70 C372 70 420 118 420 176 C420 238 368 274 300 274 C232 274 180 238 180 176 C180 118 228 70 300 70 Z" fill="#F3E6D0" stroke-width="6"/>
+      <g clip-path="url(#pb-head)">
+        <g clip-path="url(#pb-head-shade)">
+      <path d="M170 80.1 Q300 106.1 430 80.1" stroke-width="2"/>
+      <path d="M170 87.5 Q300 113.5 430 87.5" stroke-width="2.3"/>
+      <path d="M170 95 Q300 121 430 95" stroke-width="2.3"/>
+      <path d="M170 104.9 Q300 130.9 430 104.9" stroke-width="2"/>
+      <path d="M170 112.7 Q300 138.7 430 112.7" stroke-width="2.1"/>
+      <path d="M170 120.3 Q300 146.3 430 120.3" stroke-width="1.8"/>
+      <path d="M170 127.6 Q300 153.6 430 127.6" stroke-width="1.9"/>
+      <path d="M170 135.5 Q300 161.5 430 135.5" stroke-width="2.4"/>
+      <path d="M170 143.6 Q300 169.6 430 143.6" stroke-width="1.9"/>
+      <path d="M170 151.8 Q300 177.8 430 151.8" stroke-width="2.3"/>
+      <path d="M170 159.9 Q300 185.9 430 159.9" stroke-width="2"/>
+      <path d="M170 167.4 Q300 193.4 430 167.4" stroke-width="1.8"/>
+      <path d="M170 175 Q300 201 430 175" stroke-width="1.8"/>
+      <path d="M170 183.4 Q300 209.4 430 183.4" stroke-width="2.3"/>
+      <path d="M170 192 Q300 218 430 192" stroke-width="1.7"/>
+      <path d="M170 199.9 Q300 225.9 430 199.9" stroke-width="1.7"/>
+      <path d="M170 208.2 Q300 234.2 430 208.2" stroke-width="2"/>
+      <path d="M170 216.9 Q300 242.9 430 216.9" stroke-width="1.8"/>
+      <path d="M170 224.8 Q300 250.8 430 224.8" stroke-width="1.8"/>
+      <path d="M170 233.2 Q300 259.2 430 233.2" stroke-width="2.1"/>
+      <path d="M170 238.9 Q300 264.9 430 238.9" stroke-width="2.2"/>
+      <path d="M170 247.5 Q300 273.5 430 247.5" stroke-width="1.9"/>
+      <path d="M170 255.2 Q300 281.2 430 255.2" stroke-width="2.3"/>
+      <path d="M170 263 Q300 289 430 263" stroke-width="2.2"/>
+      <path d="M170 271.7 Q300 297.7 430 271.7" stroke-width="2.1"/>
+      <path d="M170 279.5 Q300 305.5 430 279.5" stroke-width="1.7"/>
+        </g>
+      </g>
+      <!-- brows, eyes -->
+      <path d="M232 128 Q252 112 274 124 M326 124 Q348 112 368 128" stroke-width="4.5"/>
+      <circle cx="254" cy="150" r="9" fill="#1C1A17" stroke="none"/>
+      <circle cx="346" cy="150" r="9" fill="#1C1A17" stroke="none"/>
+      <circle cx="251" cy="147" r="2.6" fill="#F3E6D0" stroke="none"/>
+      <circle cx="343" cy="147" r="2.6" fill="#F3E6D0" stroke="none"/>
+      <!-- snout -->
+      <ellipse cx="300" cy="200" rx="50" ry="35" fill="#F3E6D0" stroke-width="5.5"/>
+      <ellipse cx="282" cy="200" rx="7.5" ry="12" fill="#1C1A17" stroke="none"/>
+      <ellipse cx="318" cy="200" rx="7.5" ry="12" fill="#1C1A17" stroke="none"/>
+      <path d="M262 182 Q300 166 338 182" stroke-width="2"/>
+      <!-- grin -->
+      <path d="M252 236 Q300 270 348 236" stroke-width="4.5"/>
+      <path d="M246 230 q4 6 10 8 M354 230 q-4 6 -10 8" stroke-width="3"/>
+    </g>
+    <!-- the step: a few ticks of movement -->
+    <path d="M462 548 l24 6 M458 528 l26 -6 M452 572 l20 16" stroke-width="3.5"/>
+    <path d="M540 170 l20 -12 M548 196 l24 0 M530 146 l12 -20" stroke-width="3.5"/>
+  </g>
+</svg>

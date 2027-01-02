@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" role="img" aria-label="Piggy, portrait A: a mechanical pig of pink enamel plate and chrome, seen from the front, head and shoulders">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. An original drawing by the Artist of Oh Really Media:
+       Portrait A, enamel and chrome, from the front.
+       A candidate portrait of Piggy for the Jiggy handbooks. Not approved: the cover animal is Stewart's pick. -->
+  <defs>
+    <clipPath id="ha-head"><path d="M300 92 C412 92 474 172 474 272 C474 382 402 452 300 452 C198 452 126 382 126 272 C126 172 188 92 300 92 Z"/></clipPath>
+    <clipPath id="ha-sh"><path d="M48 640 C56 548 140 506 232 494 L368 494 C460 506 544 548 552 640 Z"/></clipPath>
+    <clipPath id="ha-shade"><path clip-rule="evenodd" d="M0 0H600V640H0Z M98 240 a172 178 0 1 0 344 0 a172 178 0 1 0 -344 0 Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shoulders: two plates and a chest panel -->
+    <path d="M48 640 C56 548 140 506 232 494 L368 494 C460 506 544 548 552 640 Z" fill="#F2A7B8" stroke-width="8"/>
+    <g clip-path="url(#ha-sh)">
+      <path d="M60 560 C120 520 190 508 240 520 L200 640 L40 640 Z" fill="#FBD3DC" stroke="none" opacity="0.7"/>
+      <path d="M330 589.4 Q445 599.4 560 589.4" stroke="#1C1A17" stroke-width="2.4"/>
+      <path d="M330 599.7 Q445 609.7 560 599.7" stroke="#1C1A17" stroke-width="2.5"/>
+      <path d="M330 610.3 Q445 620.3 560 610.3" stroke="#1C1A17" stroke-width="2"/>
+      <path d="M330 618.8 Q445 628.8 560 618.8" stroke="#1C1A17" stroke-width="2.7"/>
+      <path d="M330 629.4 Q445 639.4 560 629.4" stroke="#1C1A17" stroke-width="2.1"/>
+      <path d="M330 641.2 Q445 651.2 560 641.2" stroke="#1C1A17" stroke-width="2.4"/>
+      <path d="M206 500 C196 550 196 600 204 640 M394 500 C404 550 404 600 396 640" stroke-width="5"/>
+    </g>
+    <circle cx="186" cy="528" r="4" fill="#1C1A17" stroke="none"/><circle cx="180" cy="572" r="4" fill="#1C1A17" stroke="none"/><circle cx="182" cy="616" r="4" fill="#1C1A17" stroke="none"/><circle cx="414" cy="528" r="4" fill="#1C1A17" stroke="none"/><circle cx="420" cy="572" r="4" fill="#1C1A17" stroke="none"/><circle cx="418" cy="616" r="4" fill="#1C1A17" stroke="none"/>
+    <rect x="252" y="540" width="96" height="62" rx="12" fill="#DDE2E6" stroke-width="6"/>
+    <path d="M268 556 H332 M268 571 H332 M268 586 H332" stroke-width="4"/>
+    <!-- neck: three chrome rings -->
+    <rect x="222" y="430" width="156" height="74" rx="16" fill="#A3ABB2" stroke-width="7"/>
+    <path d="M224 456 H376 M224 480 H376" stroke-width="5"/>
+    <path d="M240 440 V498" stroke="#DDE2E6" stroke-width="10" opacity="0.9"/>
+    <!-- ears: hinged plates -->
+    <path d="M176 156 C124 136 82 86 92 30 C154 40 216 72 246 112 Z" fill="#F2A7B8" stroke-width="8"/>
+    <path d="M424 156 C476 136 518 86 508 30 C446 40 384 72 354 112 Z" fill="#F2A7B8" stroke-width="8"/>
+    <path d="M172 130 C140 112 118 86 114 56 C154 66 194 86 216 110 Z" fill="#E58BA2" stroke-width="4"/>
+    <path d="M428 130 C460 112 482 86 486 56 C446 66 406 86 384 110 Z" fill="#E58BA2" stroke-width="4"/>
+    <!-- head -->
+    <path d="M300 92 C412 92 474 172 474 272 C474 382 402 452 300 452 C198 452 126 382 126 272 C126 172 188 92 300 92 Z" fill="#F2A7B8" stroke-width="8"/>
+    <g clip-path="url(#ha-head)">
+      <path d="M176 176 C206 128 262 106 310 106 C268 124 226 150 200 196 Z" fill="#FBD3DC" stroke="none"/>
+      <g clip-path="url(#ha-shade)">
+      <path d="M120 110.8 Q300 140.8 480 110.8" stroke="#1C1A17" stroke-width="2.4"/>
+      <path d="M120 121.3 Q300 151.3 480 121.3" stroke="#1C1A17" stroke-width="2.1"/>
+      <path d="M120 132.3 Q300 162.3 480 132.3" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 143.1 Q300 173.1 480 143.1" stroke="#1C1A17" stroke-width="2.6"/>
+      <path d="M120 154.4 Q300 184.4 480 154.4" stroke="#1C1A17" stroke-width="2"/>
+      <path d="M120 165.6 Q300 195.6 480 165.6" stroke="#1C1A17" stroke-width="2.5"/>
+      <path d="M120 175.5 Q300 205.5 480 175.5" stroke="#1C1A17" stroke-width="1.9"/>
+      <path d="M120 187.9 Q300 217.9 480 187.9" stroke="#1C1A17" stroke-width="2.4"/>
+      <path d="M120 198.5 Q300 228.5 480 198.5" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 209.5 Q300 239.5 480 209.5" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 219.7 Q300 249.7 480 219.7" stroke="#1C1A17" stroke-width="2.7"/>
+      <path d="M120 230.9 Q300 260.9 480 230.9" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 242.9 Q300 272.9 480 242.9" stroke="#1C1A17" stroke-width="2"/>
+      <path d="M120 252.1 Q300 282.1 480 252.1" stroke="#1C1A17" stroke-width="2.1"/>
+      <path d="M120 265.1 Q300 295.1 480 265.1" stroke="#1C1A17" stroke-width="2.3"/>
+      <path d="M120 275.3 Q300 305.3 480 275.3" stroke="#1C1A17" stroke-width="2.2"/>
+      <path d="M120 286 Q300 316 480 286" stroke="#1C1A17" stroke-width="2.3"/>
+      <path d="M120 296.6 Q300 326.6 480 296.6" stroke="#1C1A17" stroke-width="2.5"/>
+      <path d="M120 308.2 Q300 338.2 480 308.2" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 319.4 Q300 349.4 480 319.4" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 330.9 Q300 360.9 480 330.9" stroke="#1C1A17" stroke-width="2.9"/>
+      <path d="M120 341.4 Q300 371.4 480 341.4" stroke="#1C1A17" stroke-width="2.1"/>
+      <path d="M120 352.9 Q300 382.9 480 352.9" stroke="#1C1A17" stroke-width="2.8"/>
+      <path d="M120 364 Q300 394 480 364" stroke="#1C1A17" stroke-width="2.5"/>
+      <path d="M120 374.5 Q300 404.5 480 374.5" stroke="#1C1A17" stroke-width="2.1"/>
+      <path d="M120 385.8 Q300 415.8 480 385.8" stroke="#1C1A17" stroke-width="2.5"/>
+      <path d="M120 395.5 Q300 425.5 480 395.5" stroke="#1C1A17" stroke-width="2"/>
+      <path d="M120 407.8 Q300 437.8 480 407.8" stroke="#1C1A17" stroke-width="2.9"/>
+      <path d="M120 417 Q300 447 480 417" stroke="#1C1A17" stroke-width="2.7"/>
+      <path d="M120 428.8 Q300 458.8 480 428.8" stroke="#1C1A17" stroke-width="2.1"/>
+      <path d="M120 439.5 Q300 469.5 480 439.5" stroke="#1C1A17" stroke-width="2.7"/>
+      <path d="M120 451.9 Q300 481.9 480 451.9" stroke="#1C1A17" stroke-width="2"/>
+      </g>
+      <!-- plate seams -->
+      <path d="M300 94 V262" stroke-width="5"/>
+      <path d="M130 318 C196 330 238 380 250 450 M470 318 C404 330 362 380 350 450" stroke-width="5"/>
+    </g>
+    <circle cx="286" cy="116" r="4" fill="#1C1A17" stroke="none"/><circle cx="286" cy="150" r="4" fill="#1C1A17" stroke="none"/><circle cx="314" cy="116" r="4" fill="#1C1A17" stroke="none"/><circle cx="314" cy="150" r="4" fill="#1C1A17" stroke="none"/><circle cx="160" cy="340" r="4" fill="#1C1A17" stroke="none"/><circle cx="204" cy="366" r="4" fill="#1C1A17" stroke="none"/><circle cx="232" cy="410" r="4" fill="#1C1A17" stroke="none"/><circle cx="440" cy="340" r="4" fill="#1C1A17" stroke="none"/><circle cx="396" cy="366" r="4" fill="#1C1A17" stroke="none"/><circle cx="368" cy="410" r="4" fill="#1C1A17" stroke="none"/>
+    <circle cx="196" cy="150" r="9" fill="#DDE2E6" stroke-width="4"/><path d="M191.5 154.5 L200.5 145.5" stroke-width="3"/><circle cx="404" cy="150" r="9" fill="#DDE2E6" stroke-width="4"/><path d="M399.5 154.5 L408.5 145.5" stroke-width="3"/>
+    <!-- lids -->
+    <path d="M172 214 C186 170 262 170 278 214 Z" fill="#E58BA2" stroke-width="6"/>
+    <path d="M322 214 C338 170 414 170 428 214 Z" fill="#E58BA2" stroke-width="6"/>
+    <!-- eyes: two lenses -->
+    <circle cx="225" cy="240" r="46" fill="#DDE2E6" stroke-width="7"/><circle cx="225" cy="240" r="35" fill="#5E656C" stroke-width="4"/><circle cx="225" cy="240" r="27.6" fill="#1C1A17" stroke="none"/><circle cx="225" cy="240" r="16.6" stroke="#F5C94C" stroke-width="6"/><circle cx="225" cy="240" r="5.5" fill="#F5C94C" stroke="none"/><circle cx="213" cy="227.1" r="5.1" fill="#F3E6D0" stroke="none"/><circle cx="225" cy="199.5" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="265.5" cy="240" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="225" cy="280.5" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="184.5" cy="240" r="2.6" fill="#1C1A17" stroke="none"/>
+    <circle cx="375" cy="240" r="46" fill="#DDE2E6" stroke-width="7"/><circle cx="375" cy="240" r="35" fill="#5E656C" stroke-width="4"/><circle cx="375" cy="240" r="27.6" fill="#1C1A17" stroke="none"/><circle cx="375" cy="240" r="16.6" stroke="#F5C94C" stroke-width="6"/><circle cx="375" cy="240" r="5.5" fill="#F5C94C" stroke="none"/><circle cx="363" cy="227.1" r="5.1" fill="#F3E6D0" stroke="none"/><circle cx="375" cy="199.5" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="415.5" cy="240" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="375" cy="280.5" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="334.5" cy="240" r="2.6" fill="#1C1A17" stroke="none"/>
+    <!-- snout: a chrome rim round an enamel plate -->
+    <ellipse cx="300" cy="350" rx="82" ry="58" fill="#DDE2E6" stroke-width="8"/>
+    <ellipse cx="300" cy="350" rx="66" ry="44" fill="#E58BA2" stroke-width="5"/>
+    <ellipse cx="274" cy="350" rx="11" ry="18" fill="#1C1A17" stroke="none"/>
+    <ellipse cx="326" cy="350" rx="11" ry="18" fill="#1C1A17" stroke="none"/>
+    <circle cx="226" cy="350" r="3.4" fill="#1C1A17" stroke="none"/><circle cx="374" cy="350" r="3.4" fill="#1C1A17" stroke="none"/><circle cx="300" cy="299" r="3.4" fill="#1C1A17" stroke="none"/><circle cx="300" cy="401" r="3.4" fill="#1C1A17" stroke="none"/>
+    <path d="M236 322 C258 304 290 298 316 300" stroke="#FFFFFF" stroke-width="5" opacity="0.8"/>
+    <!-- mouth: a seam, bolted at the corners -->
+    <path d="M238 418 Q300 446 362 418" stroke-width="6"/>
+    <circle cx="232" cy="414" r="7" fill="#DDE2E6" stroke-width="4"/><path d="M228.5 417.5 L235.5 410.5" stroke-width="3"/><circle cx="368" cy="414" r="7" fill="#DDE2E6" stroke-width="4"/><path d="M364.5 417.5 L371.5 410.5" stroke-width="3"/>
+  </g>
+</svg>

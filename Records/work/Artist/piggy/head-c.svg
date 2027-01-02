@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" width="600" height="640" role="img" aria-label="Piggy, portrait C: a mechanical pig of faceted black plate with a pink enamel snout and raspberry lamp eyes, seen from the front, head and shoulders">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. An original drawing by the Artist of Oh Really Media:
+       Portrait C, faceted black plate with enamel and lamps, from the front.
+       A candidate portrait of Piggy for the Jiggy handbooks. Not approved: the cover animal is Stewart's pick. -->
+  <defs>
+    <clipPath id="hc-head"><path d="M214 98 L386 98 L466 186 L478 322 L408 434 L192 434 L122 322 L134 186 Z"/></clipPath>
+    <clipPath id="hc-sh"><path d="M52 640 L84 548 L226 500 L374 500 L516 548 L548 640 Z"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round">
+    <!-- shoulders -->
+    <path d="M52 640 L84 548 L226 500 L374 500 L516 548 L548 640 Z" fill="#1C1A17" stroke-width="10"/>
+    <g clip-path="url(#hc-sh)" stroke="#F3E6D0">
+      <path d="M226 504 L196 640 M374 504 L404 640" stroke-width="4"/>
+      <path d="M96 560 L200 524 M88 580 L196 543 M80 600 L192 562" stroke-width="3" opacity="0.8"/>
+      <path d="M84 548 L226 500" stroke="#C73E6E" stroke-width="10"/>
+      <path d="M516 548 L374 500" stroke="#C73E6E" stroke-width="10"/>
+    </g>
+    <circle cx="176" cy="560" r="5" fill="#F3E6D0" stroke="none"/><circle cx="166" cy="604" r="5" fill="#F3E6D0" stroke="none"/><circle cx="424" cy="560" r="5" fill="#F3E6D0" stroke="none"/><circle cx="434" cy="604" r="5" fill="#F3E6D0" stroke="none"/>
+    <rect x="258" y="548" width="84" height="56" rx="8" fill="#F2A7B8" stroke="#F3E6D0" stroke-width="4"/>
+    <path d="M274 562 V590 M288 562 V590 M302 562 V590 M316 562 V590 M330 562 V590" stroke-width="5"/>
+    <!-- neck: a ribbed core between two pistons -->
+    <rect x="252" y="424" width="96" height="84" rx="10" fill="#5E656C" stroke-width="7"/>
+    <path d="M254 446 H346 M254 466 H346 M254 486 H346" stroke-width="5"/>
+    <rect x="212" y="420" width="30" height="92" rx="10" fill="#DDE2E6" stroke-width="6"/>
+    <rect x="358" y="420" width="30" height="92" rx="10" fill="#DDE2E6" stroke-width="6"/>
+    <!-- ears: cut plate -->
+    <path d="M180 150 L96 30 L236 84 Z" fill="#1C1A17" stroke-width="10"/>
+    <path d="M420 150 L504 30 L364 84 Z" fill="#1C1A17" stroke-width="10"/>
+    <path d="M176 122 L124 52 L212 86 Z" fill="#F2A7B8" stroke="none"/>
+    <path d="M424 122 L476 52 L388 86 Z" fill="#F2A7B8" stroke="none"/>
+    <!-- head: eight flat plates -->
+    <path d="M214 98 L386 98 L466 186 L478 322 L408 434 L192 434 L122 322 L134 186 Z" fill="#1C1A17" stroke-width="10"/>
+    <g clip-path="url(#hc-head)" stroke="#F3E6D0">
+      <!-- sheen, cut in white line as an engraver cuts light into black -->
+      <path d="M150 111.1 Q220 105.1 290 111.1" stroke="#F3E6D0" stroke-width="2.4"/>
+      <path d="M150 121.4 Q220 115.4 290 121.4" stroke="#F3E6D0" stroke-width="2.6"/>
+      <path d="M150 129.5 Q220 123.5 290 129.5" stroke="#F3E6D0" stroke-width="2"/>
+      <path d="M150 139.6 Q220 133.6 290 139.6" stroke="#F3E6D0" stroke-width="2.3"/>
+      <path d="M150 147.5 Q220 141.5 290 147.5" stroke="#F3E6D0" stroke-width="2.4"/>
+      <path d="M150 156.8 Q220 150.8 290 156.8" stroke="#F3E6D0" stroke-width="2.4"/>
+      <path d="M150 165.1 Q220 159.1 290 165.1" stroke="#F3E6D0" stroke-width="2"/>
+      <path d="M150 176 Q220 170 290 176" stroke="#F3E6D0" stroke-width="2.1"/>
+      <path d="M150 183.4 Q220 177.4 290 183.4" stroke="#F3E6D0" stroke-width="2.5"/>
+      <path d="M300 100 V196 M134 186 L214 214 M466 186 L386 214 M122 322 L206 330 M478 322 L394 330" stroke-width="3.5" opacity="0.9"/>
+    </g>
+    <circle cx="286" cy="122" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="314" cy="122" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="286" cy="160" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="314" cy="160" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="160" cy="214" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="440" cy="214" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="150" cy="316" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="450" cy="316" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="214" cy="410" r="4.5" fill="#F3E6D0" stroke="none"/><circle cx="386" cy="410" r="4.5" fill="#F3E6D0" stroke="none"/>
+    <!-- brow plates: level, unimpressed -->
+    <path d="M160 200 L288 214 L288 236 L160 226 Z" fill="#C73E6E" stroke-width="6"/>
+    <path d="M440 200 L312 214 L312 236 L440 226 Z" fill="#C73E6E" stroke-width="6"/>
+    <!-- eyes: lamps behind glass -->
+    <circle cx="226" cy="262" r="44" fill="#DDE2E6" stroke-width="7"/><circle cx="226" cy="262" r="33.4" fill="#5E656C" stroke-width="4"/><circle cx="226" cy="262" r="26.4" fill="#1C1A17" stroke="none"/><circle cx="226" cy="262" r="15.8" stroke="#C73E6E" stroke-width="5.7"/><circle cx="226" cy="262" r="5.3" fill="#C73E6E" stroke="none"/><circle cx="214.6" cy="249.7" r="4.8" fill="#F3E6D0" stroke="none"/><circle cx="226" cy="223.3" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="264.7" cy="262" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="226" cy="300.7" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="187.3" cy="262" r="2.6" fill="#1C1A17" stroke="none"/>
+    <circle cx="374" cy="262" r="44" fill="#DDE2E6" stroke-width="7"/><circle cx="374" cy="262" r="33.4" fill="#5E656C" stroke-width="4"/><circle cx="374" cy="262" r="26.4" fill="#1C1A17" stroke="none"/><circle cx="374" cy="262" r="15.8" stroke="#C73E6E" stroke-width="5.7"/><circle cx="374" cy="262" r="5.3" fill="#C73E6E" stroke="none"/><circle cx="362.6" cy="249.7" r="4.8" fill="#F3E6D0" stroke="none"/><circle cx="374" cy="223.3" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="412.7" cy="262" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="374" cy="300.7" r="2.6" fill="#1C1A17" stroke="none"/><circle cx="335.3" cy="262" r="2.6" fill="#1C1A17" stroke="none"/>
+    <path d="M176 240 L288 250 L288 232 L176 222 Z M424 240 L312 250 L312 232 L424 222 Z" fill="#1C1A17" stroke="none"/>
+    <!-- snout: an enamel block, bolted on -->
+    <rect x="222" y="300" width="156" height="96" rx="40" fill="#F2A7B8" stroke-width="8"/>
+    <path d="M246 322 C268 310 300 308 330 312" stroke="#FBD3DC" stroke-width="7"/>
+    <ellipse cx="274" cy="350" rx="12" ry="19" fill="#1C1A17" stroke="none"/>
+    <ellipse cx="326" cy="350" rx="12" ry="19" fill="#1C1A17" stroke="none"/>
+    <circle cx="238" cy="348" r="3.6" fill="#1C1A17" stroke="none"/><circle cx="362" cy="348" r="3.6" fill="#1C1A17" stroke="none"/>
+    <!-- mouth: a speaker grille -->
+    <g stroke="#F3E6D0" stroke-width="5">
+      <path d="M252 408 V424 M268 408 V426 M284 408 V427 M300 408 V428 M316 408 V427 M332 408 V426 M348 408 V424"/>
+    </g>
+  </g>
+</svg>

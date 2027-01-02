@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" role="img" aria-label="Pig C, the clockwork pig: a black-and-white side view of a wind-up pig made of riveted plate, with a key in its back and a gear behind a round window">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. An original drawing by the Artist of Oh Really Media;
+       a candidate for Piggy, the pig of the Jiggy handbooks. Not approved: the cover animal is Stewart's pick. -->
+  <defs>
+    <clipPath id="pc-body"><rect x="232" y="168" width="490" height="240" rx="112"/></clipPath>
+    <clipPath id="pc-head"><path d="M700 182 C770 178 826 212 852 254 L852 346 C826 378 770 398 700 398 Z"/></clipPath>
+    <clipPath id="pc-shade"><path clip-rule="evenodd" d="M0 0H1000V560H0Z M140 218 a330 132 0 1 0 660 0 a330 132 0 1 0 -660 0 Z"/></clipPath>
+    <clipPath id="pc-deep"><path clip-rule="evenodd" d="M0 0H1000V560H0Z M110 200 a360 182 0 1 0 720 0 a360 182 0 1 0 -720 0 Z"/></clipPath>
+    <clipPath id="pc-head-shade"><path clip-rule="evenodd" d="M0 0H1000V560H0Z M660 250 a110 92 0 1 0 220 0 a110 92 0 1 0 -220 0 Z"/></clipPath>
+    <clipPath id="pc-window"><circle cx="476" cy="288" r="58"/></clipPath>
+    <clipPath id="pc-far"><path d="M372 396 H410 V470 H372 Z M540 396 H578 V470 H540 Z"/></clipPath>
+    <clipPath id="pc-snout"><rect x="848" y="260" width="52" height="80" rx="10"/></clipPath>
+  </defs>
+  <g fill="none" stroke="#1C1A17" stroke-linecap="round" stroke-linejoin="round">
+    <!-- ground -->
+    <path d="M80 484 C280 477 690 493 940 482" stroke-width="4"/>
+    <path d="M160.5 493 L876.3 494" stroke-width="2.4"/>
+    <path d="M184.5 500 L812.3 501" stroke-width="2.1"/>
+    <path d="M217 507 L791.4 508" stroke-width="1.8"/>
+    <path d="M236.9 514 L763.2 515" stroke-width="1.5"/>
+    <path d="M259.8 521 L739.7 522" stroke-width="1.2"/>
+    <!-- far legs, in shadow -->
+    <path d="M372 396 H410 V470 H372 Z M540 396 H578 V470 H540 Z" fill="#F3E6D0" stroke-width="5"/>
+    <g clip-path="url(#pc-far)">
+      <path d="M365 396.4 Q475 396.4 585 396.4" stroke-width="2.5"/>
+      <path d="M365 400.5 Q475 400.5 585 400.5" stroke-width="2.3"/>
+      <path d="M365 406.6 Q475 406.6 585 406.6" stroke-width="2.3"/>
+      <path d="M365 412.1 Q475 412.1 585 412.1" stroke-width="2.9"/>
+      <path d="M365 416.8 Q475 416.8 585 416.8" stroke-width="2"/>
+      <path d="M365 420 Q475 420 585 420" stroke-width="2.2"/>
+      <path d="M365 425.7 Q475 425.7 585 425.7" stroke-width="2.6"/>
+      <path d="M365 431.8 Q475 431.8 585 431.8" stroke-width="2.5"/>
+      <path d="M365 436.3 Q475 436.3 585 436.3" stroke-width="2.5"/>
+      <path d="M365 439.9 Q475 439.9 585 439.9" stroke-width="2.4"/>
+      <path d="M365 445.3 Q475 445.3 585 445.3" stroke-width="2.3"/>
+      <path d="M365 449.8 Q475 449.8 585 449.8" stroke-width="2.5"/>
+      <path d="M365 457 Q475 457 585 457" stroke-width="2"/>
+      <path d="M365 461.2 Q475 461.2 585 461.2" stroke-width="1.9"/>
+      <path d="M365 465.6 Q475 465.6 585 465.6" stroke-width="2.1"/>
+      <path d="M365 471.9 Q475 471.9 585 471.9" stroke-width="2.6"/>
+    </g>
+    <path d="M364 468 H418 L422 484 H360 Z M532 468 H586 L590 484 H528 Z" fill="#1C1A17" stroke-width="3"/>
+    <!-- tail: one curl of flat strip -->
+    <path d="M236 270 C190 268 168 228 192 208 C214 192 236 216 218 232" stroke-width="13"/>
+    <path d="M236 270 C190 268 168 228 192 208 C214 192 236 216 218 232" stroke="#F3E6D0" stroke-width="4"/>
+    <!-- the key -->
+    <path d="M470 172 V112 H486 V172" fill="#F3E6D0" stroke-width="5"/>
+    <path d="M478 112 C440 128 412 112 416 88 C420 64 456 62 478 92 C500 62 536 64 540 88 C544 112 516 128 478 112 Z" fill="#F3E6D0" stroke-width="6"/>
+    <ellipse cx="446" cy="92" rx="13" ry="10" fill="#1C1A17" stroke="none"/>
+    <ellipse cx="510" cy="92" rx="13" ry="10" fill="#1C1A17" stroke="none"/>
+    <path d="M456 172 H500 V160 H456 Z" fill="#1C1A17" stroke-width="3"/>
+    <!-- near legs: pipe, knee, block hoof -->
+    <path d="M290 392 H334 V470 H290 Z M618 392 H662 V470 H618 Z" fill="#F3E6D0" stroke-width="5.5"/>
+    <path d="M326 440 V464 M654 440 V464" stroke-width="2"/>
+    <path d="M280 466 H344 L350 484 H274 Z M608 466 H672 L678 484 H602 Z" fill="#1C1A17" stroke-width="3"/>
+    <!-- ear: a riveted plate (behind the head) -->
+    <!-- head -->
+    <path d="M700 182 C770 178 826 212 852 254 L852 346 C826 378 770 398 700 398 Z" fill="#F3E6D0" stroke-width="6"/>
+    <g clip-path="url(#pc-head)">
+      <g clip-path="url(#pc-head-shade)">
+      <path d="M690 301 Q775 301 860 301" stroke-width="1.8"/>
+      <path d="M690 307.5 Q775 307.5 860 307.5" stroke-width="2.2"/>
+      <path d="M690 314 Q775 314 860 314" stroke-width="2.3"/>
+      <path d="M690 321.3 Q775 321.3 860 321.3" stroke-width="1.8"/>
+      <path d="M690 328.5 Q775 328.5 860 328.5" stroke-width="2"/>
+      <path d="M690 334.3 Q775 334.3 860 334.3" stroke-width="2.1"/>
+      <path d="M690 340.9 Q775 340.9 860 340.9" stroke-width="2"/>
+      <path d="M690 349.1 Q775 349.1 860 349.1" stroke-width="1.6"/>
+      <path d="M690 356.4 Q775 356.4 860 356.4" stroke-width="1.7"/>
+      <path d="M690 363.4 Q775 363.4 860 363.4" stroke-width="1.9"/>
+      <path d="M690 368.9 Q775 368.9 860 368.9" stroke-width="2.4"/>
+      <path d="M690 376 Q775 376 860 376" stroke-width="1.7"/>
+      <path d="M690 384 Q775 384 860 384" stroke-width="1.8"/>
+      <path d="M690 391.1 Q775 391.1 860 391.1" stroke-width="2"/>
+      <path d="M690 398.2 Q775 398.2 860 398.2" stroke-width="2"/>
+      </g>
+    </g>
+    <!-- ear: a bent plate on a hinge, tipped forward -->
+    <path d="M700 214 C684 160 700 112 740 92 C770 120 780 168 762 214 C744 226 718 226 700 214 Z" fill="#F3E6D0" stroke-width="6"/>
+    <path d="M716 206 C706 168 716 134 740 114 M730 210 C724 178 730 150 746 132 M744 210 C742 186 746 166 754 152" stroke-width="2"/>
+    <circle cx="730" cy="222" r="7" fill="#F3E6D0" stroke-width="4"/>
+    <circle cx="730" cy="222" r="2.2" fill="#1C1A17" stroke="none"/>
+    <!-- jaw seam and hinge -->
+    <path d="M770 366 L852 334" stroke-width="4"/>
+    <circle cx="770" cy="366" r="9" fill="#F3E6D0" stroke-width="4"/>
+    <circle cx="770" cy="366" r="2.5" fill="#1C1A17" stroke="none"/>
+    <!-- snout: a short cylinder and its end plate -->
+    <rect x="848" y="260" width="52" height="80" rx="10" fill="#F3E6D0" stroke-width="5.5"/>
+    <g clip-path="url(#pc-snout)">
+      <path d="M846 317.5 Q874 317.5 902 317.5" stroke-width="1.8"/>
+      <path d="M846 324.5 Q874 324.5 902 324.5" stroke-width="1.9"/>
+      <path d="M846 330 Q874 330 902 330" stroke-width="2.3"/>
+      <path d="M846 334.8 Q874 334.8 902 334.8" stroke-width="1.8"/>
+      <path d="M846 342.2 Q874 342.2 902 342.2" stroke-width="1.6"/>
+    </g>
+    <ellipse cx="900" cy="300" rx="13" ry="40" fill="#F3E6D0" stroke-width="5.5"/>
+    <ellipse cx="900" cy="286" rx="4" ry="8" fill="#1C1A17" stroke="none"/>
+    <ellipse cx="900" cy="314" rx="4" ry="8" fill="#1C1A17" stroke="none"/>
+    <!-- eye: a lens in a bolted ring -->
+    <circle cx="792" cy="258" r="27" fill="#F3E6D0" stroke-width="5.5"/>
+    <circle cx="792" cy="258" r="17" stroke-width="3"/>
+    <circle cx="795" cy="260" r="8" fill="#1C1A17" stroke="none"/>
+    <circle cx="792" cy="256" r="2.4" fill="#F3E6D0" stroke="none"/>
+    <g fill="#1C1A17" stroke="none"><circle cx="792" cy="236" r="2.2"/><circle cx="814" cy="258" r="2.2"/><circle cx="792" cy="280" r="2.2"/><circle cx="770" cy="258" r="2.2"/></g>
+    <path d="M768 226 L824 218" stroke-width="5"/>
+    <!-- body: a riveted drum -->
+    <rect x="232" y="168" width="490" height="240" rx="112" fill="#F3E6D0" stroke-width="6"/>
+    <g clip-path="url(#pc-body)">
+      <g clip-path="url(#pc-shade)">
+      <path d="M225 176.6 Q477.5 176.6 730 176.6" stroke-width="2.1"/>
+      <path d="M225 183.6 Q477.5 183.6 730 183.6" stroke-width="1.9"/>
+      <path d="M225 193.1 Q477.5 193.1 730 193.1" stroke-width="1.8"/>
+      <path d="M225 200.8 Q477.5 200.8 730 200.8" stroke-width="2.4"/>
+      <path d="M225 209 Q477.5 209 730 209" stroke-width="2.4"/>
+      <path d="M225 215.6 Q477.5 215.6 730 215.6" stroke-width="2.2"/>
+      <path d="M225 225 Q477.5 225 730 225" stroke-width="1.8"/>
+      <path d="M225 232.8 Q477.5 232.8 730 232.8" stroke-width="2.4"/>
+      <path d="M225 239.3 Q477.5 239.3 730 239.3" stroke-width="2.6"/>
+      <path d="M225 247.5 Q477.5 247.5 730 247.5" stroke-width="1.8"/>
+      <path d="M225 255.4 Q477.5 255.4 730 255.4" stroke-width="2.2"/>
+      <path d="M225 262.9 Q477.5 262.9 730 262.9" stroke-width="2.3"/>
+      <path d="M225 271.9 Q477.5 271.9 730 271.9" stroke-width="2.1"/>
+      <path d="M225 280.6 Q477.5 280.6 730 280.6" stroke-width="2.3"/>
+      <path d="M225 289.1 Q477.5 289.1 730 289.1" stroke-width="2.5"/>
+      <path d="M225 296.9 Q477.5 296.9 730 296.9" stroke-width="2.6"/>
+      <path d="M225 304.8 Q477.5 304.8 730 304.8" stroke-width="2.2"/>
+      <path d="M225 311 Q477.5 311 730 311" stroke-width="2.2"/>
+      <path d="M225 320.3 Q477.5 320.3 730 320.3" stroke-width="2.6"/>
+      <path d="M225 328.4 Q477.5 328.4 730 328.4" stroke-width="2.3"/>
+      <path d="M225 335 Q477.5 335 730 335" stroke-width="2.3"/>
+      <path d="M225 342.9 Q477.5 342.9 730 342.9" stroke-width="1.9"/>
+      <path d="M225 350.9 Q477.5 350.9 730 350.9" stroke-width="2.4"/>
+      <path d="M225 361.1 Q477.5 361.1 730 361.1" stroke-width="2.3"/>
+      <path d="M225 367 Q477.5 367 730 367" stroke-width="2.4"/>
+      <path d="M225 375.2 Q477.5 375.2 730 375.2" stroke-width="2.4"/>
+      <path d="M225 384.4 Q477.5 384.4 730 384.4" stroke-width="2.6"/>
+      <path d="M225 391.2 Q477.5 391.2 730 391.2" stroke-width="2"/>
+      <path d="M225 399.6 Q477.5 399.6 730 399.6" stroke-width="1.8"/>
+      <path d="M225 409.1 Q477.5 409.1 730 409.1" stroke-width="2.3"/>
+      </g>
+      <g clip-path="url(#pc-deep)">
+      <path d="M220 300 L150 412" stroke-width="1.5"/>
+      <path d="M230 300 L160 412" stroke-width="1.8"/>
+      <path d="M240 300 L170 412" stroke-width="1.5"/>
+      <path d="M250 300 L180 412" stroke-width="2.1"/>
+      <path d="M260 300 L190 412" stroke-width="1.7"/>
+      <path d="M270 300 L200 412" stroke-width="1.4"/>
+      <path d="M280 300 L210 412" stroke-width="2"/>
+      <path d="M290 300 L220 412" stroke-width="1.7"/>
+      <path d="M300 300 L230 412" stroke-width="1.9"/>
+      <path d="M310 300 L240 412" stroke-width="2"/>
+      <path d="M320 300 L250 412" stroke-width="1.5"/>
+      <path d="M330 300 L260 412" stroke-width="1.8"/>
+      <path d="M340 300 L270 412" stroke-width="2.1"/>
+      <path d="M350 300 L280 412" stroke-width="1.6"/>
+      <path d="M360 300 L290 412" stroke-width="1.6"/>
+      <path d="M370 300 L300 412" stroke-width="1.9"/>
+      <path d="M380 300 L310 412" stroke-width="1.5"/>
+      <path d="M390 300 L320 412" stroke-width="2"/>
+      <path d="M400 300 L330 412" stroke-width="2"/>
+      <path d="M410 300 L340 412" stroke-width="2.1"/>
+      <path d="M420 300 L350 412" stroke-width="2"/>
+      <path d="M430 300 L360 412" stroke-width="1.9"/>
+      <path d="M440 300 L370 412" stroke-width="1.8"/>
+      <path d="M450 300 L380 412" stroke-width="1.8"/>
+      <path d="M460 300 L390 412" stroke-width="1.9"/>
+      <path d="M470 300 L400 412" stroke-width="2.1"/>
+      <path d="M480 300 L410 412" stroke-width="1.5"/>
+      <path d="M490 300 L420 412" stroke-width="1.8"/>
+      <path d="M500 300 L430 412" stroke-width="1.8"/>
+      <path d="M510 300 L440 412" stroke-width="1.6"/>
+      <path d="M520 300 L450 412" stroke-width="1.6"/>
+      <path d="M530 300 L460 412" stroke-width="2"/>
+      <path d="M540 300 L470 412" stroke-width="1.9"/>
+      <path d="M550 300 L480 412" stroke-width="1.9"/>
+      <path d="M560 300 L490 412" stroke-width="1.6"/>
+      <path d="M570 300 L500 412" stroke-width="1.8"/>
+      <path d="M580 300 L510 412" stroke-width="1.6"/>
+      <path d="M590 300 L520 412" stroke-width="1.5"/>
+      <path d="M600 300 L530 412" stroke-width="1.5"/>
+      <path d="M610 300 L540 412" stroke-width="1.9"/>
+      <path d="M620 300 L550 412" stroke-width="2.1"/>
+      <path d="M630 300 L560 412" stroke-width="1.9"/>
+      <path d="M640 300 L570 412" stroke-width="2"/>
+      <path d="M650 300 L580 412" stroke-width="1.5"/>
+      <path d="M660 300 L590 412" stroke-width="1.8"/>
+      <path d="M670 300 L600 412" stroke-width="1.5"/>
+      <path d="M680 300 L610 412" stroke-width="1.8"/>
+      <path d="M690 300 L620 412" stroke-width="1.6"/>
+      <path d="M700 300 L630 412" stroke-width="1.6"/>
+      <path d="M710 300 L640 412" stroke-width="2.1"/>
+      <path d="M720 300 L650 412" stroke-width="1.8"/>
+      <path d="M730 300 L660 412" stroke-width="1.6"/>
+      <path d="M740 300 L670 412" stroke-width="1.8"/>
+      <path d="M750 300 L680 412" stroke-width="1.6"/>
+      <path d="M760 300 L690 412" stroke-width="2"/>
+      <path d="M770 300 L700 412" stroke-width="1.7"/>
+      <path d="M780 300 L710 412" stroke-width="2"/>
+      <path d="M790 300 L720 412" stroke-width="1.9"/>
+      <path d="M800 300 L730 412" stroke-width="1.9"/>
+      </g>
+      <path d="M372 170 Q400 288 372 406 M580 170 Q608 288 580 406" stroke-width="3.5"/>
+      <!-- collar plate where the head bolts on -->
+      <path d="M676 176 Q700 288 676 400" stroke-width="3.5"/>
+    </g>
+    <g fill="#1C1A17" stroke="none"><circle cx="372" cy="186" r="3.2"/><circle cx="377.4" cy="211.5" r="3.2"/><circle cx="381.9" cy="237" r="3.2"/><circle cx="384.9" cy="262.5" r="3.2"/><circle cx="386" cy="288" r="3.2"/><circle cx="384.9" cy="313.5" r="3.2"/><circle cx="381.9" cy="339" r="3.2"/><circle cx="377.4" cy="364.5" r="3.2"/><circle cx="372" cy="390" r="3.2"/><circle cx="580" cy="186" r="3.2"/><circle cx="585.4" cy="211.5" r="3.2"/><circle cx="589.9" cy="237" r="3.2"/><circle cx="592.9" cy="262.5" r="3.2"/><circle cx="594" cy="288" r="3.2"/><circle cx="592.9" cy="313.5" r="3.2"/><circle cx="589.9" cy="339" r="3.2"/><circle cx="585.4" cy="364.5" r="3.2"/><circle cx="580" cy="390" r="3.2"/><circle cx="694" cy="214" r="3.2"/><circle cx="702" cy="250" r="3.2"/><circle cx="705" cy="288" r="3.2"/><circle cx="702" cy="326" r="3.2"/><circle cx="694" cy="362" r="3.2"/></g>
+    <!-- the works, behind a round window -->
+    <circle cx="476" cy="288" r="66" fill="#F3E6D0" stroke-width="7"/>
+    <circle cx="476" cy="288" r="58" fill="#1C1A17" stroke-width="2"/>
+    <g clip-path="url(#pc-window)">
+      <path d="M498 296 L508.5 302.4 L507 308.7 L494.7 309.6 L492.3 313.6 L497 325 L492.1 329.2 L481.6 322.7 L477.3 324.5 L474.4 336.5 L468 337 L463.3 325.6 L458.7 324.5 L449.4 332.5 L443.9 329.2 L446.8 317.2 L443.7 313.6 L431.5 314.6 L429 308.7 L438.4 300.7 L438 296 L427.5 289.6 L429 283.3 L441.3 282.4 L443.7 278.4 L439 267 L443.9 262.8 L454.4 269.3 L458.7 267.5 L461.6 255.5 L468 255 L472.7 266.4 L477.3 267.5 L486.6 259.5 L492.1 262.8 L489.2 274.8 L492.3 278.4 L504.5 277.4 L507 283.3 L497.6 291.3 Z" fill="#F3E6D0" stroke="none"/>
+      <circle cx="468" cy="296" r="11" fill="#1C1A17" stroke="none"/>
+      <path d="M468 266 V326 M438 296 H498" stroke-width="3"/>
+      <path d="M533 248 L540.5 252.7 L538.9 257.1 L530.2 256.1 L528.1 258.2 L529.1 266.9 L524.7 268.5 L520 261 L517.1 260.7 L510.9 266.9 L506.9 264.4 L509.8 256.1 L508.3 253.6 L499.5 252.7 L499 248 L507.3 245.1 L508.3 242.4 L503.6 234.9 L506.9 231.6 L514.4 236.3 L517.1 235.3 L520 227 L524.7 227.5 L525.6 236.3 L528.1 237.8 L536.4 234.9 L538.9 238.9 L532.7 245.1 Z" fill="#F3E6D0" stroke="none"/>
+      <circle cx="520" cy="248" r="5" fill="#1C1A17" stroke="none"/>
+      <path d="M428 262 Q442 240 464 234" stroke="#F3E6D0" stroke-width="3"/>
+    </g>
+    <g fill="#1C1A17" stroke="none"><circle cx="538" cy="288" r="2.4"/><circle cx="519.8" cy="331.8" r="2.4"/><circle cx="476" cy="350" r="2.4"/><circle cx="432.2" cy="331.8" r="2.4"/><circle cx="414" cy="288" r="2.4"/><circle cx="432.2" cy="244.2" r="2.4"/><circle cx="476" cy="226" r="2.4"/><circle cx="519.8" cy="244.2" r="2.4"/></g>
+    <!-- knees -->
+    <circle cx="312" cy="420" r="15" fill="#F3E6D0" stroke-width="5"/>
+    <circle cx="640" cy="420" r="15" fill="#F3E6D0" stroke-width="5"/>
+    <circle cx="312" cy="420" r="3" fill="#1C1A17" stroke="none"/>
+    <circle cx="640" cy="420" r="3" fill="#1C1A17" stroke="none"/>
+  </g>
+</svg>

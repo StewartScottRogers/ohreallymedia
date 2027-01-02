@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="ScOWLy: The ScOWL Cookbook, from Oh Really Media, with a scowling black owl with violet brows and OWL lettered across it in crayon">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. The animal is the book's own mark. Drawn by the Artist, Oh Really Media, from ScOWLy/Book/images/cover.svg and owl.svg. -->
+  <defs><filter id="crayon" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter></defs>
+<rect width="1280" height="640" fill="#F3E6D0"/>
+<text x="84" y="118" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#1C1A17">Oh Really Media<tspan fill="#8B80E0">.</tspan></text>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#1C1A17">
+<text x="78" y="280" font-size="150" font-weight="800" letter-spacing="-6">ScOWLy</text>
+<text x="84" y="368" font-size="42" font-weight="700">The ScOWL Cookbook</text>
+<text x="84" y="430" font-size="31" fill="#6B5E4D">Teach your database</text>
+<text x="84" y="472" font-size="31" fill="#6B5E4D">what its data means.</text>
+</g>
+<g transform="translate(528.1 -327.3) scale(0.7031)">
+<svg x="300" y="565" width="600" height="640" viewBox="0 0 600 640">
+<path d="M150 270 C120 380 140 500 220 560 L380 560 C460 500 480 380 450 270 Z" fill="#1C1A17"/>
+  <path d="M150 280 C90 360 90 470 160 540 C176 460 176 370 168 290 Z" fill="#3E382F"/>
+  <path d="M450 280 C510 360 510 470 440 540 C424 460 424 370 432 290 Z" fill="#3E382F"/>
+  
+  <g fill="none" stroke="#8B80E0" stroke-width="8" stroke-linecap="round">
+    <path d="M232 412 q17 20 34 0 M283 412 q17 20 34 0 M334 412 q17 20 34 0"/>
+    <path d="M257 454 q17 20 34 0 M309 454 q17 20 34 0"/>
+    <path d="M232 496 q17 20 34 0 M283 496 q17 20 34 0 M334 496 q17 20 34 0"/>
+  </g>
+  
+  <path d="M30 574 C180 556 420 556 570 580 L566 604 C420 584 180 584 34 600 Z" fill="#6B5E4D"/>
+  <g fill="#E0A83A"><path d="M222 548 h18 v40 l-9 12 l-9 -12 Z M246 548 h18 v40 l-9 12 l-9 -12 Z M336 548 h18 v40 l-9 12 l-9 -12 Z M360 548 h18 v40 l-9 12 l-9 -12 Z"/></g>
+  
+  <path d="M170 150 L120 30 C190 50 240 80 270 110 Z" fill="#1C1A17"/>
+  <path d="M430 150 L480 30 C410 50 360 80 330 110 Z" fill="#1C1A17"/>
+  <path d="M182 136 L150 60 C196 76 226 94 246 112 Z" fill="#8B80E0"/>
+  <path d="M418 136 L450 60 C404 76 374 94 354 112 Z" fill="#8B80E0"/>
+  
+  <ellipse cx="300" cy="230" rx="170" ry="145" fill="#1C1A17"/>
+  
+  <circle cx="228" cy="232" r="66" fill="#8B80E0"/>
+  <circle cx="372" cy="232" r="66" fill="#8B80E0"/>
+  <circle cx="228" cy="236" r="50" fill="#F3E6D0"/>
+  <circle cx="372" cy="236" r="50" fill="#F3E6D0"/>
+  <circle cx="240" cy="242" r="22" fill="#1C1A17"/>
+  <circle cx="360" cy="242" r="22" fill="#1C1A17"/>
+  
+  <path d="M156 172 L160 150 L290 150 L298 226 Z" fill="#1C1A17"/>
+  <path d="M444 172 L440 150 L310 150 L302 226 Z" fill="#1C1A17"/>
+  <path d="M156 172 L290 226" stroke="#8B80E0" stroke-width="14" stroke-linecap="round"/>
+  <path d="M444 172 L310 226" stroke="#8B80E0" stroke-width="14" stroke-linecap="round"/>
+  
+  <path d="M300 250 L324 286 L300 326 L276 286 Z" fill="#E0A83A"/>
+</svg>
+<g id="animal-name" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#crayon)">
+   <g transform="translate(0 -18) rotate(-40 600 1010)">
+    <g stroke="#F3E6D0" stroke-width="17">
+      <path transform="translate(471 957) scale(1.3) rotate(-6 30 45)" d="M30 5 C4 5 4 85 30 85 C56 85 56 5 30 5 Z"/>
+      <path transform="translate(561 944) scale(1.3) rotate(4 30 45)" d="M5 5 L15 85 L30 40 L45 85 L55 5"/>
+      <path transform="translate(655 956) scale(1.3) rotate(-3 30 45)" d="M13 5 L13 85 L52 85"/>
+    </g>
+    <g stroke-width="8">
+      <path transform="translate(471 957) scale(1.3) rotate(-6 30 45)" d="M30 5 C4 5 4 85 30 85 C56 85 56 5 30 5 Z" stroke="#E8752A"/>
+      <path transform="translate(561 944) scale(1.3) rotate(4 30 45)" d="M5 5 L15 85 L30 40 L45 85 L55 5" stroke="#F5C94C"/>
+      <path transform="translate(655 956) scale(1.3) rotate(-3 30 45)" d="M13 5 L13 85 L52 85" stroke="#7FB8D8"/>
+    </g>
+   </g>
+  </g>
+</g>
+<rect x="0" y="560" width="1280" height="80" fill="#8B80E0"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" fill="#1C1A17" font-size="30"><text x="84" y="611" letter-spacing="5">COOKBOOK</text><text x="1196" y="611" text-anchor="end">scowly.ohreallymedia.com</text></g>
+</svg>

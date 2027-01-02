@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="Snip: Ten file and data tools behind one command. Its cookbook is Snippy, from Oh Really Media. With the book's animal, a black chihuahua">
+  <!-- Copyright (c) 2027 Stewart Rogers. All rights reserved. The animal is the book's own mark. Drawn by the Artist, Oh Really Media, from Snippy/Book/images/chihuahua.svg. -->
+  <defs><filter id="crayon" x="-5%" y="-20%" width="110%" height="140%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="7"/>
+      <feDisplacementMap in="SourceGraphic" scale="5"/>
+    </filter></defs>
+<rect width="1280" height="640" fill="#1C1A17"/>
+<text x="84" y="118" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="34" font-weight="800" fill="#F3E6D0">Oh Really Media<tspan fill="#2E8B8B">.</tspan></text>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#F3E6D0">
+<text x="78" y="300" font-size="180" font-weight="800" letter-spacing="-6">Snip</text>
+<text x="84" y="386" font-size="38" font-weight="700">Ten file and data tools</text>
+<text x="84" y="434" font-size="38" font-weight="700">behind one command</text>
+</g>
+<rect x="724" y="76" width="472" height="420" rx="8" fill="#F3E6D0"/>
+<rect x="724" y="488" width="472" height="8" fill="#2E8B8B"/>
+<g transform="translate(720.0 -79.0) scale(0.4000)">
+<svg x="60" y="600" width="1080" height="605" viewBox="0 0 1000 560">
+<path d="M704 276 C760 236 774 168 732 146 C698 128 668 156 686 184" fill="none" stroke="#1C1A17" stroke-width="24" stroke-linecap="round"/>
+  
+  <g fill="#1C1A17">
+    <path d="M420 350 C416 400 414 440 418 464 C420 474 444 474 446 464 C448 440 452 400 456 356 Z"/>
+    <ellipse cx="424" cy="468" rx="22" ry="9"/>
+    <path d="M580 350 C576 400 586 440 594 464 C598 474 622 474 624 464 C620 430 620 392 630 354 Z"/>
+    <ellipse cx="602" cy="468" rx="22" ry="9"/>
+  </g>
+  
+  <path d="M330 262 C356 222 460 214 560 220 C630 226 694 240 712 290 C726 336 694 372 636 376 C570 382 484 380 404 372 C344 366 302 320 330 262 Z" fill="#1C1A17"/>
+  
+  <g fill="#1C1A17">
+    <path d="M356 340 C350 398 348 440 352 464 C354 474 380 474 382 464 C384 440 390 400 396 352 Z"/>
+    <ellipse cx="358" cy="468" rx="24" ry="10"/>
+    <path d="M638 340 C630 396 642 440 650 464 C654 474 678 474 680 464 C676 430 676 392 690 344 Z"/>
+    <ellipse cx="658" cy="468" rx="24" ry="10"/>
+  </g>
+  
+  <path d="M204 176 L144 34 C190 58 242 108 260 136 Z" fill="#1C1A17"/>
+  <path d="M296 126 L356 22 C374 76 378 128 364 174 Z" fill="#1C1A17"/>
+  <path d="M214 164 L168 72 C198 94 228 120 242 138 Z" fill="#E8752A"/>
+  <path d="M310 132 L350 64 C358 98 360 128 352 158 Z" fill="#E8752A"/>
+  
+  <path d="M262 250 C292 226 350 230 368 262 L384 344 C344 356 292 334 272 302 Z" fill="#1C1A17"/>
+  
+  <path d="M200 236 C196 160 250 112 310 120 C372 128 396 190 376 246 C362 290 318 312 268 308 C240 306 220 304 200 304 C176 304 146 300 136 286 C128 272 140 258 160 252 C178 246 190 244 200 236 Z" fill="#1C1A17"/>
+  
+  <path d="M344 234 C364 262 374 300 370 334" fill="none" stroke="#2E8B8B" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="374" cy="348" r="12" fill="#E8752A"/>
+  
+  <path d="M206 194 C232 182 262 172 294 172" stroke="#E8752A" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <ellipse cx="252" cy="216" rx="30" ry="24" fill="#F3E6D0"/>
+  <circle cx="240" cy="218" r="12" fill="#1C1A17"/>
+  
+  <ellipse cx="138" cy="270" rx="11" ry="8" fill="#E8752A"/>
+  
+  <path d="M162 254 C170 248 180 248 188 254 M172 242 C178 238 186 238 192 242" fill="none" stroke="#F3E6D0" stroke-width="5" stroke-linecap="round"/>
+  <path d="M142 288 C168 294 200 294 230 288" fill="none" stroke="#F3E6D0" stroke-width="7" stroke-linecap="round"/>
+  <path d="M150 290 l6 16 l6 -16 Z M172 292 l5 11 l5 -11 Z M190 292 l5 11 l5 -11 Z M208 290 l6 16 l6 -16 Z" fill="#F3E6D0"/>
+  
+  <path d="M114 266 l-34 -14 M110 284 l-38 0 M114 302 l-34 14" fill="none" stroke="#E8752A" stroke-width="7" stroke-linecap="round"/>
+  
+  <path d="M30 492 C300 480 700 506 980 490" fill="none" stroke="#1C1A17" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
+</svg>
+
+</g>
+<rect x="0" y="560" width="1280" height="80" fill="#2E8B8B"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="800" fill="#1C1A17" font-size="30"><text x="84" y="611" letter-spacing="5">PROGRAM</text><text x="1196" y="611" text-anchor="end">Recipes: Snippy, The Snip Cookbook</text></g>
+</svg>
