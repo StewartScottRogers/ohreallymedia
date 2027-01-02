@@ -12,7 +12,7 @@
   - llms_txt: https://surly.ohreallymedia.com/llms.txt
   - index_json: https://surly.ohreallymedia.com/index.json
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
-- [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 374 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.
+- [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 396 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.
   - type: Cookbook
   - stage: beta (The recipes are here to use, but some checks or the program itself are not final, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)

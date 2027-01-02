@@ -195,16 +195,16 @@
           31.5
         ]
       },
-      "summary": "374 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.",
+      "summary": "396 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.",
       "description": "Snippy is a cookbook for Snip, a C# console on .NET 10 that brings ports of ten open-source file and data tools together behind one command. Every recipe is run and checked, as in its sibling, Surly, and prints the observed result beside each claim. Recipes cover all ten commands. Beta describes the book: Snip is a separate program, available as a preview release. Recipes come as a command, as a C# program, or as an AI agent driving Snip over the Model Context Protocol (MCP).",
       "credits": "Snippy is about Snip, and Snip follows the ideas and behaviour of these programs. Our thanks to the people who made them: [fd](https://github.com/sharkdp/fd), the fd developers; [eza](https://github.com/eza-community/eza), the eza community, after Benjamin Sago's exa; [ripgrep](https://github.com/BurntSushi/ripgrep), Andrew Gallant; [bat](https://github.com/sharkdp/bat), the bat developers; [fzf](https://github.com/junegunn/fzf), Junegunn Choi; [duff](https://github.com/elmindreda/duff), Camilla Löwy; [gdu](https://github.com/dundee/gdu), Daniel Milde; [csvkit](https://github.com/wireservice/csvkit), Christopher Groskopf and contributors; [jq](https://github.com/jqlang/jq), Stephen Dolan and contributors; [Miller](https://github.com/johnkerl/miller), John Kerl. None of them wrote or endorses this book.",
       "facts": [
         {
-          "value": "374",
+          "value": "396",
           "label": "recipes"
         },
         {
-          "value": "3,747",
+          "value": "3,941",
           "label": "checked claims"
         }
       ],
