@@ -14,7 +14,7 @@ FOR IMMEDIATE RELEASE
 
 *1,264 recipes pair a client with a server and print what happened beside each claim*
 
-January 2027. Oh Really Media has released *Surly: The Surl and Curl Cookbook*, free to read online. It is a
+PHOENIX, January 2027. Oh Really Media has released *Surly: The Surl and Curl Cookbook*, free to read online. It is a
 book of network protocol recipes in which each claim is a test case, run against the programs the book describes, with
 the result printed beside it.
 
