@@ -93,10 +93,12 @@ function New-Snapshot($dir, $name, $parent, [string[]]$workTree) {
     }
 }
 
-# A branch named in the repository's own darkfactory.holdBranch setting is never uploaded, nor is
-# anything built on its unpushed commits.
+# A branch named audit, or in the repository's darkfactory.holdBranch setting, is never uploaded: not its
+# worktree, its unpushed commits or anything built on them.
 function Test-Held($dir, $tip) {
-    foreach ($branch in @(& git -C $dir config --get-all darkfactory.holdBranch)) {
+    $names = @('audit') + @(& git -C $dir config --get-all darkfactory.holdBranch)
+    if ((& git -C $dir branch --show-current) -in $names) { return $true }
+    foreach ($branch in $names) {
         & git -C $dir rev-parse --verify --quiet "refs/heads/$branch" | Out-Null
         if ($LASTEXITCODE -ne 0) { continue }
         $held = @(Invoke-Git $dir rev-list "refs/heads/$branch" --not --remotes)

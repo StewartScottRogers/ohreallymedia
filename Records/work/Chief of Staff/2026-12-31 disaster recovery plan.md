@@ -73,3 +73,8 @@ files (rebuilt); keys that existed only on the old computer.
 5. For drills: permit Windows Sandbox or a virtual machine to be turned on (administrator, restart).
 
 — Chief of Staff, Oh Really Media
+
+## 2027-01-02: audit branches are never uploaded
+`Backup.ps1` skips any worktree on a branch named `audit`, and that branch's unpushed commits. Such work survives a lost
+computer only if pushed or copied off it by hand. Not yet done: a rehearsal of recovery on a clean machine since the
+repository merges; it needs a clean virtual machine or Windows Sandbox (nested virtualization) and sign-ins.

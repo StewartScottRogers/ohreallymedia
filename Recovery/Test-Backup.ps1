@@ -75,10 +75,12 @@ Set-Content "$t\repos\kept.private\p.txt" 'private'; git -C "$t\repos\kept.priva
 Set-Content "$t\repos\kept.private\a.txt" 'private stash'; git -C "$t\repos\kept.private" stash --quiet
 git -C $held worktree add --quiet "$t\repos\kept.child" -b child private 2>$null
 git -C $held config darkfactory.holdBranch private
+git -C $held worktree add --quiet "$t\repos\kept.audit" -b audit 2>$null
+Set-Content "$t\repos\kept.audit\finding.txt" 'not yet fixed'
 & "$PSScriptRoot\Backup.ps1" -Root "$t\repos" -StateDir "$t\state" -ClaudeHome "$t\claude" -HomeRepo $site
 $refs = git -C "$t\remotes\kept.git" for-each-ref --format='%(refname)' refs/backup
 Check 'the rest of that repository is backed up' (@($refs -match '/kept$').Count -eq 1)
-Check 'a held branch is not pushed' (-not ($refs -match 'private|child|stash'))
+Check 'a held branch and an audit worktree are not pushed' (-not ($refs -match 'private|child|stash|audit'))
 
 Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue
 "$failures failure(s)"
