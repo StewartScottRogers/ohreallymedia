@@ -19,6 +19,9 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
 43. **Send the outreach drafts**, in the order of ohreallymedia `Outreach/send-list.md` (Software Testing Weekly by
     2027-01-12). The GitHub changes are done; the free-programming-books request is open, waiting for their review.
 
+48. **ScOWL-Nest data release `data-2`** (airline.zip with three views added; data-1 unchanged). Advised: yes.
+49. **Snip's audit guard ignores the tools-off switch.** Advised: keep it so and record the exception.
+
 ## For the Chief of Staff
 
 - 44. **Audit findings waiting for the Engineering Manager**: AgentJig.Claude AF-0001 to AF-0003 and GF-0003; AgentJig.Herdr
