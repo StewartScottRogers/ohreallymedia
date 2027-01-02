@@ -7,7 +7,7 @@ foreach ($name in $Root) {
     $top = Join-Path 'C:\repos' $name
     if (-not (Test-Path -LiteralPath $top)) { continue }
     $dirs = Get-ChildItem -LiteralPath $top -Recurse -Directory -Force -ErrorAction SilentlyContinue |
-        Where-Object { $_.Name -in 'bin', 'obj', 'TestResults' -and $_.FullName.Substring($top.Length) -notmatch '\\(bin|obj|TestResults|node_modules|\.git)\\' }
+        Where-Object { $_.Name -in 'bin', 'obj', 'TestResults' -and $_.FullName.Substring($top.Length) -notmatch '\\(bin|obj|TestResults|node_modules|data|\.git)\\' }
     foreach ($d in $dirs) {
         $parent = $d.Parent.FullName
         $tracked = git -C $parent ls-files -- $d.Name 2>$null
