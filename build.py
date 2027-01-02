@@ -58,10 +58,13 @@ FOOTER = ("Copyright (c) 2027 Stewart Rogers. Book text is under "
           + (f' · Editor: <a href="{e(EDITOR["url"])}" rel="author">{e(EDITOR["name"])} on LinkedIn</a>' if EDITOR.get("url") else "")
           + ("." if PUB.get("email") or EDITOR.get("url") else ""))
 
-# The home page's easter egg (Stewart, 2027-01-01): a tiny Piggy in the bottom corner, a plain link to a video.
+# The home page's easter egg (Stewart, 2027-01-01): a tiny Piggy in the bottom corner of the Toolsmith's Handbooks
+# tab, whose covers are Piggies. It is in that tab's panel, so it shows, and takes the Tab key, only while that tab
+# is open. A plain link to a video.
 # Nothing is loaded from the video's site until the reader follows the link. The drawing is the Artist's
 # piggy-egg.svg (Copyright (c) 2027 Stewart Rogers), inline so that it takes the colour of the text around it.
 EGG_URL = "https://www.youtube.com/watch?v=vPZ7Ow742qI"
+EGG_TAB = "handbooks"  # the key of the category whose tab holds it
 EGG_LABEL = "Piggy: opens a YouTube video in a new tab"
 EGG = (f'<a class="egg" href="{EGG_URL}" target="_blank" rel="noopener nofollow" aria-label="{EGG_LABEL}" title="{EGG_LABEL}">'
        '<svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">'
@@ -84,7 +87,7 @@ VERIFICATION_META_NAMES = {
 }
 
 warnings = []
-eggs_built = {}  # page path -> the address its easter egg opens; checked against EasterEggs.md when the build ends
+eggs_built = {}  # page path, with #tab for one in a tab -> the address its easter egg opens; checked against EasterEggs.md when the build ends
 sitemap_entries = []  # (absolute url, lastmod)
 indexed_titles, indexed_descriptions = [], []
 
@@ -425,7 +428,10 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
     unchanged = out.exists() and out.read_text(encoding="utf-8") == html
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
-    eggs_built.update({path: url for url in re.findall(r'<a class="egg" href="([^"]*)"', html)})
+    for egg in re.finditer(r'<a class="egg" href="([^"]*)"', html):  # an egg in a tab's panel is at page#tab
+        before = html[:egg.start()]
+        tabs_before = [] if "<footer>" in before else re.findall(r'<div class="panel" id="panel-([\w-]+)">', before)
+        eggs_built[path + (f"#{tabs_before[-1]}" if tabs_before else "")] = egg.group(1)
 
     if in_sitemap and not noindex:
         check_lengths(path, title, description)
@@ -598,7 +604,7 @@ def category_tab(kind):
 </div>
 {shelf(kind['plural'], books, kind.get('placeholders', ()), turns=True)}
 </section>
-{chr(10).join(sample_recipe_html(b, noun=noun) for b in samples)}"""
+{chr(10).join(sample_recipe_html(b, noun=noun) for b in samples)}{EGG if kind['key'] == EGG_TAB else ""}"""
 
 
 # Home. The tabs are radio buttons, so they work without JavaScript. The first tab is the company; then one tab for
@@ -634,7 +640,7 @@ page("index.html", PUB["name"] + ": " + PUB["tagline"], f"""
 {tabs}
 </div>
 <script src="{asset("shelf.js")}"></script>
-""", PUB["description"], main_entity=book_list_schema(), footer_extra=EGG)
+""", PUB["description"], main_entity=book_list_schema())
 
 # Catalog: a section for each category, with its line. A category without a book says what is being started.
 def catalog_section(kind):
@@ -1296,13 +1302,15 @@ for label, values in (("title", indexed_titles), ("description", indexed_descrip
         warnings.append(f"duplicate {label}: {value}")
 
 # The easter eggs on the pages must be those of EasterEggs.md, beside this file: its table has a row for each egg,
-# with the page's address in the Page column (`/`, `/about.html`) and the address the egg opens first in the Opens column.
+# with the page's address in the Page column (`/`, `/about.html`, `/#handbooks` for a tab of the home page) and the
+# address the egg opens first in the Opens column.
 eggs_listed = {}
 for row in (ROOT.parent / "EasterEggs.md").read_text(encoding="utf-8").splitlines():
     cells = [cell.strip() for cell in row.split("|")]
     if len(cells) > 6 and cells[1].isdigit():
-        address = cells[3].strip("`").lstrip("/")
-        eggs_listed[address + "index.html" if address == "" or address.endswith("/") else address] = cells[5].split()[0]
+        address, _, tab = cells[3].strip("`").lstrip("/").partition("#")
+        address += "index.html" if address == "" or address.endswith("/") else ""
+        eggs_listed[address + (f"#{tab}" if tab else "")] = cells[5].split()[0]
 if eggs_built != eggs_listed:
     problems = ([f"{path} has an egg that EasterEggs.md does not list" for path in eggs_built.keys() - eggs_listed.keys()]
                 + [f"EasterEggs.md lists an egg on {path}, and the page has none" for path in eggs_listed.keys() - eggs_built.keys()]

@@ -22,7 +22,7 @@ Design note: the layout uses generic web patterns only. No third-party logos, na
 
 ### Easter eggs
 
-`EasterEggs.md` lists every easter egg: its page, where it hides (with a picture in `EasterEggs/`) and the address it opens. An egg is a link with the class `egg`. `python build.py` stops with a message when the pages and that table disagree: an egg on a page that is not listed, a listed page without its egg, or a different address. Change both in the same change.
+`EasterEggs.md` lists every easter egg: its page (with `#` and the tab for one in a tab of the home page, `/#handbooks`), where it hides (with a picture in `EasterEggs/`) and the address it opens. An egg is a link with the class `egg`. `python build.py` stops with a message when the pages and that table disagree: an egg on a page or tab that is not listed, a listed page or tab without its egg, or a different address. Change both in the same change.
 
 ### [▦ Live message board](https://www.ohreallymedia.com/messages/)
 
