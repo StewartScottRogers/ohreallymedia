@@ -1,0 +1,2 @@
+- [Memory limits for dotnet](memory-limits-for-dotnet.md) — no node reuse or shared compiler, one test run at a time, 8 GB free before a lane
+- [Monday weekly run](monday-weekly-run-report.md) — 2027-01-04: report the nest-weekly result to ScOWLy, close BL-083
