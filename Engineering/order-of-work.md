@@ -24,6 +24,22 @@ not yet seen to act in a live session.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
+## Decision on 2027-01-01: the disk watcher design (BL-011), not accepted as proposed
+The need (GF-0001) stays accepted. Nothing is built until a revised design is accepted.
+1. No to the wrapper. A permission rule written for `docker build` does not match the wrapped form, so a deny rule could
+   be passed by. That loosens a safety check, which only Stewart may do, and it is not asked of him. An optional wrapper
+   has the same fault, so none is shipped.
+2. No 40 GB level. No command is refused or rewritten that the disk guard does not refuse or rewrite today.
+3. The permission cost is not accepted.
+
+The route to design: the command runs unchanged. When the disk guard lets a listed command through, it starts one
+detached watcher for that session. Under 15 GB free, the watcher ends only processes that are descendants of that
+session's own Claude Code process, started after the watcher, and on the disk guard's list, with their descendants. It
+has the same off switches, checked at every reading. If it cannot tell the session's process or a process's parentage
+for certain, it ends nothing and says so where the session will see it. To prove: it outlives the hook and exits with
+the session; the parent chain holds from Bash and PowerShell, background commands included; ending the Docker client
+stops the daemon's work; `dotnet` build servers that leave the tree are covered or stated as not covered.
+
 ## AgentJiggy.Claude
 1. BL-002: propose the outline, and send it to the Engineering Manager.
 2. Publish the live board (GitHub Pages: approved).
