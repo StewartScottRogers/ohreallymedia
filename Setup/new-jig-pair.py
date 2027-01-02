@@ -7,6 +7,11 @@ Then by hand: git, gh repo create, Messages/Links.md and the tree here, the webs
 """
 import pathlib, sys
 
+# Stewart merged the pairs on 2027-01-01: a handbook is now the Handbook/ folder of its tool's repository.
+# This script still makes two repositories, so it does not run until it is rewritten to make one.
+raise SystemExit('Retired: a tool and its handbook share one repository now. See Records/work/Chief of Staff/'
+                 '2027-01-01 consolidation plan.md before making a new one.')
+
 TOOL, CALLED = sys.argv[1], sys.argv[2]
 
 root = pathlib.Path('C:/repos')
