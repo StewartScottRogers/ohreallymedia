@@ -681,7 +681,7 @@
               "kind": "agent",
               "role": "sub",
               "does": "Presents the company: messaging, page wording, search text.",
-              "decides": "The Web Developer's tasks. It proposes wording and outreach, and publishes nothing.",
+              "decides": "The Web Developer's and the Outreach Secretary's tasks. It proposes wording, and publishes nothing.",
               "links": [
                 {
                   "label": "Home page",
@@ -714,6 +714,13 @@
                       "decides": "Nothing: it hands its drawings over, changes no website or book, and never publishes."
                     }
                   ]
+                },
+                {
+                  "name": "Outreach Secretary",
+                  "kind": "agent",
+                  "role": "sub",
+                  "does": "Writes what goes outside the dark factory: press releases, pitches, listings, posts and replies.",
+                  "decides": "Nothing: it writes drafts only, and Stewart sends them. It holds no account and sends, posts and submits nothing."
                 }
               ]
             },
