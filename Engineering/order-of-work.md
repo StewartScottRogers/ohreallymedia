@@ -91,6 +91,12 @@ choices, "Type one of these", "I need your yes" and a question followed by two p
 Next: look into telling typed prompts from scheduled ones (look only); put those cases in the tests and README; record at
 least 20 turns that end without the line.
 
+## Decision on 2027-01-02: turns nobody typed (60da52d), build it
+Replaces condition 1: a finished background task or a scheduled prompt neither clears the mark when it starts nor when it
+ends asking nothing. Only hashes of scheduled prompts are kept; where the release does not give what is needed, it behaves
+as before; proved on 2.1.356 to 358. A mark left after its question was answered counts as wrong. Once it is live there,
+AgentJig.Claude writes the line only when it first asks, and the 20 turns are counted from then.
+
 ## AgentJig.Claude
 1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
 2. GF-0004: a missing program and a failing network call in the test kit.
