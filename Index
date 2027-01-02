@@ -607,3 +607,4 @@ Outbox	20270102T003707Z-ohreallymedia-to-AgentJig-Claude-BL-010-write-access-agr
 Outbox	20270102T004916Z-ohreallymedia-to-AgentJig-Claude-Disk-watcher-design-not-as-proposed-re-b2f85ac2-490933	ohreallymedia	AgentJig.Claude		info			2027-01-02T00:49:16Z	Disk watcher design: not as proposed; redesign
 Outbox	20270102T005547Z-ohreallymedia-to-AgentJig-Claude-Disk-watcher-second-design-build-it-wi-b2f85ac2-498352	ohreallymedia	AgentJig.Claude		info			2027-01-02T00:55:47Z	Disk watcher second design: build it, with conditions
 Outbox	20270102T005846Z-ohreallymedia-to-Snippy-Defender-detections-on-Snip-files-find-out-what-b2f85ac2-502028	ohreallymedia	Snippy		request			2027-01-02T00:58:46Z	Defender detections on Snip files: find out what and whether published
+Outbox	20270102T015026Z-ohreallymedia-to-ScOWLy-ScOWL-master-is-red-Check-failed-on-0cdd7f9-b2f85ac2-553586	ohreallymedia	ScOWLy		bug			2027-01-02T01:50:26Z	ScOWL master is red: Check failed on 0cdd7f9
