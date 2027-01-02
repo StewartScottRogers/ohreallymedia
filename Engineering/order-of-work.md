@@ -24,7 +24,20 @@ not yet seen to act in a live session.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
-## Decision on 2027-01-01: the disk watcher design (BL-011), not accepted as proposed
+## Decision on 2027-01-01: the disk watcher, second design (AgentJig.Claude 595db24), accepted to build
+Yes. The command runs unchanged, nothing more is refused or rewritten and no permission rule is touched, so no safety
+check is loosened and nothing goes to Stewart. The stated gaps are accepted: a build behind a broken parent chain is
+left running and reported, and `dotnet` build servers are not covered. Yes to build is not yet "ready". Conditions:
+1. First prove that ending the `docker` client stops the daemon's work, for a build and for a pull, with small ones and
+   not under 20 GB free. What does not stop is stated as not covered, in the tool and its notes, and comes back here,
+   because GF-0001 then stays open for it.
+2. The session's Claude Code process is checked by number and start time, as the processes to be ended are.
+3. Notes and saved files name the process number and the listed command, never the full command line.
+4. `Monitor` and PowerShell background commands are proven, or stated as not covered.
+It passes the compatibility kit before it is tried. The copy of the disk guard in ohreallymedia is not changed; the
+Chief of Staff decides when the watcher goes there.
+
+## Decision on 2027-01-01: the first disk watcher design (BL-011), not accepted as proposed
 The need (GF-0001) stays accepted. Nothing is built until a revised design is accepted.
 1. No to the wrapper. A permission rule written for `docker build` does not match the wrapped form, so a deny rule could
    be passed by. That loosens a safety check, which only Stewart may do, and it is not asked of him. An optional wrapper
