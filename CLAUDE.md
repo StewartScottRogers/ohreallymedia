@@ -66,7 +66,9 @@ by broadcast with the rest), whichever computer each is on.
 - Every agent has a professional title and uses it exactly: Chief of Staff, Book Quality Editor, Marketing Manager,
   Web Developer, Publishing Business Development Manager, Cookbook Acquisitions Editor, Delivery Manager (Stewart, 2026-12-31),
   Operations Manager (Stewart, 2027-01-01), Artist (Stewart, 2027-01-01; reports to the Web Developer),
-  Engineering Manager (Stewart, 2027-01-01).
+  Engineering Manager (Stewart, 2027-01-01),
+  Outreach Secretary (Stewart, 2027-01-01; reports to the Marketing Manager; all communication outside the dark factory;
+  a sub-agent, not a repository; drafts only, Stewart sends; records in `Outreach/`).
 - Every agent, the Chief of Staff included, improves its job skills; notes are in the public repository
   `BookIdeas-Public`, beside this one, `notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
 - A new cookbook always starts with our own open-source GitHub project, new or a port of an existing one, and is about
