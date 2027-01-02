@@ -93,11 +93,24 @@ function New-Snapshot($dir, $name, $parent, [string[]]$workTree) {
     }
 }
 
+# A branch named in the repository's own darkfactory.holdBranch setting is never uploaded, nor is
+# anything built on its unpushed commits.
+function Test-Held($dir, $tip) {
+    foreach ($branch in @(& git -C $dir config --get-all darkfactory.holdBranch)) {
+        & git -C $dir rev-parse --verify --quiet "refs/heads/$branch" | Out-Null
+        if ($LASTEXITCODE -ne 0) { continue }
+        $held = @(Invoke-Git $dir rev-list "refs/heads/$branch" --not --remotes)
+        if (@(Invoke-Git $dir rev-list $tip --not --remotes | Where-Object { $_ -in $held })) { return $true }
+    }
+    $false
+}
+
 function Backup-Checkout($dir) {
     $name = (Split-Path $dir -Leaf) -replace '[^A-Za-z0-9_-]', '-'
     $ref = "refs/backup/$id/$name"
     try {
         $head = Invoke-Git $dir rev-parse HEAD
+        if (Test-Held $dir $head) { Add-Result $name 'held' 'this branch is kept off GitHub'; return }
         $bad = @(Get-CommitRefusals $dir $head)
         if ($bad) { Add-Result $name 'FAILED' "not pushed: $($bad -join '; ')"; return }
         $tree = New-Snapshot $dir $name $head
@@ -124,6 +137,7 @@ function Backup-Stashes($dir) {
     $n = 0
     foreach ($stash in @(& git -C $dir stash list --format=%H)) {
         try {
+            if (Test-Held $dir $stash) { Add-Result "$name-stash$n" 'held' 'made on a branch kept off GitHub'; $n++; continue }
             $bad = @(Get-CommitRefusals $dir $stash)
             if ($bad) { Add-Result "$name-stash$n" 'FAILED' "not pushed: $($bad -join '; ')" }
             else { Push-Ref $dir $stash "refs/backup/$id/$name-stash$n"; Add-Result "$name-stash$n" 'ok' $stash }
