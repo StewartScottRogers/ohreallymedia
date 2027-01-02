@@ -52,3 +52,5 @@ one session in the merged repository carries both.
 ## Approved
 
 Stewart, 2027-01-01: "approve data-2 and the Snip exception, and do all four merges".
+
+Stewart, 2027-01-01, later: "finish merge 2, tidy up, then stop before the ScOWL merges". Merges 3 and 4 wait for Stewart.
