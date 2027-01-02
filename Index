@@ -968,3 +968,4 @@ Outbox	20270102T170257Z-ohreallymedia-to-Surly-Stewart-approves-the-Surl-v1-0-2-
 Outbox	20270102T170306Z-ohreallymedia-to-Snippy-Stewart-approves-the-Apache-2-0-hook-files-b2f85ac2-89875	ohreallymedia	Snippy		info			2027-01-02T17:03:06Z	Stewart approves the Apache 2.0 hook files
 Outbox	20270102T170838Z-ohreallymedia-to-all-Stewart-allows-the-build-output-cleanup-script-b2f85ac2-93711	ohreallymedia	all		release			2027-01-02T17:08:38Z	Stewart allows the build-output cleanup script
 Outbox	20270102T170848Z-ohreallymedia-to-Surly-Stewart-approves-deleting-Curl-s-merged-release-br-b2f85ac2-93922	ohreallymedia	Surly		release			2027-01-02T17:08:48Z	Stewart approves deleting Curl's merged release branches
+Outbox	20270102T172900Z-ohreallymedia-to-all-Every-README-md-to-one-layout-Stewart-2027-01-02-b2f85ac2-110473	ohreallymedia	all		request			2027-01-02T17:29:01Z	Every README.md to one layout (Stewart, 2027-01-02)
