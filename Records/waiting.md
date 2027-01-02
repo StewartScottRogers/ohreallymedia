@@ -79,3 +79,7 @@ On nuget.org (user StewartRogers86), add a trusted publishing policy for Stewart
 
 ## Surly: two legal wordings the AI-drafted foreword affects (2027-01-02)
 For the attorney hour: ADR-0003 still says the foreword is copyright Stewart Rogers, all rights reserved, and the registration form still says "human-authored text" under New material included. Neither was changed.
+
+## Licence: may Snippy hold AgentJig.Claude's Apache 2.0 hook files? (2027-01-02)
+Folders compat/ and hooks/session-sync/, with the Apache licence text and a row for them in Snippy's LICENSE.md. Your
+2027-01-01 answer covered ScOWLy only.
