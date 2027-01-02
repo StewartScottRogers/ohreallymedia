@@ -20,6 +20,10 @@ Design note: the layout uses generic web patterns only. No third-party logos, na
 - A category without a book shows each of its `placeholders` (`title`, an optional `subtitle`, and `status`) as a plain cover with no link, or as its `cover` (with `cover_alt`) when it has one, and `book_types.upcoming` on its tab and in the catalog. When its first book is added, the placeholders go by themselves.
 - The tabs are radio buttons and the shelves are rows of covers, so both work without JavaScript. `site/shelf.js` turns every shelf into a carousel of its own (arrows, dots, arrow keys, swipe) and gives each tab an address, `#home`, `#cookbooks`, `#handbooks`, which the Back button follows. Only a shelf marked `data-turns` turns by itself and has a Pause button: the top one on the Home tab, and the one on a category's own tab. A shelf waits while its tab is closed, and none turns for a reader who asks for less motion. A shelf with one cover has no buttons.
 
+### Easter eggs
+
+`EasterEggs.md` lists every easter egg: its page, where it hides (with a picture in `EasterEggs/`) and the address it opens. An egg is a link with the class `egg`. `python build.py` stops with a message when the pages and that table disagree: an egg on a page that is not listed, a listed page without its egg, or a different address. Change both in the same change.
+
 ### [▦ Live message board](https://www.ohreallymedia.com/messages/)
 
 *The [live message board](https://www.ohreallymedia.com/messages/) shows what the repositories tell and ask each other, and how far each message has got. It refreshes itself every few minutes.*

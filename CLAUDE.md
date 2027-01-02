@@ -40,6 +40,9 @@ Stewart supplies each video link; links only, no embedded player; a screen reade
 the Artist draws the hiding spots and the Web Developer places them.
 Stewart approves every egg before it is published (Stewart, 2027-01-01: "I will approve all easter eggs").
 
+The Chief of Staff keeps the list, `EasterEggs.md`, tells Stewart what each egg is and where when asked ("show me the
+eggs"), and checks it against the live site after each publish (Stewart, 2027-01-01).
+
 ## Messages from the other repositories
 This repository exchanges messages with every linked repository, over GitHub (directly with its books,
 by broadcast with the rest), whichever computer each is on.

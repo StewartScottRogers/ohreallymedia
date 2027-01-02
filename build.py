@@ -84,6 +84,7 @@ VERIFICATION_META_NAMES = {
 }
 
 warnings = []
+eggs_built = {}  # page path -> the address its easter egg opens; checked against EasterEggs.md when the build ends
 sitemap_entries = []  # (absolute url, lastmod)
 indexed_titles, indexed_descriptions = [], []
 
@@ -424,6 +425,7 @@ def page(path, title, body, description, current="", *, overrides=None, og_type=
     unchanged = out.exists() and out.read_text(encoding="utf-8") == html
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(html, encoding="utf-8")
+    eggs_built.update({path: url for url in re.findall(r'<a class="egg" href="([^"]*)"', html)})
 
     if in_sitemap and not noindex:
         check_lengths(path, title, description)
@@ -1292,6 +1294,21 @@ if indexnow_key:
 for label, values in (("title", indexed_titles), ("description", indexed_descriptions)):
     for value in {v for v in values if values.count(v) > 1}:
         warnings.append(f"duplicate {label}: {value}")
+
+# The easter eggs on the pages must be those of EasterEggs.md, beside this file: its table has a row for each egg,
+# with the page's address in the Page column (`/`, `/about.html`) and the address the egg opens first in the Opens column.
+eggs_listed = {}
+for row in (ROOT.parent / "EasterEggs.md").read_text(encoding="utf-8").splitlines():
+    cells = [cell.strip() for cell in row.split("|")]
+    if len(cells) > 6 and cells[1].isdigit():
+        address = cells[3].strip("`").lstrip("/")
+        eggs_listed[address + "index.html" if address == "" or address.endswith("/") else address] = cells[5].split()[0]
+if eggs_built != eggs_listed:
+    problems = ([f"{path} has an egg that EasterEggs.md does not list" for path in eggs_built.keys() - eggs_listed.keys()]
+                + [f"EasterEggs.md lists an egg on {path}, and the page has none" for path in eggs_listed.keys() - eggs_built.keys()]
+                + [f"the egg on {path} opens {eggs_built[path]}, and EasterEggs.md says {eggs_listed[path]}"
+                   for path in eggs_built.keys() & eggs_listed.keys() if eggs_built[path] != eggs_listed[path]])
+    sys.exit("Easter eggs: " + "; ".join(sorted(problems)) + ". Change the page or EasterEggs.md so that they agree.")
 
 print("built", len(BOOKS), "book(s),", len(sitemap_entries), "page(s) in sitemap.xml")
 for warning in dict.fromkeys(warnings):
