@@ -645,6 +645,7 @@ Handled	20270102T095624Z-AgentJig-Claude-to-ohreallymedia-session-question-0-2-0
 Handled	20270102T095707Z-AgentJig-Claude-to-ohreallymedia-session-question-the-desk-wait-dropped-dd806858-1103135	b2f85ac2	1798883864
 Handled	20270102T100601Z-Snippy-to-ohreallymedia-diff-signed-off-and-archive-started-recorded-sc-f0634a6d-1110629	b2f85ac2	1798884446
 Handled	20270102T100815Z-Snippy-to-ohreallymedia-For-Stewart-may-Snip-s-CI-download-bsdtar-to-com-f0634a6d-1113243	b2f85ac2	1798884656
+Handled	20270102T102920Z-AgentJig-Herdr-to-ohreallymedia-AgentJig-Herdr-is-closed-c033a256-1132782	b2f85ac2	1798885865
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
