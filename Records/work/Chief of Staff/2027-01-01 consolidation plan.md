@@ -48,3 +48,7 @@ one `C:\repos\_work\` folder; that means changing the factory scripts that make 
 ## Needs Stewart
 Starting it (it archives public repositories), and any change to the engineers' titles. Proposed: no title changes;
 one session in the merged repository carries both.
+
+## Approved
+
+Stewart, 2027-01-01: "approve data-2 and the Snip exception, and do all four merges".
