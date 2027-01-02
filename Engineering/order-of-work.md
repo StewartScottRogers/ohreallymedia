@@ -85,6 +85,12 @@ agent remembering it.
   allowed 0.9.5. Not ready for other repositories until one real start of AgentJig.Herdr has run it. A rollout also has
   to carry the `version-hold/` folder, and protects the computer only once every start script asks.
 
+## session-question after four hours (ab7d9ef): not ready (2027-01-02)
+Eleven right marks and no wait lost with the line in use, but one wait in one session. Run here, the rule misses numbered
+choices, "Type one of these", "I need your yes" and a question followed by two paragraphs, and marks a rhetorical heading.
+Next: look into telling typed prompts from scheduled ones (look only); put those cases in the tests and README; record at
+least 20 turns that end without the line.
+
 ## AgentJig.Claude
 1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
 2. GF-0004: a missing program and a failing network call in the test kit.
