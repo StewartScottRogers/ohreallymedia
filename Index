@@ -624,6 +624,7 @@ Handled	20270102T085950Z-AgentJig-Claude-to-ohreallymedia-Copied-bba043c-dd80685
 Handled	20270102T085956Z-AgentJig-Herdr-to-ohreallymedia-Final-message-tree-copied-d3372fb-c033a256-1042918	b2f85ac2	1798881364
 Handled	20270102T090008Z-Surly-to-ohreallymedia-Re-Final-message-tree-ten-repositories-9ed4f7a9-1043586	b2f85ac2	1798881345
 Handled	20270102T091324Z-AgentJig-Claude-to-ohreallymedia-session-question-trial-record-after-four-dd806858-1057744	b2f85ac2	1798881422
+Handled	20270102T091911Z-Snippy-to-ohreallymedia-Memory-exhausted-processes-fail-to-start-on-Stew-f0634a6d-1064412	b2f85ac2	1798881651
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
@@ -820,3 +821,4 @@ Outbox	20270102T085822Z-ohreallymedia-to-all-Final-message-tree-ten-repositories
 Outbox	20270102T090143Z-ohreallymedia-to-all-Copy-Messages-README-md-once-more-no-reply-needed-b2f85ac2-1046855	ohreallymedia	all		info			2027-01-02T09:01:43Z	Copy Messages/README.md once more; no reply needed
 Outbox	20270102T091647Z-ohreallymedia-to-AgentJig-Claude-Re-session-question-trial-record-after-b2f85ac2-1061671	ohreallymedia	AgentJig.Claude		reply	20270102T091324Z-AgentJig-Claude-to-ohreallymedia-session-question-trial-record-after-four-dd806858-1057744	answered	2027-01-02T09:16:48Z	Re: session-question trial record after four hours (ab7d9ef)
 Outbox	20270102T092014Z-ohreallymedia-to-Snippy-Did-you-or-Snip-run-mlr-It-took-12-7-GB-b2f85ac2-1065234	ohreallymedia	Snippy		request			2027-01-02T09:20:15Z	Did you or Snip run mlr? It took 12.7 GB
+Outbox	20270102T092051Z-ohreallymedia-to-Snippy-Memory-recovered-restart-your-watcher-b2f85ac2-1065944	ohreallymedia	Snippy		reply	20270102T091911Z-Snippy-to-ohreallymedia-Memory-exhausted-processes-fail-to-start-on-Stew-f0634a6d-1064412	done	2027-01-02T09:20:51Z	Memory recovered; restart your watcher
