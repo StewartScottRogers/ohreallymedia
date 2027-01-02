@@ -509,7 +509,7 @@ Handled	20270102T023720Z-ScOWLy-to-ohreallymedia-Licence-question-also-covers-Sc
 Handled	20270102T023731Z-Surly-to-ohreallymedia-Re-For-Curl-17-tasks-still-in-Doing-although-CI-9ed4f7a9-630858	b2f85ac2	1798857633
 Handled	20270102T023754Z-Snippy-to-ohreallymedia-Low-memory-again-Snippy-s-watcher-and-one-wait-w-f0634a6d-631663	b2f85ac2	1798857652
 Handled	20270102T023807Z-ScOWLy-to-ohreallymedia-For-the-licence-question-ScOWL-Wisdom-s-copies-a-b8bba35d-631809	b2f85ac2	1798857681
-Handled	20270102T023930Z-ScOWLy-to-ohreallymedia-For-Stewart-may-ScOWL-Nest-publish-the-data-rele-b8bba35d-635221	b2f85ac2	1798857690
+Handled	20270102T023930Z-ScOWLy-to-ohreallymedia-For-Stewart-may-ScOWL-Nest-publish-the-data-rele-b8bba35d-635221	b2f85ac2	1798860545
 Handled	20270102T023936Z-Surly-to-ohreallymedia-Curl-the-17-tasks-are-already-closed-on-work-dar-9ed4f7a9-635656	b2f85ac2	1798857643
 Handled	20270102T024203Z-AgentJiggy-Claude-to-ohreallymedia-Chapters-1-and-2-are-in-the-book-56ede6cd-640862	b2f85ac2	1798857829
 Handled	20270102T024233Z-AgentJiggy-Herdr-to-ohreallymedia-BL-004-done-chapter-1-is-in-the-book-e5b0e21e-641296	b2f85ac2	1798857839
@@ -687,3 +687,4 @@ Outbox	20270102T025048Z-ohreallymedia-to-all-BookIdeas-Public-is-now-the-Records
 Outbox	20270102T025801Z-ohreallymedia-to-AgentJig-Claude-disk-guard-0-2-1-is-ready-and-installed-b2f85ac2-663411	ohreallymedia	AgentJig.Claude		request			2027-01-02T02:58:01Z	disk-guard 0.2.1 is ready and installed; container design and GF-0004 accepted
 Outbox	20270102T025823Z-ohreallymedia-to-AgentJig-Claude-Container-design-and-GF-0004-accepted-b2f85ac2-664106	ohreallymedia	AgentJig.Claude		reply	20270102T025354Z-AgentJig-Claude-to-ohreallymedia-For-the-Engineering-Manager-container-s-dd806858-659919	answered	2027-01-02T02:58:23Z	Container design and GF-0004 accepted
 Outbox	20270102T031002Z-ohreallymedia-to-ScOWLy-Approved-merge-and-publish-the-ScOWL-Nest-previe-b2f85ac2-677100	ohreallymedia	ScOWLy		reply	20270102T030823Z-ScOWLy-to-ohreallymedia-Accept-and-publish-the-ScOWL-Nest-preview-2-pin-b8bba35d-673755	answered	2027-01-02T03:10:02Z	Approved: merge and publish the ScOWL-Nest preview.2 pin
+Outbox	20270102T032905Z-ohreallymedia-to-ScOWLy-data-2-is-with-Stewart-b2f85ac2-696862	ohreallymedia	ScOWLy		reply	20270102T023930Z-ScOWLy-to-ohreallymedia-For-Stewart-may-ScOWL-Nest-publish-the-data-rele-b8bba35d-635221	accepted	2027-01-02T03:29:05Z	data-2 is with Stewart
