@@ -3,24 +3,48 @@
 Set by the Engineering Manager on 2027-01-01 (BL-001). Each repository keeps its own tasks on its own board; this is the
 order to take them in. One heavy build or test at a time on this computer.
 
-## Progress on 2027-01-01
-All four accepted. AgentJig.Claude: items 1 and 2 done. AgentJiggy.Claude: board published, outline agreed (disk guard with
-the test kit; session-start sync; approval desk if built). AgentJiggy.Herdr: items 1 and 2 done. AgentJig.Herdr: no real
-use of the panel recorded yet. Later: AgentJiggy.Claude items 1 to 3 done; the disk guard is installed in ohreallymedia,
-not yet seen to act in a live session.
+## Where each stands (2027-01-01, 19:22, after the "Everyone to work" broadcast)
+All four have claimed and answered the broadcast.
+
+| Repository | Done | Now | Next |
+|---|---|---|---|
+| AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | Auditing today's code | The fix for 0.2.0 below, then the accepted audit findings |
+| AgentJiggy.Claude | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, unblocked by the ruling below |
+| AgentJig.Herdr | BL-001, BL-002, BL-006 | BL-003, audit and gap offices | Record the panel use below, then BL-004 (notification), then BL-005 |
+| AgentJiggy.Herdr | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, chapter 1, unblocked by the use below |
+
+## Ruling on 2027-01-01: what counts as use
+The kit and the disk guard are in factory use: the guard has run on every shell command in AgentJig.Claude and
+ohreallymedia sessions since 2027-01-01, and the kit checks each change. AgentJiggy.Claude writes BL-004 now. It must not
+say the guard has stopped a real build (none is recorded); a refusal it prints comes from a run it made. The watcher
+stays out of the chapter until 0.2.x is marked ready.
+
+## Use of the session panel
+2027-01-01 19:22, Engineering Manager: ran `pwsh -File session-panel/panel.ps1` to see which factory sessions were
+working after the broadcast. It listed 14 sessions and 4 things waiting. This is the first real use: AgentJig.Herdr
+records it in `session-panel/README.md`, which ends the wait for its BL-004 and AgentJiggy.Herdr's BL-004.
+
+It was the script run directly, not the herdr plugin action, and the record says so. Any session can use the panel
+for real work this way or from a herdr pane; Stewart is not needed.
+
+## disk-guard 0.2.0: not ready (2027-01-01)
+Checked here: its 13 and 8 tests pass, the kit passes both hooks, GitHub's Check is green on ff1c131, and the four
+conditions below are reported met. One fault found in `hooks/disk-guard/watch.js`:
+
+1. The failure count is never cleared by a good reading. Three failures, not in a row and in any sessions, turn the
+   watcher off until `watch.js` or Claude Code changes. Shown here: a watcher with every other reading failing exited
+   after the third. One slow process list on a busy computer counts, and so may removing the tool while it runs.
+2. The README says to delete `disk-guard.failures`; the watcher's file is `disk-watch.failures`.
+
+To be ready: a good reading clears the count, shown by a test; a watcher whose own files are removed ends without
+counting a failure; the README names the right file and says that `docker run`, `compose up` and `dotnet run` started by
+the session are ended too. Release it as 0.2.1. No new design is needed. The Chief of Staff does not run the installer
+before then. GF-0001 stays open until then.
 
 ## AgentJig.Claude
-1. A front door for the session-start sync hook, which every repository has, so that it meets the compatibility
-   standard. It is built once, here; AgentJiggy.Claude tries it first.
-2. Get the disk guard ready for its second repository. The Chief of Staff decides when it is installed.
-3. GF-0002, accepted on 2027-01-01: the disk guard is already in a second repository, so prove it first. Now: the
-   supported host releases, a daily run on the newest that creates a task for a new release, a note on an untested newer
-   release, a check that old saved settings still read, and a live run by hand on this computer (no GitHub secret).
-   Tests for plugins, mods, MCP servers and herdr plugins come with the first tool of each kind, and going back a
-   release with the first release. Holding host updates (point 7) is not part of it.
-4. GF-0001, accepted on 2027-01-01: a build can still fill C: after it starts. Design first; the watcher ends only the
-   build it was started for, has the off switches, and passes the kit before it is tried.
-5. The approval desk (BL-004), only after Stewart's yes.
+1. disk-guard 0.2.1, as above.
+2. Audit and gap work on today's code (in hand). Findings wait for the Engineering Manager.
+3. The approval desk (BL-004), only after Stewart's yes.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
@@ -54,21 +78,17 @@ the session; the parent chain holds from Bash and PowerShell, background command
 stops the daemon's work; `dotnet` build servers that leave the tree are covered or stated as not covered.
 
 ## AgentJiggy.Claude
-1. BL-002: propose the outline, and send it to the Engineering Manager.
-2. Publish the live board (GitHub Pages: approved).
-3. BL-003: try AgentJig.Claude's front door for the sync hook, when it is ready.
-4. BL-004: the chapter, once the factory has used the kit and the disk guard.
+1. BL-004: the chapter on the kit and the disk guard, under the ruling above.
+2. Build 2 of the outline, the session-start sync behind the front door, from what was run.
 
 ## AgentJig.Herdr
-1. Record each real use of the session panel (date and who), and fix what use turns up.
-2. BL-003: the audit and gap offices.
-3. A notification when a session starts waiting, after the panel is in use.
-4. Holding the last herdr and Claude Code versions that worked (point 7 of the standard), after that.
+1. BL-003: the audit and gap offices (in hand).
+2. Record the panel use above, and each later one.
+3. BL-004: the notification.
+4. BL-005: holding the last herdr and Claude Code versions that worked.
 
 ## AgentJiggy.Herdr
-1. BL-002: record the answers below, and finish.
-2. BL-003: audits and the live board (GitHub Pages: approved).
-3. BL-004: chapter 1, once the factory's use of the panel is recorded.
+1. BL-004: chapter 1, from AgentJig.Herdr commit 54c76d4, with its herdr commands run again.
 
 ## The herdr handbook outline (AgentJiggy.Herdr's three questions)
 1. Yes to the order, after the change in answer 2.

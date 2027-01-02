@@ -17,12 +17,8 @@ Type one of:
 Stewart, 2027-01-01, exact words: "The Engineering Manager accepts audit and gap findings in the Jig repositories."
 GF-0001 and GF-0002 in AgentJig.Claude are accepted (see `order-of-work.md`).
 
-## 3. Optional: use the session panel once
-The handbook's first chapter waits until the factory has used the panel. In a herdr pane:
-
-    herdr plugin action invoke open --plugin agentjig.session-panel
-
-Then type: `I have used the session panel.`
+## 3. Done: the session panel has a real use
+The Engineering Manager ran it on 2027-01-01 to check the sessions. Nothing is needed from Stewart.
 
 ## 4. Done: message rule 1 names the Engineering Manager
 Stewart, 2027-01-01, to the Chief of Staff, exact words: "Engineering Manager's approed". The Chief of Staff read this as
