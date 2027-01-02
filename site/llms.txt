@@ -28,27 +28,27 @@
   - llms_txt: https://scowly.ohreallymedia.com/llms.txt
   - index_json: https://scowly.ohreallymedia.com/index.json
   - schema: https://scowly.ohreallymedia.com/schema/recipe.schema.json
-- [AgentJiggy.Claude: A Toolsmith's Handbook for Claude Code (being started)](https://www.ohreallymedia.com/books/agentjiggy-claude.html): Being started, no chapter yet: A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Its first builds are planned.
+- [AgentJiggy.Claude: A Toolsmith's Handbook for Claude Code (being started)](https://www.ohreallymedia.com/books/agentjiggy-claude.html): Being started, not released yet: A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Chapters 1 and 2 are written.
   - type: Toolsmith's Handbook
   - stage: started (No chapter of this book is published yet. The builds on this page are the plan, and the plan may change.)
-  - planned builds, none written yet (as of 2027-01-01, from https://github.com/StewartScottRogers/AgentJiggy.Claude/blob/master/Book/outline.md):
-    - Stop a build before the disk fills: Disk guard (a PreToolUse hook), behind the front door, proved with the test kit. Used in AgentJig.Claude only.
-    - A start-up step that can fail safely: The session-start sync behind the front door. Used in AgentJig.Claude; installed in AgentJiggy.Claude.
+  - planned builds, chapters 1 and 2 are written; the third is not (as of 2027-01-01, from https://github.com/StewartScottRogers/AgentJiggy.Claude/blob/master/Book/outline.md):
+    - Stop a build before the disk fills: Disk guard (a PreToolUse hook), behind the front door, proved with the test kit. In factory use. Chapter 1 is written.
+    - A start-up step that can fail safely: The session-start sync behind the front door. Chapter 2 is written.
     - An approval an agent cannot write: Approval desk. A design only; it waits for a decision. This build comes out if the desk is not built.
   - Read the outline: https://github.com/StewartScottRogers/AgentJiggy.Claude/blob/master/Book/outline.md
   - Source on GitHub: https://github.com/StewartScottRogers/AgentJiggy.Claude
   - Task board: https://stewartscottrogers.github.io/AgentJiggy.Claude/
   - The tools: AgentJig.Claude: https://github.com/StewartScottRogers/AgentJig.Claude
-- [AgentJiggy.Herdr: A Toolsmith's Handbook for herdr (being started)](https://www.ohreallymedia.com/books/agentjiggy-herdr.html): Being started, no chapter yet: A Toolsmith's Handbook for herdr, about AgentJig.Herdr, our tools that extend herdr. Its first builds are planned.
+- [AgentJiggy.Herdr: A Toolsmith's Handbook for herdr (being started)](https://www.ohreallymedia.com/books/agentjiggy-herdr.html): Being started, not released yet: A Toolsmith's Handbook for herdr, about AgentJig.Herdr, our tools that extend herdr. Chapter 1 is written.
   - type: Toolsmith's Handbook
   - stage: started (No chapter of this book is published yet. The builds on this page are the plan, and the plan may change.)
-  - planned builds, none written yet (as of 2027-01-01, from https://github.com/StewartScottRogers/AgentJiggy.Herdr/blob/master/Book/outline.md):
-    - See every session: Session panel, the herdr plugin agentjig.session-panel. Tried once on herdr 0.9.5, with its off switch and removal; not yet used day to day, and not released.
+  - planned builds, chapter 1 is written; the others are not (as of 2027-01-01, from https://github.com/StewartScottRogers/AgentJig.Herdr/blob/master/Handbook/Book/outline.md):
+    - See every session: Session panel, the herdr plugin agentjig.session-panel. Chapter 1 is written, from commit 54c76d4 on herdr 0.9.5. The tool has had one real use so far, and is not released.
     - Be told when something waits: A notification when a session starts waiting. Not built; it comes after the panel is in use.
     - Keep working when herdr updates: Holding the last herdr version that passed the checks. Not built; it comes after the notification.
-  - Read the outline: https://github.com/StewartScottRogers/AgentJiggy.Herdr/blob/master/Book/outline.md
-  - Source on GitHub: https://github.com/StewartScottRogers/AgentJiggy.Herdr
-  - Task board: https://stewartscottrogers.github.io/AgentJiggy.Herdr/
+  - Read the outline: https://github.com/StewartScottRogers/AgentJig.Herdr/blob/master/Handbook/Book/outline.md
+  - Source on GitHub: https://github.com/StewartScottRogers/AgentJig.Herdr/tree/master/Handbook
+  - Task board: https://stewartscottrogers.github.io/AgentJig.Herdr/
   - The tools: AgentJig.Herdr: https://github.com/StewartScottRogers/AgentJig.Herdr
 
 ## Book types
@@ -118,11 +118,10 @@
       - ScOWL-Wisdom Software Engineer: AI agent, main agent; Builds ScOWL-Wisdom, the ontologies for ScOWL.; decides: Routine work on the software. Takes routine approvals from the ScOWLy Cookbook Author.
     - Engineering Manager: AI agent, sub-agent; Heads the tools and the handbooks: AgentJig.Claude and AgentJiggy.Claude for Claude Code, AgentJig.Herdr and AgentJiggy.Herdr for herdr.; decides: The backlog and its order, tool designs, handbook outlines, and when a tool is ready. The Chief of Staff decides when a ready tool goes into the other repositories. It sends no approvals: those come from the Chief of Staff.
       - AgentJig Software Engineer (AgentJig.Claude): AI agent, main agent; Builds AgentJig.Claude, extensions for Claude Code. Nothing is released yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
-      - AgentJiggy Handbook Author (AgentJiggy.Claude): AI agent, main agent; Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. No chapter is published yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
-      - AgentJig Software Engineer (AgentJig.Herdr): AI agent, main agent; Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. Nothing is released yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
-      - AgentJiggy Handbook Author (AgentJiggy.Herdr): AI agent, main agent; Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, about AgentJig.Herdr. No chapter is published yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
-- main agents of the repositories: Surly Cookbook Author; Curl Software Engineer; Surl Software Engineer; Snippy Cookbook Author; Snip Software Engineer; ScOWLy Cookbook Author; ScOWL Software Engineer; ScOWL-Nest Software Engineer; ScOWL-Wisdom Software Engineer; AgentJig Software Engineer (AgentJig.Claude); AgentJiggy Handbook Author (AgentJiggy.Claude); AgentJig Software Engineer (AgentJig.Herdr); AgentJiggy Handbook Author (AgentJiggy.Herdr)
-- reporting rule: Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: the AgentJig Software Engineer and the AgentJiggy Handbook Author for Claude Code, and the same pair for herdr. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.
+      - AgentJiggy Handbook Author (AgentJiggy.Claude): AI agent, main agent; Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Chapters 1 and 2 are written; nothing is released yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
+      - AgentJig Software Engineer (AgentJig.Herdr): AI agent, main agent; Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. The handbook about them, AgentJiggy.Herdr, is written in the same repository. Nothing is released yet.; decides: Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.
+- main agents of the repositories: Surly Cookbook Author; Curl Software Engineer; Surl Software Engineer; Snippy Cookbook Author; Snip Software Engineer; ScOWLy Cookbook Author; ScOWL Software Engineer; ScOWL-Nest Software Engineer; ScOWL-Wisdom Software Engineer; AgentJig Software Engineer (AgentJig.Claude); AgentJiggy Handbook Author (AgentJiggy.Claude); AgentJig Software Engineer (AgentJig.Herdr)
+- reporting rule: Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: the AgentJig Software Engineer and the AgentJiggy Handbook Author for Claude Code, and the AgentJig Software Engineer for herdr, whose sub-agent, the AgentJiggy Handbook Author, writes that handbook in the same repository. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.
 - note: The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.
 
 ## Contact

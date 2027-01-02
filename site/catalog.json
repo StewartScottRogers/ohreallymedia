@@ -57,7 +57,7 @@
     },
     "started": {
       "label": "Being started",
-      "short": "No chapter yet",
+      "short": "Not released yet",
       "banner": "No chapter of this book is published yet. The builds on this page are the plan, and the plan may change.",
       "unpublished": true
     },
@@ -354,25 +354,28 @@
       "author": "Stewart Rogers",
       "cover": "assets/agentjiggy-claude-cover.svg",
       "cover_alt": "Cover of AgentJiggy, A Toolsmith's Handbook for Claude Code: Piggy.Claude, a mechanical pig of hot pink enamel and chrome with one ear folded",
-      "summary": "A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Its first builds are planned.",
-      "description": "AgentJiggy.Claude is A Toolsmith's Handbook for Claude Code. It is about AgentJig.Claude, our open-source extensions for Claude Code. Every build is told in the same six steps: the need, choosing the tool, making it, proving it, fitting it, keeping it. Only what AgentJig.Claude ships gets a chapter, and a chapter is written after the factory has used the tool. Nothing of AgentJig.Claude is released yet.",
+      "summary": "A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Chapters 1 and 2 are written.",
+      "description": "AgentJiggy.Claude is A Toolsmith's Handbook for Claude Code. It is about AgentJig.Claude, our open-source extensions for Claude Code. Every build is told in the same six steps: the need, choosing the tool, making it, proving it, fitting it, keeping it. Only what AgentJig.Claude ships gets a chapter, and a chapter is written after the factory has used the tool. Chapters 1 and 2 are written. Nothing of AgentJig.Claude is released yet.",
       "facts": [],
       "builds": {
         "as_of": "2027-01-01",
         "source": "https://github.com/StewartScottRogers/AgentJiggy.Claude/blob/master/Book/outline.md",
         "intro": "The first build carries the front door and the test kit, which keep our tools from taking Claude Code down. Later builds use them and do not explain them again.",
+        "progress": "Chapters 1 and 2 are written; the third is not.",
         "items": [
           {
             "build": "Stop a build before the disk fills",
+            "tag": "Written",
             "need": "The disk fell to 3 GB twice in a day.",
             "tool": "Disk guard (a PreToolUse hook), behind the front door, proved with the test kit.",
-            "state": "Used in AgentJig.Claude only."
+            "state": "In factory use. Chapter 1 is written."
           },
           {
             "build": "A start-up step that can fail safely",
+            "tag": "Written",
             "need": "Every session pulls its repository through a hook that says nothing useful when it fails.",
             "tool": "The session-start sync behind the front door.",
-            "state": "Used in AgentJig.Claude; installed in AgentJiggy.Claude."
+            "state": "Chapter 2 is written."
           },
           {
             "build": "An approval an agent cannot write",
@@ -407,7 +410,7 @@
         "title": "AgentJiggy.Claude handbook",
         "description": "",
         "image": "assets/social/agentjiggy-claude.png",
-        "image_alt": "AgentJiggy.Claude: A Toolsmith's Handbook for Claude Code, marked Being started: no chapter yet.",
+        "image_alt": "AgentJiggy.Claude: A Toolsmith's Handbook for Claude Code, marked Being started: not released yet.",
         "keywords": [
           "Claude Code",
           "hooks",
@@ -432,19 +435,21 @@
       "author": "Stewart Rogers",
       "cover": "assets/agentjiggy-herdr-cover.svg",
       "cover_alt": "Cover of AgentJiggy, A Toolsmith's Handbook for herdr: Piggy.Herdr, a mechanical pig of peach enamel and chrome with lop ears and a herd bell",
-      "summary": "A Toolsmith's Handbook for herdr, about AgentJig.Herdr, our tools that extend herdr. Its first builds are planned.",
-      "description": "AgentJiggy.Herdr is A Toolsmith's Handbook for herdr, a terminal workspace manager for AI coding agents that others make. It is about AgentJig.Herdr, our open-source tools that extend herdr. Each chapter is one build, in the same order: the need, the tool, building it from an empty folder, proving it, turning it off, removing it, and what it does not do. A tool that plugs into herdr also shows that it goes off line without taking herdr down. A chapter is written only after the factory has used its tool and every example has been run. Nothing of AgentJig.Herdr is released yet.",
+      "summary": "A Toolsmith's Handbook for herdr, about AgentJig.Herdr, our tools that extend herdr. Chapter 1 is written.",
+      "description": "AgentJiggy.Herdr is A Toolsmith's Handbook for herdr, a terminal workspace manager for AI coding agents that others make. It is about AgentJig.Herdr, our open-source tools that extend herdr. Each chapter is one build, in the same order: the need, the tool, building it from an empty folder, proving it, turning it off, removing it, and what it does not do. A tool that plugs into herdr also shows that it goes off line without taking herdr down. A chapter is written only after the factory has used its tool and every example has been run. Chapter 1, See every session, is written. Nothing of AgentJig.Herdr is released yet.",
       "facts": [],
       "builds": {
         "as_of": "2027-01-01",
-        "source": "https://github.com/StewartScottRogers/AgentJiggy.Herdr/blob/master/Book/outline.md",
+        "source": "https://github.com/StewartScottRogers/AgentJig.Herdr/blob/master/Handbook/Book/outline.md",
         "intro": "The handbook covers only what AgentJig.Herdr ships.",
+        "progress": "Chapter 1 is written; the others are not.",
         "items": [
           {
             "build": "See every session",
+            "tag": "Written",
             "need": "Many sessions run at once, and finding what waits on Stewart means opening each one.",
             "tool": "Session panel, the herdr plugin agentjig.session-panel.",
-            "state": "Tried once on herdr 0.9.5, with its off switch and removal; not yet used day to day, and not released."
+            "state": "Chapter 1 is written, from commit 54c76d4 on herdr 0.9.5. The tool has had one real use so far, and is not released."
           },
           {
             "build": "Be told when something waits",
@@ -463,15 +468,15 @@
       "links": [
         {
           "label": "Read the outline",
-          "url": "https://github.com/StewartScottRogers/AgentJiggy.Herdr/blob/master/Book/outline.md"
+          "url": "https://github.com/StewartScottRogers/AgentJig.Herdr/blob/master/Handbook/Book/outline.md"
         },
         {
           "label": "Source on GitHub",
-          "url": "https://github.com/StewartScottRogers/AgentJiggy.Herdr"
+          "url": "https://github.com/StewartScottRogers/AgentJig.Herdr/tree/master/Handbook"
         },
         {
           "label": "Task board",
-          "url": "https://stewartscottrogers.github.io/AgentJiggy.Herdr/"
+          "url": "https://stewartscottrogers.github.io/AgentJig.Herdr/"
         },
         {
           "label": "The tools: AgentJig.Herdr",
@@ -485,7 +490,7 @@
         "title": "AgentJiggy.Herdr handbook",
         "description": "",
         "image": "assets/social/agentjiggy-herdr.png",
-        "image_alt": "AgentJiggy.Herdr: A Toolsmith's Handbook for herdr, marked Being started: no chapter yet.",
+        "image_alt": "AgentJiggy.Herdr: A Toolsmith's Handbook for herdr, marked Being started: not released yet.",
         "keywords": [
           "herdr",
           "terminal",
@@ -594,7 +599,7 @@
   "organization": {
     "intro": "Stewart Rogers, the publisher, is a person. Every other role on this chart is filled by an AI agent.",
     "note": "The two editors on this chart are AI agents. The editor named at the foot of each page is Stewart Rogers, a person.",
-    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: the AgentJig Software Engineer and the AgentJiggy Handbook Author for Claude Code, and the same pair for herdr. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.",
+    "reporting_rule": "Each Software Engineer reports to the Cookbook Author of the book its software belongs to. The Cookbook Authors report to the Chief of Staff, who reports to Stewart Rogers (Stewart, 2026-12-31). The chart is also the chain of command: each role takes approval from the one directly above it. What a level cannot decide goes up one level, and only Stewart's matters reach Stewart (Stewart, 2027-01-01). The Engineering Manager, a sub-agent of the Chief of Staff, heads the tools and the handbooks: the AgentJig Software Engineer and the AgentJiggy Handbook Author for Claude Code, and the AgentJig Software Engineer for herdr, whose sub-agent, the AgentJiggy Handbook Author, writes that handbook in the same repository. It decides when a tool is ready, and the Chief of Staff decides when it goes into the other repositories (Stewart, 2027-01-01). Approvals for that branch come from the Chief of Staff: the Engineering Manager is a sub-agent and sends none.",
     "key": [
       {
         "tag": "Person",
@@ -1287,7 +1292,7 @@
         "main": {
           "title": "AgentJiggy Handbook Author",
           "reports_to": "Engineering Manager",
-          "does": "Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. No chapter is published yet.",
+          "does": "Writes AgentJiggy.Claude, A Toolsmith's Handbook for Claude Code, about AgentJig.Claude. Chapters 1 and 2 are written; nothing is released yet.",
           "decides": "Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.",
           "links": [
             {
@@ -1304,12 +1309,12 @@
       },
       {
         "name": "AgentJig.Herdr",
+        "book": "agentjiggy-herdr",
         "family": "AgentJiggy.Herdr",
-        "pair": "For herdr",
         "main": {
           "title": "AgentJig Software Engineer",
           "reports_to": "Engineering Manager",
-          "does": "Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. Nothing is released yet.",
+          "does": "Builds AgentJig.Herdr, tools that extend herdr, a terminal workspace manager for AI coding agents that others make. The handbook about them, AgentJiggy.Herdr, is written in the same repository. Nothing is released yet.",
           "decides": "Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.",
           "links": [
             {
@@ -1322,30 +1327,17 @@
             }
           ]
         },
-        "groups": []
-      },
-      {
-        "name": "AgentJiggy.Herdr",
-        "book": "agentjiggy-herdr",
-        "family": "AgentJiggy.Herdr",
-        "pair": "For herdr",
-        "main": {
-          "title": "AgentJiggy Handbook Author",
-          "reports_to": "Engineering Manager",
-          "does": "Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, about AgentJig.Herdr. No chapter is published yet.",
-          "decides": "Its order of work comes from the Engineering Manager, and its approvals from the Chief of Staff.",
-          "links": [
-            {
-              "label": "Source",
-              "url": "https://github.com/StewartScottRogers/AgentJiggy.Herdr"
-            },
-            {
-              "label": "Task board",
-              "url": "https://stewartscottrogers.github.io/AgentJiggy.Herdr/"
-            }
-          ]
-        },
-        "groups": []
+        "groups": [
+          {
+            "label": "Handbook",
+            "titles": [
+              {
+                "title": "AgentJiggy Handbook Author",
+                "does": "Writes AgentJiggy.Herdr, A Toolsmith's Handbook for herdr, in the repository's Handbook folder. Chapter 1 is written; nothing is released yet."
+              }
+            ]
+          }
+        ]
       }
     ]
   },

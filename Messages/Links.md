@@ -11,7 +11,6 @@
 | child | AgentJig.Claude | master | https://github.com/StewartScottRogers/AgentJig.Claude.git |  |
 | child | AgentJiggy.Claude | master | https://github.com/StewartScottRogers/AgentJiggy.Claude.git |  |
 | child | AgentJig.Herdr | master | https://github.com/StewartScottRogers/AgentJig.Herdr.git |  |
-| child | AgentJiggy.Herdr | master | https://github.com/StewartScottRogers/AgentJiggy.Herdr.git |  |
 | descendant | Surl | master | https://github.com/StewartScottRogers/Surl.git |  |
 | descendant | Curl | master | https://github.com/StewartScottRogers/Curl.git |  |
 | descendant | Snip | master | https://github.com/StewartScottRogers/Snip.git |  |

@@ -663,17 +663,18 @@ page("catalog.html", "Catalog | " + PUB["name"], f"""
 
 # Book pages
 def builds_html(b):
-    """The builds a handbook plans (books[].builds), each marked Planned: what is built, the need, the tool and where
-    it stood on the date given. They come from the book's outline, which the section links to."""
+    """The builds a handbook plans (books[].builds), each marked Planned, or with its own "tag" once its chapter is
+    written: what is built, the need, the tool and where it stood on the date given. "progress" says which chapters are
+    written, when any is. They come from the book's outline, which the section links to."""
     builds = b.get("builds")
     if not builds:
         return ""
     cards = "".join(
-        f'<div class="card"><span class="tag">Planned</span><h3>{position}. {e(build["build"])}</h3>'
+        f'<div class="card"><span class="tag">{e(build.get("tag", "Planned"))}</span><h3>{position}. {e(build["build"])}</h3>'
         f'<dl class="build"><dt>The need</dt><dd>{e(build["need"])}</dd><dt>The tool</dt><dd>{e(build["tool"])}</dd>'
         f'<dt>Where it stands</dt><dd>{e(build["state"])}</dd></dl></div>'
         for position, build in enumerate(builds["items"], start=1))
-    return (f'<h2>Planned builds</h2>\n<p>Each chapter will be one build. None is written yet. This is the plan as it '
+    return (f'<h2>Planned builds</h2>\n<p>Each chapter will be one build. {e(builds.get("progress", "None is written yet."))} This is the plan as it '
             f'stood on {e(builds["as_of"])}, from <a href="{e(builds["source"])}">the book’s outline</a>. '
             f'{e(builds.get("intro", ""))}</p>\n<div class="cols">{cards}</div>\n')
 
@@ -814,10 +815,12 @@ def org_anchor(repository):
 
 
 def org_title(repository):
-    """A main agent's title as the chart shows it. Where two repositories give their main agents the same title, each
-    has its repository after it, so that they can be told apart."""
+    """A main agent's title as the chart shows it. Where another repository gives its main agent, or a sub-agent, the
+    same title, each main agent has its repository after it, so that they can be told apart."""
     title = repository["main"]["title"]
-    shared = sum(r["main"]["title"] == title for r in ORGANIZATION["repositories"]) > 1
+    def titles(r):
+        return [r["main"]["title"]] + [t if isinstance(t, str) else t["title"] for g in r.get("groups", []) for t in g["titles"]]
+    shared = sum(title in titles(r) for r in ORGANIZATION["repositories"]) > 1
     return f'{title} ({repository["name"]})' if shared else title
 
 
@@ -1228,7 +1231,7 @@ for b in BOOKS:
     for k, u in b["machine_readable"].items():
         lines.append(f"  - {k}: {u}")
     if b.get("builds"):
-        lines.append(f"  - planned builds, none written yet (as of {b['builds']['as_of']}, from {b['builds']['source']}):")
+        lines.append(f"  - planned builds, {b['builds'].get('progress', 'none written yet').rstrip('.').lower()} (as of {b['builds']['as_of']}, from {b['builds']['source']}):")
         lines += [f"    - {build['build']}: {build['tool']} {build['state']}" for build in b["builds"]["items"]]
     if unpublished(b):
         lines += [f"  - {link['label']}: {link['url']}" for link in b["links"]]
