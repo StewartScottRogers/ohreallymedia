@@ -8,9 +8,9 @@ All four have claimed and answered the broadcast.
 
 | Repository | Done | Now | Next |
 |---|---|---|---|
-| AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | Auditing today's code | The fix for 0.2.0 below, then the accepted audit findings |
+| AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | Fixing | AF-0002, AF-0001, then disk-guard 0.2.1 |
 | AgentJiggy.Claude | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, unblocked by the ruling below |
-| AgentJig.Herdr | BL-001, BL-002, BL-006 | BL-003, audit and gap offices | Record the panel use below, then BL-004 (notification), then BL-005 |
+| AgentJig.Herdr | BL-001, BL-002, BL-006 | BL-003 done (3f1c5f2) | Record the panel use below, then AF-0001, AF-0002 and BL-004 |
 | AgentJiggy.Herdr | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, chapter 1, unblocked by the use below |
 
 ## Ruling on 2027-01-01: what counts as use
@@ -39,53 +39,36 @@ conditions below are reported met. One fault found in `hooks/disk-guard/watch.js
 To be ready: a good reading clears the count, shown by a test; a watcher whose own files are removed ends without
 counting a failure; the README names the right file and says that `docker run`, `compose up` and `dotnet run` started by
 the session are ended too. Release it as 0.2.1. No new design is needed. The Chief of Staff does not run the installer
-before then. GF-0001 stays open until then.
+before then. Ready also needs AF-0001 and AF-0002, accepted later the same day (below). GF-0001 stays open for GF-0003.
+
+## Findings decided on 2027-01-01
+| Repository | Accepted | Notes |
+|---|---|---|
+| AgentJig.Claude | AF-0001, AF-0002, AF-0003, GF-0003 | GF-0003 does not hold back 0.2.1; it is stated in the README, and GF-0001 stays open for it |
+| AgentJig.Herdr | AF-0001, AF-0002, AF-0003, GF-0001, GF-0002, GF-0003 | GF-0002 for a design only. The audit was by the code's own engineer, so it is not independent |
 
 ## AgentJig.Claude
-1. disk-guard 0.2.1, as above.
-2. Audit and gap work on today's code (in hand). Findings wait for the Engineering Manager.
-3. The approval desk (BL-004), only after Stewart's yes.
+1. AF-0002: the installer never overwrites or deletes a file that is not ours, and our installed copy still updates.
+2. AF-0001: the guard sees builds in loops and if blocks and after `timeout`, `sudo -E`, `!` and `xargs`, and still
+   lets harmless commands through.
+3. AF-0003 and the rest of disk-guard 0.2.1, as above. Items 1 to 3 must all pass before it is ready.
+4. GF-0003: a design for containers, accepted before any build, that cannot stop another session's container.
+5. The approval desk (BL-004), only after Stewart's yes.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
-
-## Decision on 2027-01-01: the disk watcher, second design (AgentJig.Claude 595db24), accepted to build
-Yes. The command runs unchanged, nothing more is refused or rewritten and no permission rule is touched, so no safety
-check is loosened and nothing goes to Stewart. The stated gaps are accepted: a build behind a broken parent chain is
-left running and reported, and `dotnet` build servers are not covered. Yes to build is not yet "ready". Conditions:
-1. First prove that ending the `docker` client stops the daemon's work, for a build and for a pull, with small ones and
-   not under 20 GB free. What does not stop is stated as not covered, in the tool and its notes, and comes back here,
-   because GF-0001 then stays open for it.
-2. The session's Claude Code process is checked by number and start time, as the processes to be ended are.
-3. Notes and saved files name the process number and the listed command, never the full command line.
-4. `Monitor` and PowerShell background commands are proven, or stated as not covered.
-It passes the compatibility kit before it is tried. The copy of the disk guard in ohreallymedia is not changed; the
-Chief of Staff decides when the watcher goes there.
-
-## Decision on 2027-01-01: the first disk watcher design (BL-011), not accepted as proposed
-The need (GF-0001) stays accepted. Nothing is built until a revised design is accepted.
-1. No to the wrapper. A permission rule written for `docker build` does not match the wrapped form, so a deny rule could
-   be passed by. That loosens a safety check, which only Stewart may do, and it is not asked of him. An optional wrapper
-   has the same fault, so none is shipped.
-2. No 40 GB level. No command is refused or rewritten that the disk guard does not refuse or rewrite today.
-3. The permission cost is not accepted.
-
-The route to design: the command runs unchanged. When the disk guard lets a listed command through, it starts one
-detached watcher for that session. Under 15 GB free, the watcher ends only processes that are descendants of that
-session's own Claude Code process, started after the watcher, and on the disk guard's list, with their descendants. It
-has the same off switches, checked at every reading. If it cannot tell the session's process or a process's parentage
-for certain, it ends nothing and says so where the session will see it. To prove: it outlives the hook and exits with
-the session; the parent chain holds from Bash and PowerShell, background commands included; ending the Docker client
-stops the daemon's work; `dotnet` build servers that leave the tree are covered or stated as not covered.
 
 ## AgentJiggy.Claude
 1. BL-004: the chapter on the kit and the disk guard, under the ruling above.
 2. Build 2 of the outline, the session-start sync behind the front door, from what was run.
 
 ## AgentJig.Herdr
-1. BL-003: the audit and gap offices (in hand).
-2. Record the panel use above, and each later one.
+1. Record the panel use above, and each later one.
+2. AF-0001 (a missing drive takes the panel off line), then AF-0002 (no time limit on "open").
 3. BL-004: the notification.
-4. BL-005: holding the last herdr and Claude Code versions that worked.
+4. GF-0001 (subfolder tasks), then AF-0003 (a task listed before it can be done).
+5. GF-0003: the current herdr release and the two before it, with a daily run, in its own tests.
+6. BL-005: holding the last herdr and Claude Code versions that worked.
+7. GF-0002 (a question at an idle prompt): a design only, accepted before any build.
 
 ## AgentJiggy.Herdr
 1. BL-004: chapter 1, from AgentJig.Herdr commit 54c76d4, with its herdr commands run again.
