@@ -126,7 +126,7 @@
         "command": "curl -s --remote-name-all --create-dirs --output-dir fetched -w \"%{url.path} %{http_code} %{content_type}\\n\" http://127.0.0.1:8080/index.html http://127.0.0.1:8080/css/site.css http://127.0.0.1:8080/js/app.js http://127.0.0.1:8080/img/logo.png http://127.0.0.1:8080/img/icon.svg http://127.0.0.1:8080/data/menu.json",
         "claim": "Each file of the site is answered 200 with the Content-Type its extension names, text/html, text/css, text/javascript, image/png, image/svg+xml and application/json, and the bodies are saved, not printed.",
         "result": "/index.html 200 text/html\n/css/site.css 200 text/css\n/js/app.js 200 text/javascript\n/img/logo.png 200 image/png\n/img/icon.svg 200 image/svg+xml\n/data/menu.json 200 application/json",
-        "verified": "verified (every case passed); surl 1.0.0, curl 8.24.0; windows, linux, macos; 2027-01-01",
+        "verified": "verified (every case passed); surl 1.0.1, curl 8.24.0; windows, linux, macos; 2027-01-01",
         "source": "https://surly.ohreallymedia.com/recipes/http-serve-a-small-website.md"
       },
       "links": [
