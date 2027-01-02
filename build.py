@@ -1103,8 +1103,9 @@ GITHUB_ACCOUNT = "https://github.com/StewartScottRogers/"
 RECOVERY_SOURCE = GITHUB_ACCOUNT + "ohreallymedia/blob/main/Recovery/"
 RECOVERY_RAW = "https://raw.githubusercontent.com/StewartScottRogers/ohreallymedia/main/Recovery/"
 GET_FACTORY = RECOVERY_RAW + "Get-DarkFactory.cmd"
-# The download is the repositories of messages/repositories.json and the factory's notes, as in Get-DarkFactory.ps1.
-NOTES_REPOSITORY = "BookIdeas-Public"
+# The download is the repositories of messages/repositories.json, as in Get-DarkFactory.ps1. The factory's notes are
+# in the Records folder of ohreallymedia.
+NOTES_FOLDER = GITHUB_ACCOUNT + "ohreallymedia/tree/main/Records"
 repository_links = ", ".join(f'<a href="{GITHUB_ACCOUNT}{e(name)}">{e(name)}</a>' for name in MESSAGE_REPOSITORIES)
 recovery_built = [
     "A backup every 30 minutes of work that is not on GitHub yet.",
@@ -1123,7 +1124,7 @@ page("recovery.html", "Recovery | " + PUB["name"], f"""
 <p class="lede">Anyone can download the dark factory. A team member can set up a computer to work in it. Its owner can put it back on a new computer. This is a first version and it will grow.</p></section>
 
 <section id="get"><h2>Anyone: get the dark factory</h2>
-<p>The dark factory is the set of repositories in which AI agents write and test the software and books of {e(PUB['name'])}, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. One download copies the factory’s {number_word(len(MESSAGE_REPOSITORIES))} repositories and its notes, and nothing else. It needs no GitHub account and no sign-in.</p>
+<p>The dark factory is the set of repositories in which AI agents write and test the software and books of {e(PUB['name'])}, while a person sets the direction. The <a href="factory/">factory tour</a> shows it at work. One download copies the factory’s {number_word(len(MESSAGE_REPOSITORIES))} repositories, which hold its notes, and nothing else. It needs no GitHub account and no sign-in.</p>
 <p class="notice"><strong>It overwrites changes in copies you already have.</strong> A repository that is already in the folder is made to match GitHub. Its changed files and unpushed commits are saved to <code>Repos\\_saved</code> first.</p>
 <p class="cta"><a href="{GET_FACTORY}">Get-DarkFactory.cmd</a></p>
 <p>Right-click the button, choose <em>Save link as</em>, then double-click the saved file. Or paste this line into PowerShell:</p>
@@ -1137,8 +1138,8 @@ page("recovery.html", "Recovery | " + PUB["name"], f"""
 <li>After <code>n</code> it asks nothing more, starts nothing and changes no other settings. Only after <code>y</code> does it ask, at the end, whether to set up this computer to run a factory; Enter means no.</li>
 <li>It runs <a href="{RECOVERY_SOURCE}Get-DarkFactory.ps1">Get-DarkFactory.ps1</a> and <a href="{RECOVERY_SOURCE}Common.ps1">Common.ps1</a>, which you can read first.</li>
 </ul>
-<p>The repositories: {repository_links}. The notes: <a href="{GITHUB_ACCOUNT}{NOTES_REPOSITORY}">{NOTES_REPOSITORY}</a>.</p>
-<p>Each repository’s LICENSE file says what may be done with it. ohreallymedia and {NOTES_REPOSITORY} have no licence file at present.</p>
+<p>The repositories: {repository_links}. The notes are in the <a href="{NOTES_FOLDER}">Records folder of ohreallymedia</a>.</p>
+<p>Each repository’s LICENSE file says what may be done with it. ohreallymedia has no licence file at present.</p>
 <p>Sign-ins and passwords are not included.</p></section>
 
 <section id="team"><h2>Team member: set up a factory</h2>
@@ -1152,7 +1153,7 @@ page("recovery.html", "Recovery | " + PUB["name"], f"""
 </ol></section>
 
 <section id="recover"><h2>Owner: recover the factory</h2>
-<p>For the owner, on a new Windows 10 or 11 computer, when the old one is lost or broken. Memory, skills and settings come back from their newest backup, which is kept with the factory’s notes.</p>
+<p>For the owner, on a new Windows 10 or 11 computer, when the old one is lost or broken. Memory, skills and settings come back from their newest backup, which is kept in the ohreallymedia repository.</p>
 <ol>
 <li>Have ready: the GitHub and Claude passwords and two-factor recovery codes, an administrator account and an internet connection.</li>
 <li>If the old computer was lost or stolen, sign out its sessions at GitHub and Claude first.</li>

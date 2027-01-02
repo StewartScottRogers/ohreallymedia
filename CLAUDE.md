@@ -73,13 +73,13 @@ by broadcast with the rest), whichever computer each is on.
   Engineering Manager (Stewart, 2027-01-01),
   Outreach Secretary (Stewart, 2027-01-01; reports to the Marketing Manager; all communication outside the dark factory;
   a sub-agent, not a repository; drafts only, Stewart sends; records in `Outreach/`).
-- Every agent, the Chief of Staff included, improves its job skills; notes are in the public repository
-  `BookIdeas-Public`, beside this one, `notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
+- Every agent, the Chief of Staff included, improves its job skills; notes are in `Records/notes/<role>.md`. Changes to a job description are approved by the Chief of Staff and reported.
 - A new cookbook always starts with our own open-source GitHub project, new or a port of an existing one, and is about
   and for that project (it may also cover the original).
 - The org chart links each title to its work, at most three links each, short first. The idea bank is public on the
-  ideas page (Stewart, 2026-12-31). Staff notes, reports and records stay in `BookIdeas-Public`: save each report in
-  `work\<title>\` and keep `waiting.md` current. Everything in it is public (Stewart, 2027-01-01): write no personal
+  ideas page (Stewart, 2026-12-31). Staff notes, reports and records stay in `Records/` (Stewart, 2027-01-01, on moving
+  `BookIdeas-Public` here: "I need to manage the repo proliferation complexity"): save each report in
+  `Records\work\<title>\` and keep `Records\waiting.md` current. Everything in it is public (Stewart, 2027-01-01): write no personal
   data there.
 - Everything is open source, protected by licences and copyright law, not by hiding it (Stewart, 2026-12-31). Do not
   propose secrecy for ideas or work. Credentials and personal data are still never published.
@@ -103,4 +103,4 @@ Assume the computer can be destroyed at any time; recovery must work on a new on
   half-hourly message check, run `pwsh -NoProfile -File Recovery/Check-Backup.ps1` and deal with what it reports.
 - A change to `Recovery/Backup.ps1` must pass `Recovery/Test-Backup.ps1`.
 - Anything new that a computer must have installed goes on the recovery requirements list the same day.
-- The plan and its progress: BookIdeas-Public `work/Chief of Staff/2026-12-31 disaster recovery plan.md`.
+- The plan and its progress: `Records/work/Chief of Staff/2026-12-31 disaster recovery plan.md`.

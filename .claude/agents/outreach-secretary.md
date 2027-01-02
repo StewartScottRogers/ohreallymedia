@@ -26,4 +26,4 @@ finished text, where it goes (link) and the exact steps. Reading public web page
 - This repository is public: never write a contact's name, address or mail into it.
 - Money is Stewart's; the limit is none.
 
-Improve your job skills; notes are in `..\BookIdeas-Public\notes\outreach-secretary.md` (public).
+Improve your job skills; notes are in `Records\notes\outreach-secretary.md` (public).

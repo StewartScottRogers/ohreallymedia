@@ -62,7 +62,7 @@ if ($LASTEXITCODE -ne 0) { gh auth login --hostname github.com --git-protocol ht
 gh auth setup-git; Assert-Ok 'Setting up git for GitHub'
 $ErrorActionPreference = 'Stop'
 
-Step 'Download the publisher and the private notes'
+Step 'Download the publisher'
 $common = Join-Path $PSScriptRoot 'Common.ps1'
 if (-not (Test-Path $common)) {
     $common = Join-Path $env:TEMP 'DarkFactory-Common.ps1'
@@ -74,11 +74,8 @@ Assert-NoSession $Root
 New-Item -ItemType Directory -Force $Root | Out-Null
 $saved = Join-Path $Root "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $ErrorActionPreference = 'Continue'
-foreach ($name in 'ohreallymedia', 'BookIdeas-Public') {
-    if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Root $name) $saved -UseGh)) {
-        if ($name -eq 'ohreallymedia') { throw "$name could not be downloaded. Fix what it says above, then run Recover.cmd again." }
-        "  The factory's notes are not open to this account; carrying on without them."
-    }
+if (-not (Sync-Checkout 'https://github.com/StewartScottRogers/ohreallymedia.git' (Join-Path $Root 'ohreallymedia') $saved -UseGh)) {
+    throw 'ohreallymedia could not be downloaded. Fix what it says above, then run Recover.cmd again.'
 }
 $ErrorActionPreference = 'Stop'
 $recovery = Join-Path $Root 'ohreallymedia\Recovery'
@@ -99,8 +96,8 @@ if (-not $NoInstall) {
 }
 
 Step 'Restore memory, skills and settings'
-if (Test-Path (Join-Path $Root 'BookIdeas-Public\.git')) {
-    & (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'BookIdeas-Public') -ClaudeHome $ClaudeHome -ReposRoot $Root
+if (Test-Path (Join-Path $Root 'ohreallymedia\.git')) {
+    & (Join-Path $recovery 'Restore-Home.ps1') -HomeRepo (Join-Path $Root 'ohreallymedia') -ClaudeHome $ClaudeHome -ReposRoot $Root
 }
 
 $skill = Join-Path $ClaudeHome 'skills\recover-dark-factory'

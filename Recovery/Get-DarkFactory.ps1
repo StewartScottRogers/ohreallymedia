@@ -56,7 +56,6 @@ catch { "$_"; exit 1 }
 New-Item -ItemType Directory -Force $Folder | Out-Null
 $saved = Join-Path $Folder "_saved\$(Get-Date -Format yyyyMMdd-HHmmss)"
 $failed = 0
-$names = @($names) + 'BookIdeas-Public'   # the factory's notes
 foreach ($name in $names) {
     if (-not (Sync-Checkout "https://github.com/StewartScottRogers/$name.git" (Join-Path $Folder $name) $saved -UseGh:$useGh)) { $failed++ }
 }

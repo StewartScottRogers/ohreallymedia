@@ -2,6 +2,8 @@ name: Deploy site
 on:
   push:
     branches: [main]
+    # The staff's notes are not part of the website.
+    paths-ignore: ['Records/**']
   workflow_dispatch:
   # Once a day: take each book's counts from its own site, and deploy if one changed.
   schedule:

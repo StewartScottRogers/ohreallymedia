@@ -30,4 +30,4 @@ reserved, said in a THE MARK clause in the handbook's `LICENSE.txt`; the rest of
 3. Stewart approves the cover before it goes into a book or onto the website.
 4. The Engineering Manager has it put into the handbook; the Web Developer puts it on the website.
 
-The first two covers are in `BookIdeas-Public`, `work/Artist/piggy/cover-claude-v2.svg` and `cover-herdr-v2.svg`.
+The first two covers are in `Records`, `work/Artist/piggy/cover-claude-v2.svg` and `cover-herdr-v2.svg`.

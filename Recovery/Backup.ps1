@@ -1,6 +1,6 @@
 # Backs up work that is not on GitHub yet, without touching any checkout.
 # Each checkout and worktree goes to refs/backup/<computer id>/<folder> in its own repository; stashes to
-# .../<folder>-stash<N>. Claude's memory, skills and settings go to .../home in the BookIdeas-Public repository.
+# .../<folder>-stash<N>. Claude's memory, skills and settings go to .../home in the ohreallymedia repository.
 # Files that look like secrets, and files over the size limit, are left out and reported in the status file.
 [CmdletBinding()]
 param(
@@ -12,7 +12,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 if (-not $Root) { $Root = Split-Path (Split-Path $PSScriptRoot) }
-if (-not $HomeRepo) { $HomeRepo = Join-Path $Root 'BookIdeas-Public' }
+if (-not $HomeRepo) { $HomeRepo = Join-Path $Root 'ohreallymedia' }
 $PSNativeCommandUseErrorActionPreference = $false
 $env:GIT_TERMINAL_PROMPT = '0'
 $env:GCM_INTERACTIVE = 'never'
@@ -31,6 +31,7 @@ $env:GIT_AUTHOR_NAME = $env:GIT_COMMITTER_NAME = 'Dark factory backup'
 $env:GIT_AUTHOR_EMAIL = $env:GIT_COMMITTER_EMAIL = "$($id.Split('.')[0])@users.noreply.github.com"
 
 $items = [System.Collections.Generic.List[object]]::new()
+$script:stagingHome = $false
 function Add-Result($name, $state, $detail) { $items.Add([pscustomobject]@{ name = $name; state = $state; detail = $detail }) }
 
 function Invoke-Git([string]$dir) {
@@ -50,7 +51,8 @@ function Get-Refusal($dir, $spec, $path) {
     if ([long]$size -gt $MaxBytes) { return "larger than $MaxBytes bytes" }
     $text = & git -C $dir cat-file blob $spec 2>$null | Out-String
     if ($text -cmatch $secretText) { return 'looks like a secret' }
-    if ($dir -eq $HomeRepo -and $text -match $personal) { return 'has a personal email address' }
+    $isNotes = $script:stagingHome -or ($dir -eq $HomeRepo -and $path -like 'Records/*')
+    if ($isNotes -and $text -match $personal) { return 'has a personal email address' }
 }
 
 # Refusals in commits that no remote has: pushing them would publish them.
@@ -147,7 +149,9 @@ function Backup-Home {
             New-Item -ItemType Directory -Force (Split-Path $to) | Out-Null
             Copy-Item $from $to -Recurse -Force
         }
-        $tree = New-Snapshot $HomeRepo 'home' $null @("--work-tree=$stage")
+        $script:stagingHome = $true
+        try { $tree = New-Snapshot $HomeRepo 'home' $null @("--work-tree=$stage") }
+        finally { $script:stagingHome = $false }
         $ref = "refs/backup/$id/home"
         $there = "$(Invoke-Git $HomeRepo ls-remote origin $ref)" -split '\s' | Select-Object -First 1
         $thereTree = if ($there) { & git -C $HomeRepo rev-parse "$there^{tree}" 2>$null }

@@ -3,8 +3,8 @@
   python tools/copy_ideas.py <folder with the bank's *.jsonl files>     then run build.py
   python tools/copy_ideas.py <folder> --check                           print the counts, and write nothing
 
-The bank is kept in a private repository, one file per category and one idea per line. Only the fields named
-in TEXT_FIELDS, the six scores and "checked" are copied: nothing else in that repository is read. The build
+The bank is kept in Records/bank in this repository, one file per category and one idea per line. Only the fields named
+in TEXT_FIELDS, the six scores and "checked" are copied: nothing else in that folder is read. The build
 needs only site/ideas.json, so the site builds without the bank.
 
 The ideas hold text that was partly read from the web. Here it is kept as plain text, a link is kept only when

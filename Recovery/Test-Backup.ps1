@@ -53,6 +53,19 @@ Check 'committed secret fails the run' ($LASTEXITCODE -eq 1)
 git -C "$t\restored" fetch --quiet --force origin 'refs/backup/*:refs/backup/*'
 Check 'committed secret is not pushed' ((git -C "$t\restored" ls-tree -r --name-only $ref) -notcontains 'leak.txt')
 
+# The repository that holds the memory also holds the notes, in Records: an address is held back from the notes only.
+$site = "$t\repos\publisher"
+New-Repo $site "$t\remotes\publisher.git"
+Set-Content "$site\a.txt" 'one'; git -C $site add -A; git -C $site commit --quiet -m first; git -C $site push --quiet origin HEAD 2>$null
+New-Item -ItemType Directory "$site\Records" | Out-Null
+Set-Content "$site\Records\note.md" 'someone@somewhere.com'
+Set-Content "$site\page.md" 'someone@somewhere.com'
+& "$PSScriptRoot\Backup.ps1" -Root "$t\repos" -StateDir "$t\state" -ClaudeHome "$t\claude" -HomeRepo $site
+git -C "$t\restored" remote set-url origin "$t\remotes\publisher.git"
+git -C "$t\restored" fetch --quiet --force origin 'refs/backup/*:refs/backup/*'
+$kept = git -C "$t\restored" ls-tree -r --name-only "refs/backup/$id/publisher"
+Check 'an address in the notes is held back' (($kept -contains 'page.md') -and ($kept -notcontains 'Records/note.md'))
+
 Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue
 "$failures failure(s)"
 exit [int]($failures -gt 0)

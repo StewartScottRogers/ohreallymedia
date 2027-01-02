@@ -5,7 +5,7 @@ function Check($what, $ok) { if ($ok) { "pass  $what" } else { "FAIL  $what"; $s
 
 New-Item -ItemType Directory "$t\remotes", "$t\old", "$t\claude" | Out-Null
 '{ "demo": null, "other": "demo" }' | Set-Content "$t\list.json"
-foreach ($name in 'demo', 'other', 'BookIdeas-Public') {
+foreach ($name in 'demo', 'other', 'ohreallymedia') {
     git init --quiet --bare "$t\remotes\$name.git"
     git clone --quiet "$t\remotes\$name.git" "$t\old\$name" 2>$null
     git -C "$t\old\$name" config user.name test; git -C "$t\old\$name" config user.email test@example.invalid
@@ -16,11 +16,11 @@ foreach ($name in 'demo', 'other', 'BookIdeas-Public') {
 $work = "$t\old\demo"
 Set-Content "$work\b.txt" 'unpushed'; git -C $work add -A; git -C $work commit --quiet -m second
 Set-Content "$work\a.txt" 'uncommitted'
-& "$PSScriptRoot\Backup.ps1" -Root "$t\old" -StateDir "$t\state-old" -ClaudeHome "$t\claude" -HomeRepo "$t\old\BookIdeas-Public"
+& "$PSScriptRoot\Backup.ps1" -Root "$t\old" -StateDir "$t\state-old" -ClaudeHome "$t\claude" -HomeRepo "$t\old\ohreallymedia"
 Remove-Item "$t\old" -Recurse -Force    # the computer is lost
 
 $common = @{ Root = "$t\new"; StateDir = "$t\state-new"; List = "$t\list.json" }
-git clone --quiet "$t\remotes\BookIdeas-Public.git" "$t\new\BookIdeas-Public" 2>$null
+git clone --quiet "$t\remotes\ohreallymedia.git" "$t\new\ohreallymedia" 2>$null
 & "$PSScriptRoot\Recover-Repos.ps1" @common -ClaudeHome "$t\claude" -Remote "$t\remotes"
 Check 'repositories arrive' ((Test-Path "$t\new\demo\a.txt") -and (Test-Path "$t\new\other\a.txt"))
 & "$PSScriptRoot\Restore-Work.ps1" @common
@@ -47,8 +47,8 @@ Check 'a snapshot never carries a personal address' ((git -C "$t\remotes\demo.gi
 Check 'own and older backups are mine' ((Test-OwnBackup 'StewartScottRogers.ab' 'StewartScottRogers') -and (Test-OwnBackup '1c7c164a' 'StewartScottRogers'))
 Check 'a colleague''s backup is not mine' (-not (Test-OwnBackup 'helper.cd' 'StewartScottRogers') -and -not (Test-OwnBackup '1c7c164a' 'helper'))
 Set-Content "$t\claude\settings.json" '{"who":"someone@somewhere.com"}'
-& "$PSScriptRoot\Backup.ps1" -Root "$t\new" -StateDir "$t\state-new" -ClaudeHome "$t\claude" -HomeRepo "$t\new\BookIdeas-Public"
-Check 'an email address is held out of the memory backup' ((git -C "$t\remotes\BookIdeas-Public.git" ls-tree -r --name-only "refs/backup/$id/home") -notcontains 'settings.json')
+& "$PSScriptRoot\Backup.ps1" -Root "$t\new" -StateDir "$t\state-new" -ClaudeHome "$t\claude" -HomeRepo "$t\new\ohreallymedia"
+Check 'an email address is held out of the memory backup' ((git -C "$t\remotes\ohreallymedia.git" ls-tree -r --name-only "refs/backup/$id/home") -notcontains 'settings.json')
 
 Remove-Item $t -Recurse -Force -ErrorAction SilentlyContinue
 "$failures failure(s)"
