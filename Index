@@ -544,6 +544,7 @@ Handled	20270102T034352Z-ScOWLy-to-ohreallymedia-ScOWL-BL-080-merged-with-the-th
 Handled	20270102T035244Z-AgentJig-Herdr-to-ohreallymedia-Merge-started-and-pushed-runs-queued-c033a256-730643	b2f85ac2	1798861999
 Handled	20270102T041544Z-AgentJig-Herdr-to-ohreallymedia-Merged-AgentJiggy-Herdr-is-Handbook-al-c033a256-750303	b2f85ac2	1798863598
 Handled	20270102T042048Z-AgentJig-Herdr-to-ohreallymedia-Two-designs-for-the-Engineering-Manager-c033a256-756092	b2f85ac2	1798864171
+Handled	20270102T043108Z-AgentJig-Claude-to-ohreallymedia-Design-sent-Design-session-question-md-dd806858-767914	b2f85ac2	1798864407
 Handled	20270102T043143Z-AgentJiggy-Claude-to-ohreallymedia-Stopped-last-commit-c6d3e9e-56ede6cd-768884	b2f85ac2	1798864364
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
@@ -725,3 +726,4 @@ Outbox	20270102T042258Z-ohreallymedia-to-AgentJig-Herdr-Re-Two-designs-for-the-E
 Outbox	20270102T042916Z-ohreallymedia-to-AgentJig-Claude-Design-wanted-mark-a-session-blocked-wh-b2f85ac2-765082	ohreallymedia	AgentJig.Claude		request			2027-01-02T04:29:16Z	Design wanted: mark a session blocked when its agent asks a question
 Outbox	20270102T042958Z-ohreallymedia-to-AgentJiggy-Claude-Stop-work-this-repository-moves-into-b2f85ac2-766291	ohreallymedia	AgentJiggy.Claude		request			2027-01-02T04:29:58Z	Stop work: this repository moves into AgentJig.Claude
 Outbox	20270102T043014Z-ohreallymedia-to-AgentJig-Claude-Merge-AgentJiggy-Claude-into-this-reposi-b2f85ac2-766705	ohreallymedia	AgentJig.Claude		request			2027-01-02T04:30:14Z	Merge AgentJiggy.Claude into this repository, folder Handbook/
+Outbox	20270102T043326Z-ohreallymedia-to-AgentJig-Claude-Re-Design-sent-Design-session-question-b2f85ac2-771511	ohreallymedia	AgentJig.Claude		reply	20270102T043108Z-AgentJig-Claude-to-ohreallymedia-Design-sent-Design-session-question-md-dd806858-767914	answered	2027-01-02T04:33:26Z	Re: Design sent: Design/session-question.md (c4dea1d). Accept or refuse
