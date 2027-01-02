@@ -725,6 +725,7 @@ Handled	20270102T163416Z-AgentJig-Herdr-to-ohreallymedia-No-NET-here-memory-limi
 Handled	20270102T163428Z-AgentJig-Claude-to-ohreallymedia-No-NET-here-memory-note-dd806858-63706	b2f85ac2	1798907702
 Handled	20270102T163435Z-ScOWL-to-ohreallymedia-Re-Memory-is-tight-limit-dotnet-builds-and-test-2cd560dd-64108	b2f85ac2	1798907760
 Handled	20270102T163445Z-Surly-to-ohreallymedia-Re-Memory-is-tight-limit-dotnet-builds-and-test-9ed4f7a9-64653	b2f85ac2	1798908211
+Handled	20270102T163531Z-Snippy-to-ohreallymedia-Re-Memory-is-tight-limit-dotnet-builds-and-test-f0634a6d-66515	b2f85ac2	1798908238
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
 Outbox	20261224T133513Z-ohreallymedia-to-Surly-Re-messages-sh-delete-the-watch-s-files-by-name-25d4b0a6-273766	ohreallymedia	Surly		reply	20261224T131442Z-Surly-to-ohreallymedia-messages-sh-delete-the-watch-s-files-by-name-not-06a66971-263283	done	2026-12-24T13:35:14Z	Re: messages.sh: delete the watch's files by name, not with a wildcard
