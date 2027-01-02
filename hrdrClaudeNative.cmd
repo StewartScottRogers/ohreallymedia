@@ -487,7 +487,7 @@ REM
 REM  wait-output first blocks until the pane's shell prints a prompt (a ">"), so we
 REM  do not fire keystrokes into a shell that has not finished starting.
 "%HERDR%" pane wait-output "%PANE_ID%" --match ">" --timeout 15000 >nul 2>nul
-"%HERDR%" pane send-text "%PANE_ID%" "claude --model %CLAUDE_MODEL% --dangerously-skip-permissions --verbose"
+"%HERDR%" pane send-text "%PANE_ID%" "claude --chrome --model %CLAUDE_MODEL% --dangerously-skip-permissions --verbose"
 "%HERDR%" pane send-keys "%PANE_ID%" Enter
 if errorlevel 1 (
     set "ERRMSG=herdr could not launch Claude in the pane."
