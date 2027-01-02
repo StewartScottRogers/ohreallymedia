@@ -1,66 +1,31 @@
 'use strict';
-// Disk guard: refuses to start a big build or image pull when the system drive is low. Called by compat/door.js.
+// Disk guard: refuses to start a big build or image pull when the system drive is low, and starts the disk watcher
+// for one it lets through. Called by compat/door.js.
 
 const fs = require('fs');
 const path = require('path');
+const { heavy } = require('./commands.js');
+const { freeGB } = require('./free.js');
 
-// Splits a command line into simple commands, each a list of words. Quoted text stays one word.
-function commands(line) {
-  const all = [[]];
-  let word = null;
-  let quote = '';
-  const end = () => { if (word !== null) all[all.length - 1].push(word); word = null; };
-  for (const c of line) {
-    if (quote) {
-      if (c === quote) quote = ''; else word += c;
-    } else if (c === '"' || c === "'") {
-      quote = c;
-      word = word || '';
-    } else if (';|&\n(){}'.includes(c)) {
-      end();
-      all.push([]);
-    } else if (/\s/.test(c)) {
-      end();
-    } else {
-      word = (word || '') + c;
-    }
+// The watcher's part is extra: whatever goes wrong there, the guard still answers.
+function watcher(input, starting) {
+  try {
+    const watch = require('./session.js');
+    const notes = watch.takeNotes(input);
+    const trouble = starting ? watch.start(input) : '';
+    return [notes, trouble].filter(Boolean).join(' ');
+  } catch (error) {
+    return `AgentJig disk watcher did not start: ${error.message.split('\n')[0]}. The guard works as before.`;
   }
-  end();
-  return all.filter(words => words.length);
 }
 
-// Options that take the next word as their value.
-const withValue = new Set(['--context', '-c', '-H', '--host', '--config', '-l', '--log-level', '-f', '--file',
-  '-p', '--project-name', '--project-directory', '--profile', '--builder', '--manifest-path']);
-
-function heavy(line, rules) {
-  for (const words of commands(line)) {
-    let i = 0;
-    while (i < words.length && (/^\w+=/.test(words[i]) || ['sudo', 'time', 'env', 'nice', 'nohup', 'exec'].includes(words[i]))) i++;
-    if (i >= words.length) continue;
-    const program = words[i].split(/[\\/]/).pop().toLowerCase().replace(/\.(exe|cmd|bat)$/, '');
-    if (!Object.hasOwn(rules, program)) continue;
-    const rest = words.slice(i + 1);
-    const plain = [];
-    for (let j = 0; j < rest.length; j++) {
-      if (withValue.has(rest[j])) j++;
-      else if (!rest[j].startsWith('-')) plain.push(rest[j].toLowerCase());
-    }
-    for (const rule of rules[program]) {
-      const hit = rule === '*' || (rule.startsWith('-')
-        ? rest.includes(rule)
-        : rule.split(' ').every((part, k) => plain[k] === part));
-      if (hit) return rule === '*' ? program : `${program} ${rule}`;
-    }
-  }
-  return null;
-}
-
-function freeGB() {
-  if (process.env.AGENTJIG_FREE_GB) return Number(process.env.AGENTJIG_FREE_GB);
-  const drive = process.platform === 'win32' ? `${process.env.SystemDrive || 'C:'}\\` : '/';
-  const disk = fs.statfsSync(drive);
-  return (disk.bavail * disk.bsize) / 2 ** 30;
+// Says something without deciding anything.
+function tell(text) {
+  if (!text) return;
+  process.stdout.write(JSON.stringify({
+    systemMessage: text,
+    hookSpecificOutput: { hookEventName: 'PreToolUse', additionalContext: text },
+  }));
 }
 
 function main() {
@@ -75,12 +40,14 @@ function main() {
   const rules = JSON.parse(fs.readFileSync(path.join(__dirname, 'rules.json'), 'utf8'));
   if (rules.schema !== 1) throw new Error(`rules.json has schema ${rules.schema}, which this version cannot read`);
   const found = heavy(call.command, rules.heavy);
-  if (!found) return;
+  if (!found) return tell(watcher(input, false));
   const free = freeGB();
   if (!Number.isFinite(free)) throw new Error('the free space cannot be read');
-  if (free >= rules.minFreeGB) return;
+  if (free >= rules.minFreeGB) return tell(watcher(input, true));
 
+  const noted = watcher(input, false);
   process.stdout.write(JSON.stringify({
+    ...(noted && { systemMessage: noted }),
     hookSpecificOutput: {
       hookEventName: 'PreToolUse',
       permissionDecision: 'deny',

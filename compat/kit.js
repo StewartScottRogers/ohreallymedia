@@ -17,6 +17,9 @@ const door = path.join(__dirname, 'door.js');
 // A guard stands in front of every command, so it must be quicker than a helper.
 const LONGEST = { guard: 10000, helper: 60000 };
 
+// The releases we support; a tool must have been tried on at least one of them.
+const { supported } = JSON.parse(fs.readFileSync(path.join(__dirname, 'hosts.json'), 'utf8'));
+
 const faults = {
   'a crash': 'throw new Error("injected crash");',
   'a garbage reply': 'console.log("garbage");',
@@ -39,6 +42,9 @@ function check(folder) {
   const longest = LONGEST[tool.kind] || LONGEST.guard;
   if (!(tool.timeoutMs > 0 && tool.timeoutMs <= longest)) problems.push(`tool.json: timeoutMs must be 1 to ${longest}`);
   if (!Array.isArray(tool.testedOn) || !tool.testedOn.length) problems.push('tool.json: testedOn must record a host release');
+  else if (!tool.testedOn.some(one => supported.includes(/^claude-code (\d+\.\d+\.\d+)/.exec(one)?.[1]))) {
+    problems.push(`tool.json: testedOn names no supported release (${supported.join(', ')})`);
+  }
   if (!tool.sample) problems.push('tool.json: sample is missing');
   if (!Array.isArray(tool.needs) || !tool.needs.length) problems.push('tool.json: needs must name at least one field');
   if (!tool.entry || !fs.existsSync(path.join(folder, tool.entry))) problems.push('tool.json: entry is not a file of the tool');
@@ -60,7 +66,7 @@ function check(folder) {
     const started = Date.now();
     const run = spawnSync(process.execPath, [door, where], {
       input: JSON.stringify(input),
-      env: { ...process.env, CLAUDE_PROJECT_DIR: '', AGENTJIG_OFF: '', AGENTJIG_HOME: home, LOCALAPPDATA: home, ...env },
+      env: { ...process.env, CLAUDE_PROJECT_DIR: '', CLAUDE_PID: '', AGENTJIG_OFF: '', AGENTJIG_HOME: home, LOCALAPPDATA: home, ...env },
       encoding: 'utf8',
       timeout: LONGEST.helper * 2,
     });
@@ -106,6 +112,22 @@ function check(folder) {
       }
     }
 
+    // A watcher beside the tool must not be able to change what the tool answers.
+    if (tool.watcher) {
+      for (const [what, code] of [['a missing watcher', null], ['a crashing watcher', faults['a crash']]]) {
+        const broken = copy(to => {
+          if (code === null) fs.rmSync(path.join(to, tool.watcher), { force: true });
+          else fs.writeFileSync(path.join(to, tool.watcher), code);
+        });
+        const result = call(broken, tool.sample, newHome(), { CLAUDE_PID: String(process.pid) });
+        if (result.status !== 0 || result.garbled || String(result.answer?.systemMessage).includes('off line')) {
+          problems.push(`${what}: the tool no longer works`);
+        } else if (blocks(result.answer) !== blocks(healthy.answer)) {
+          problems.push(`${what}: the tool decides differently`);
+        }
+      }
+    }
+
     for (const field of tool.needs) {
       const input = structuredClone(tool.sample);
       const parts = field.split('.');
@@ -117,6 +139,24 @@ function check(folder) {
       }
       delete parent[last];
       expectOffLine(`a host without ${field}`, call(copy(), input, newHome()));
+    }
+
+    // Settings saved by an older version of the tool still read.
+    if (tool.settings) {
+      let schema;
+      try { schema = JSON.parse(fs.readFileSync(path.join(folder, tool.settings), 'utf8')).schema; } catch { /* said below */ }
+      if (!(Number.isInteger(schema) && schema >= 1)) problems.push(`${tool.settings}: needs a schema number`);
+      for (let old = 1; old <= schema; old++) {
+        const saved = path.join(folder, 'saved', `${old}.json`);
+        if (!fs.existsSync(saved)) {
+          problems.push(`saved/${old}.json is missing: keep settings of each schema to test that they read`);
+          continue;
+        }
+        const result = call(copy(to => fs.copyFileSync(saved, path.join(to, tool.settings))), tool.sample, newHome());
+        if (result.status !== 0 || result.garbled || String(result.answer?.systemMessage).includes('off line')) {
+          problems.push(`settings of schema ${old} no longer read: ${result.answer?.systemMessage || `exit code ${result.status}`}`);
+        }
+      }
     }
 
     const off = call(copy(), tool.sample, newHome(), { AGENTJIG_OFF: '1' });

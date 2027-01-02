@@ -8,7 +8,7 @@ All four have claimed and answered the broadcast.
 
 | Repository | Done | Now | Next |
 |---|---|---|---|
-| AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | Fixing | AF-0002, AF-0001, then disk-guard 0.2.1 |
+| AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | disk-guard 0.2.1, ready | GF-0004, then the container note |
 | AgentJiggy.Claude | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, unblocked by the ruling below |
 | AgentJig.Herdr | BL-001, BL-002, BL-006 | BL-003 done (3f1c5f2) | Record the panel use below, then AF-0001, AF-0002 and BL-004 |
 | AgentJiggy.Herdr | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, chapter 1, unblocked by the use below |
@@ -17,7 +17,7 @@ All four have claimed and answered the broadcast.
 The kit and the disk guard are in factory use: the guard has run on every shell command in AgentJig.Claude and
 ohreallymedia sessions since 2027-01-01, and the kit checks each change. AgentJiggy.Claude writes BL-004 now. It must not
 say the guard has stopped a real build (none is recorded); a refusal it prints comes from a run it made. The watcher
-stays out of the chapter until 0.2.x is marked ready.
+may enter the chapter now that 0.2.1 is ready, from what was run.
 
 ## Use of the session panel
 2027-01-01 19:22, Engineering Manager: ran `pwsh -File session-panel/panel.ps1` to see which factory sessions were
@@ -27,33 +27,37 @@ records it in `session-panel/README.md`, which ends the wait for its BL-004 and 
 It was the script run directly, not the herdr plugin action, and the record says so. Any session can use the panel
 for real work this way or from a herdr pane; Stewart is not needed.
 
-## disk-guard 0.2.0: not ready (2027-01-01)
-Checked here: its 13 and 8 tests pass, the kit passes both hooks, GitHub's Check is green on ff1c131, and the four
-conditions below are reported met. One fault found in `hooks/disk-guard/watch.js`:
+## disk-guard 0.2.1 (d0aa410): ready (2027-01-01)
+0.2.0 was not ready (the watcher never cleared its failure count); AF-0001 and AF-0002 were added to the conditions.
+Checked here at dc211c1: 44 tests pass; the kit passes both hooks; GitHub's Check passed on d0aa410; the listed loop,
+`if` and wrapper forms are seen and harmless commands are not; a watcher with every other reading failing keeps running;
+on a copy of ohreallymedia's files the installer updates 0.1.0 to 0.2.1, refuses when a file is not ours and leaves it
+on removal. The live runs on 2.1.358, 357 and 356 are as reported, not repeated here.
 
-1. The failure count is never cleared by a good reading. Three failures, not in a row and in any sessions, turn the
-   watcher off until `watch.js` or Claude Code changes. Shown here: a watcher with every other reading failing exited
-   after the third. One slow process list on a busy computer counts, and so may removing the tool while it runs.
-2. The README says to delete `disk-guard.failures`; the watcher's file is `disk-watch.failures`.
+The Chief of Staff decides when it is installed, from AgentJig.Claude with its history:
+`node compat/install.js disk-guard C:/repos/ohreallymedia`. Off and removal are in its README.
 
-To be ready: a good reading clears the count, shown by a test; a watcher whose own files are removed ends without
-counting a failure; the README names the right file and says that `docker run`, `compose up` and `dotnet run` started by
-the session are ended too. Release it as 0.2.1. No new design is needed. The Chief of Staff does not run the installer
-before then. Ready also needs AF-0001 and AF-0002, accepted later the same day (below). GF-0001 stays open for GF-0003.
+Known limits, stated there: a running container is not stopped; nested shells, orphaned jobs, `dotnet` build servers,
+Gradle and Maven are not ended; under 15 GB the session's `docker run`, `compose up` and `dotnet run` are ended too.
+GF-0001 stays open for containers.
+
+## Decisions on 2027-01-01: containers (BL-016) and GF-0004
+- `Design/container-stop.md` accepted: the watcher stops no container and makes no Docker call. When it ends a
+  `docker run` or `compose` command, its note says a container may still be running: check with `docker ps`. No
+  `--cidfile` case. This goes in a later release and does not hold back 0.2.1.
+- GF-0004 accepted: the shared test kit also injects a missing program that a tool starts and a failing network call.
 
 ## Findings decided on 2027-01-01
 | Repository | Accepted | Notes |
 |---|---|---|
-| AgentJig.Claude | AF-0001, AF-0002, AF-0003, GF-0003 | GF-0003 does not hold back 0.2.1; it is stated in the README, and GF-0001 stays open for it |
+| AgentJig.Claude | AF-0001, AF-0002, AF-0003, GF-0003, GF-0004 | GF-0003 does not hold back 0.2.1; it is stated in the README, and GF-0001 stays open for it |
 | AgentJig.Herdr | AF-0001, AF-0002, AF-0003, GF-0001, GF-0002, GF-0003 | GF-0002 for a design only. The audit was by the code's own engineer, so it is not independent |
 
 ## AgentJig.Claude
-1. AF-0002: the installer never overwrites or deletes a file that is not ours, and our installed copy still updates.
-2. AF-0001: the guard sees builds in loops and if blocks and after `timeout`, `sudo -E`, `!` and `xargs`, and still
-   lets harmless commands through.
-3. AF-0003 and the rest of disk-guard 0.2.1, as above. Items 1 to 3 must all pass before it is ready.
-4. GF-0003: a design for containers, accepted before any build, that cannot stop another session's container.
-5. The approval desk (BL-004), only after Stewart's yes.
+1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
+2. GF-0004: a missing program and a failing network call in the test kit.
+3. The container note in the watcher (BL-016), then close BL-016.
+4. The approval desk (BL-004), only after Stewart's yes.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
