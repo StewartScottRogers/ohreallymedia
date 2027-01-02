@@ -75,3 +75,7 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
 ## Parked by Stewart (2026-12-31)
 
 - The company name against O'Reilly's trademarks, and copyright registration: "Maybe I will do it some day."
+
+## Merge: ScOWL access to the Nest packages (2027-01-01)
+On GitHub, under "Manage Actions access", add the ScOWL repository: Write on https://github.com/users/StewartScottRogers/packages/container/scowl-nest/settings and Read on https://github.com/users/StewartScottRogers/packages/container/scowl-nest-private/settings . Needed to finish merging ScOWL-Nest and Wisdom into ScOWL.
+Later, before the first Nest release from ScOWL: a nuget.org trusted publishing policy for ScOWL.
