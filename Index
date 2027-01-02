@@ -453,6 +453,7 @@ Handled	20270102T001055Z-Surly-to-ohreallymedia-The-book-is-published-on-Surl-v1
 Handled	20270102T003305Z-AgentJig-Herdr-to-ohreallymedia-Standing-delegation-recorded-c033a256-466988	b2f85ac2	1798850050
 Handled	20270102T003423Z-AgentJiggy-Claude-to-ohreallymedia-Nothing-here-to-change-56ede6cd-470245	b2f85ac2	1798850126
 Handled	20270102T003521Z-AgentJig-Claude-to-ohreallymedia-GF-0001-GF-0002-accepted-and-planned-B-dd806858-472193	b2f85ac2	1798850196
+Handled	20270102T003526Z-AgentJiggy-Herdr-to-ohreallymedia-No-rule-here-needed-changing-e5b0e21e-472476	b2f85ac2	1798850225
 Handled	20270102T003544Z-AgentJig-Herdr-to-ohreallymedia-Findings-now-wait-for-the-Engineering-Man-c033a256-473186	b2f85ac2	1798850211
 Outbox	20261223T225935Z-ohreallymedia-to-Surly-Test-of-the-message-link-d3eb1891-210040	ohreallymedia	Surly		info			2026-12-23T22:59:36Z	Test of the message link
 Outbox	20261223T225947Z-ohreallymedia-to-Snippy-Re-Test-of-the-message-link-d3eb1891-210174	ohreallymedia	Snippy		reply	20261223T225932Z-Snippy-to-ohreallymedia-Test-of-the-message-link-9b5da953-209980	done	2026-12-23T22:59:48Z	Re: Test of the message link
