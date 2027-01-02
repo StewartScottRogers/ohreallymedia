@@ -10,7 +10,7 @@ All four have claimed and answered the broadcast.
 |---|---|---|---|
 | AgentJig.Claude | Items 1 to 4: sync front door, disk guard in a second repository, GF-0002 (BL-008 to BL-010), watcher built (BL-011, BL-012, disk-guard 0.2.0) | disk-guard 0.2.1, ready | GF-0004, then the container note |
 | AgentJiggy.Claude | BL-001 to BL-003, BL-005, BL-006 | Said stopped on BL-004 | BL-004, unblocked by the ruling below |
-| AgentJig.Herdr | BL-001, BL-002, BL-006 | Findings closed, handbook merged in | BL-005, then the finished-and-unseen list |
+| AgentJig.Herdr | BL-001, BL-002, BL-006 | BL-005 and the finished-and-unseen list done | List marked sessions |
 | AgentJiggy.Herdr | Chapter 1 written | Merged into AgentJig.Herdr as `Handbook/` | None of its own |
 
 ## Ruling on 2027-01-01: what counts as use
@@ -67,12 +67,18 @@ hook returns no decision; no word of the message reaches a file or an error; swi
 the README says what is lost or over-counted. After the four proofs, one real session records right and wrong markings by
 hand. AgentJig.Herdr's GF-0002 stays open until it is judged ready.
 
+## Decision on 2027-01-01: second design for the question mark (02b1a40), accepted
+The first design failed its first proof: herdr 0.9.5 ignores a reported `blocked` for Claude Code. The hook instead
+marks the pane with `report-metadata` (token `asks=yes`), for 24 hours. The six conditions carry over; it is proved on
+herdr 0.9.3, 0.9.4 and 0.9.5; no popup yet. The handbook merge is done, so it may be built. AgentJig.Herdr's panel lists
+a marked session that is idle or done under "Waiting on Stewart".
+
 ## AgentJig.Claude
 1. Items done: AF-0001, AF-0002, AF-0003 and disk-guard 0.2.1.
 2. GF-0004: a missing program and a failing network call in the test kit.
 3. The container note in the watcher (BL-016), then close BL-016.
 4. The approval desk (BL-004), only after Stewart's yes.
-5. Build `Design/session-question.md`, as decided below, after the handbook merge.
+5. BL-027: build the second design in `Design/session-question.md`, as decided below.
 
 The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
@@ -82,8 +88,8 @@ The session panel (BL-003) stays deferred: AgentJig.Herdr's panel covers it.
 
 ## AgentJig.Herdr
 AF-0001 to AF-0003, GF-0001 and GF-0003 are closed (BL-007 to BL-011). The handbook is now its `Handbook/` folder.
-1. BL-005: hold herdr, as decided below.
-2. List finished and unseen sessions under their own heading (GF-0002, choice C).
+1. Done: herdr is held (BL-005, 817a4ab) and finished, unseen sessions are listed (BL-022, panel 0.4.0).
+2. GF-0002: list a marked session under "Waiting on Stewart", as decided below.
 3. Record each real use of the panel.
 4. The handbook: chapter 1 is written (BL-017). Later chapters wait for real use.
 
