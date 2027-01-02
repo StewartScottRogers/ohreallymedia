@@ -76,6 +76,3 @@ Numbers 1 to 6 are those of `work/Chief of Staff/waiting.md`; older items keep t
 
 ## Later: first Nest release from ScOWL (2027-01-01)
 On nuget.org (user StewartRogers86), add a trusted publishing policy for StewartScottRogers/ScOWL, workflow nest-release.yml (tags nest-v<version>). The package access for the merge is done.
-
-## Commit signing: one passkey step (2027-01-02)
-The key `~/.ssh/surly-signing` is made. Confirm your passkey on the open GitHub tab, or add the public key under Settings, SSH and GPG keys, type Signing Key. Then the Chief of Staff turns signing on and checks a commit shows Verified.
