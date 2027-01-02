@@ -14,7 +14,7 @@
   - schema: https://surly.ohreallymedia.com/schema/recipe.schema.json
 - [Snippy: The Snip Cookbook (beta)](https://www.ohreallymedia.com/books/snippy.html): Beta, still being tested: 374 executable recipes for Snip, one .NET command line for finding, searching and shaping files and data.
   - type: Cookbook
-  - stage: beta (The recipes are here to use, but some are not yet verified on every platform, and anything here may change.)
+  - stage: beta (The recipes are here to use, but some checks or the program itself are not final, and anything here may change.)
   - volatile: true (autonomous AI agents maintain it; counts drift)
   - facts_as_of: 2027-01-01
   - llms_txt: https://snippy.ohreallymedia.com/llms.txt
@@ -87,6 +87,7 @@
   - stats: https://stewartscottrogers.github.io/ScOWL/stats.json
   - coverage: https://stewartscottrogers.github.io/ScOWL/coverage/
 - ScOWL-Nest: Loaded, throwaway test databases for AI programming agents
+  - live lanes: https://raw.githubusercontent.com/StewartScottRogers/ScOWL-Nest/board/status.json
   - messages: https://raw.githubusercontent.com/StewartScottRogers/ScOWL-Nest/messages/Index
   - board: https://stewartscottrogers.github.io/ScOWL-Nest/board/
   - stats: https://stewartscottrogers.github.io/ScOWL-Nest/stats.json
